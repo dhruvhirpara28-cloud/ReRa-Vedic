@@ -79,7 +79,7 @@
     "drawer_background_color": "{{ settings.color_palette.background }}",
     "drawer_text_color": "{{ settings.color_palette.foreground }}",
     "drawer_border_color": "{{ settings.color_palette.color2 }}",
-    "icon_stroke": "heavy",
+    "icon_stroke": "default",
     "palette_input_background": "{{ settings.color_palette.background }}",
     "palette_input_text": "rgba(0,0,0,0)",
     "palette_input_border": "{{ settings.color_palette.color2 }}",
