@@ -84,17 +84,21 @@
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
 
-  capture menu
-    content_for 'block', type: '_header-menu', id: 'header-menu'
-  endcapture
-
-  capture drawer_menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile'
-  endcapture
-
-  capture navigation_bar
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'navigation_bar', transparent: transparent
-  endcapture
+  # One merchant menu supplies all three responsive placements.
+  assign menu_views = 'desktop,mobile,navigation_bar' | split: ','
+  for menu_view in menu_views
+    capture menu_markup
+      content_for 'block', type: '_header-menu', id: 'header-menu', variant: menu_view, transparent: transparent
+    endcapture
+    case menu_view
+      when 'desktop'
+        assign menu = menu_markup
+      when 'mobile'
+        assign drawer_menu = menu_markup
+      when 'navigation_bar'
+        assign navigation_bar = menu_markup
+    endcase
+  endfor
 
   assign has_navigation_bar = false
   if navigation_bar contains 'data-navigation-bar-enabled'

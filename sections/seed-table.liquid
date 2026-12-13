@@ -1,0 +1,71 @@
+{% comment %}
+  Section contract. Shoppable blend comparisons.
+  @example Set a product and a photo number on each card.
+{% endcomment %}
+{% capture tiles %}
+  {% for block in section.blocks %}
+    {% assign b = block.settings %}
+    {% assign item = b.product %}
+    {% capture mix %}{% render 'seed-mix-key', item: item %}{% endcapture %}
+    {% if mix == blank %}{% continue %}{% endif %}
+    <article class="seed-table__tile" {{ block.shopify_attributes }}>
+      <a href="{{ item.url }}">
+        {% render 'seed-mix-image', mix: mix, position: b.photo, alt: b.title, sizes: '(max-width: 749px) 92vw, (max-width: 1100px) 44vw, 380px' %}
+        <div>
+          <strong>{{ b.eyebrow | escape }}</strong>
+          <h3>{{ b.title | escape }}</h3>
+          {{ b.copy }}
+        </div>
+        <span class="button">{{ b.label | escape }} &nbsp; &rarr;</span>
+      </a>
+      {% if b.photo == 1 %}
+        <div class="seed-table__sizes">
+          {% for variant in item.variants %}
+            {% if variant.available %}
+              <a href="{{ variant.url }}">{{ variant.title | escape }} &middot; {{ variant.price | money_with_currency }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+{% endcapture %}
+{% if tiles != blank %}
+  <section class="seed-table" id="{{ section.settings.anchor | default: section.id | escape }}">
+    <h2>{{ section.settings.title | escape }}</h2>
+    <div class="seed-table__grid">{{ tiles }}</div>
+  </section>
+{% endif %}
+{% stylesheet %}
+  .seed-table { padding: clamp(2rem,5vw,5rem) 5%; scroll-margin-top: 6rem; color: var(--color-foreground); }
+  .seed-table h2 { font-size: clamp(2rem,3.4vw,3.6rem); text-align: center; margin: 0 0 1em; text-wrap: balance; }
+  .seed-table__grid { display: grid; max-width: 1200px; margin: auto; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1.5rem; }
+  .seed-table__grid:has(> :last-child:nth-child(2)) { max-width: 940px; }
+  .seed-table__tile { min-width: 0; display: flex; flex-direction: column; background: color-mix(in srgb,var(--color-primary-button-background) 8%,var(--color-background)); border-radius: 1.35rem; overflow: hidden; overflow-wrap: anywhere; }
+  .seed-table__tile:nth-child(even) { background: color-mix(in srgb,#dc7446 12%,var(--color-background)); }
+  .seed-table__tile > a { display: flex; flex: 1; flex-direction: column; color: inherit; }
+  .seed-table__tile img { width: 100%; height: auto; }
+  .seed-table__tile > a div { padding: 1.5rem; flex: 1; }
+  .seed-table__tile strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
+  .seed-table__tile h3 { margin: .4em 0; font-size: 1.8rem; }
+  .seed-table__tile p { margin: 0; line-height: 1.55; }
+  .seed-table__tile .button { margin: 0 1.5rem 1.5rem; }
+  .seed-table__sizes { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0 1.5rem 1.5rem; }
+  .seed-table__sizes a { padding: .8rem; border: 1px solid currentColor; border-radius: .6rem; color: inherit; }
+  .seed-table__tile a:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }
+{% endstylesheet %}
+{% schema %}
+{
+  "name":"t:vedic.education",
+  "settings":[{"type":"text","id":"title","label":"t:vedic.title"},{"type":"text","id":"anchor","label":"t:vedic.destination"}],
+  "blocks":[{"type":"card","name":"t:vedic.card","settings":[
+    {"type":"product","id":"product","label":"t:vedic.product"},
+    {"type":"range","id":"photo","min":1,"max":7,"step":1,"default":1,"label":"t:vedic.image"},
+    {"type":"text","id":"eyebrow","label":"t:vedic.eyebrow"},
+    {"type":"text","id":"title","label":"t:vedic.title"},
+    {"type":"richtext","id":"copy","label":"t:vedic.copy"},
+    {"type":"text","id":"label","label":"t:vedic.label"}
+  ]}],
+  "presets":[{"name":"t:vedic.education","blocks":[{"type":"card"},{"type":"card"}]}]
+}
+{% endschema %}

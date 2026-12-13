@@ -9,6 +9,18 @@
 {% render 'cart-typography-styles' %}
 
 <div class="cart-totals">
+  {% assign target = settings.vedic_shipping | times: 100 %}
+  {% if target > 0 and cart.currency.iso_code == 'INR' and cart.requires_shipping and localization.country.iso_code == 'IN' %}
+    {% assign remaining = target | minus: cart.total_price | money %}
+    <label>
+      {% if cart.total_price < target %}
+        {{ 'vedic.more' | t: amount: remaining }}
+      {% else %}
+        {{ 'vedic.met' | t }}
+      {% endif %}
+      <progress max="{{ target }}" value="{{ cart.total_price | at_most: target }}"></progress>
+    </label>
+  {% endif %}
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
     {%- if cart.cart_level_discount_applications.size > 0 -%}

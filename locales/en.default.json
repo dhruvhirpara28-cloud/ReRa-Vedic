@@ -8,6 +8,11 @@
  * ------------------------------------------------------------
  */
 {
+  "vedic": {
+    "more": "Add {{ amount }} more for free shipping",
+    "met": "Free shipping threshold reached",
+    "whatsapp": "Chat on WhatsApp"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

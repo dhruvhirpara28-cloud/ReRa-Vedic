@@ -1,4 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
+  "vedic": {
+    "hero": "Hero",
+    "promise": "Promises",
+    "collections": "Collections",
+    "heritage": "Heritage",
+    "story": "Story",
+    "steps": "Steps",
+    "education": "Product guide",
+    "reviews": "Reviews",
+    "gallery": "Gallery",
+    "faq": "FAQ",
+    "closing": "Closing banner",
+    "section": "Vedic editorial",
+    "card": "Card",
+    "layout": "Layout",
+    "title": "Heading",
+    "copy": "Description",
+    "label": "Link label",
+    "link": "Link",
+    "secondary": "Second link label",
+    "destination": "Second link",
+    "image": "Image",
+    "product": "Product",
+    "collection": "Collection",
+    "eyebrow": "Overline",
+    "shipping": "Free shipping threshold in INR (0 disables)",
+    "brand": "Storefront identity",
+    "seo": "Homepage SEO title",
+    "description": "Homepage meta description",
+    "whatsapp": "WhatsApp number with country code, digits only",
+    "contact": "Public contact details and support hours"
+  },
   "names": {
     "404": "404",
     "colors": "Fargepalett",

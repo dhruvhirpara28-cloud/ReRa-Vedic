@@ -1,5 +1,9 @@
 
 
+{% comment %}
+  Section contract. Repeats a row of merchant blocks with optional illustrated labels.
+  @example Add seed mix highlights below the homepage hero.
+{% endcomment %}
 <script
   src="{{ 'marquee.js' | asset_url }}"
   type="module"
@@ -8,6 +12,9 @@
 
 {% liquid
   assign gap_between_elements = section.settings.gap_between_elements
+  capture marquee_items
+    content_for 'blocks'
+  endcapture
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
@@ -17,7 +24,7 @@
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
 <marquee-component
-  class="section spacing-style gap-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  class="section spacing-style gap-style{% if marquee_items contains 'marquee-benefit' %} marquee--benefits{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
   style="
     {%- render 'spacing-style', settings: section.settings %};
     {% render 'gap-style', value: gap_between_elements, name: 'marquee-gap' %}
@@ -26,6 +33,13 @@
   data-speed-factor="25"
   data-movement-direction="{{ section.settings.movement_direction }}"
 >
+  {% if marquee_items contains 'marquee-benefit' %}
+    <label class="marquee__toggle">
+      <input type="checkbox" aria-label="{{ 'accessibility.slideshow_pause' | t | escape }}">
+      {{ 'icon-pause.svg' | inline_asset_content }}
+      {{ 'icon-play.svg' | inline_asset_content }}
+    </label>
+  {% endif %}
   <div
     class="marquee__wrapper"
     ref="wrapper"
@@ -38,7 +52,7 @@
         class="marquee__repeated-items"
         ref="marqueeItems[]"
       >
-        {% content_for 'blocks' %}
+        {{ marquee_items }}
       </div>
     </div>
   </div>
@@ -90,6 +104,71 @@
     }
   }
 
+  .marquee--benefits {
+    position: relative;
+    background: var(--color-background);
+    overflow-x: auto;
+  }
+
+  .marquee__toggle {
+    display: none;
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block: 0;
+    z-index: 1;
+    width: 44px;
+    place-items: center;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .marquee__toggle input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .marquee__toggle:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .marquee__toggle input:checked + svg,
+  .marquee__toggle input:not(:checked) ~ svg:last-child {
+    display: none;
+  }
+
+  .marquee--benefits:has(input:checked) .marquee__wrapper {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee--benefits:has(.marquee__content + .marquee__content) {
+      overflow: hidden;
+    }
+    .marquee--benefits:has(.marquee__content + .marquee__content) .marquee__toggle {
+      display: grid;
+    }
+    .marquee--benefits:dir(rtl) .marquee__wrapper {
+      animation-name: marquee-motion-rtl;
+    }
+  }
+
+  @keyframes marquee-motion-rtl {
+    to {
+      transform: translate3d(calc(50% + var(--marquee-gap) / 2), 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee--benefits :is(.marquee__content, .marquee__repeated-items):not(:first-child) {
+      display: none;
+    }
+  }
+
   @keyframes marquee-motion {
     to {
       transform: translate3d(calc(-50% - (var(--marquee-gap) / 2)), 0, 0);
@@ -104,6 +183,9 @@
     "groups": ["header", "footer"]
   },
   "blocks": [
+    {
+      "type": "_marquee-benefit"
+    },
     {
       "type": "text"
     },

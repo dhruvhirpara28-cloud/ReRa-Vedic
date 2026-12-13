@@ -2116,5 +2116,36 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:vedic.brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "vedic_seo",
+        "label": "t:vedic.seo"
+      },
+      {
+        "type": "textarea",
+        "id": "vedic_description",
+        "label": "t:vedic.description"
+      },
+      {
+        "type": "number",
+        "id": "vedic_shipping",
+        "label": "t:vedic.shipping",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "vedic_whatsapp",
+        "label": "t:vedic.whatsapp"
+      },
+      {
+        "type": "richtext",
+        "id": "vedic_contact",
+        "label": "t:vedic.contact"
+      }
+    ]
   }
 ]

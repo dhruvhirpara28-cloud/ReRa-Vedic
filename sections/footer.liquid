@@ -99,6 +99,15 @@
   }
 {% endstylesheet %}
 
+{% if settings.vedic_contact != blank or settings.vedic_whatsapp != blank %}
+  <div class="section section--page-width">
+    {{ settings.vedic_contact }}
+    {% if settings.vedic_whatsapp != blank %}
+      <a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}">{{ 'vedic.whatsapp' | t }}</a>
+    {% endif %}
+  </div>
+{% endif %}
+
 {% schema %}
 {
   "name": "t:names.footer",
