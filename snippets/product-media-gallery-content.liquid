@@ -124,6 +124,12 @@
   else
     assign sorted_media = selected_product.media
   endif
+  capture mix
+    render 'seed-mix-key', item: selected_product
+  endcapture
+  if mix != blank
+    assign sorted_media = sorted_media | slice: 0, 7
+  endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
@@ -378,10 +384,10 @@
           {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
             <div
               class="product-media-constraint-wrapper">
-              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+              {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
             </div>
           {% else %}
-            {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+            {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
           {% endif %}
         {% endcapture %}
         {% capture class %}
@@ -417,6 +423,7 @@
             style: slideshow_controls_style,
             item_count: sorted_media.size,
             thumbnails: sorted_media,
+            mix: mix,
             controls_on_media: controls_on_media,
             pagination_position: pagination_position,
             aspect_ratio: block_settings.aspect_ratio,
@@ -430,6 +437,7 @@
             style: block_settings.slideshow_mobile_controls_style,
             item_count: sorted_media.size,
             thumbnails: sorted_media,
+            mix: mix,
             controls_on_media: mobile_controls_on_media,
             pagination_position: 'center',
             aspect_ratio: block_settings.aspect_ratio,
@@ -493,10 +501,10 @@
             -%}
             {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
               <div class="product-media-constraint-wrapper">
-                {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+                {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
               </div>
             {% else %}
-              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+              {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
             {% endif %}
           </li>
         {% endfor %}
@@ -553,17 +561,21 @@
                         assign focal_point_style = 'object-position: ' | append: media.presentation.focal_point | append: ';'
                       endif
                     %}
-                    {{
-                      media.preview_image
-                      | image_url: width: 1024
-                      | image_tag:
-                        loading: 'lazy',
-                        sizes: 'auto, 110, (min-width: 750px) 160',
-                        widths: '240, 352, 832, 1200',
-                        alt: media.alt,
-                        style: focal_point_style
-                      | escape
-                    }}
+                    {% if mix != blank %}
+                      {% render 'seed-mix-image', mix: mix, position: forloop.index, alt: selected_product.title, sizes: '110px' %}
+                    {% else %}
+                      {{
+                        media.preview_image
+                        | image_url: width: 1024
+                        | image_tag:
+                          loading: 'lazy',
+                          sizes: 'auto, 110, (min-width: 750px) 160',
+                          widths: '240, 352, 832, 1200',
+                          alt: media.alt,
+                          style: focal_point_style
+                        | escape
+                      }}
+                    {% endif %}
                   </button>
                 {%- endfor -%}
               {% endif %}
@@ -585,6 +597,9 @@
                 {% if media.media_type == 'image' %}
                   <drag-zoom-wrapper class="product-media__drag-zoom-wrapper">
                     {%- render 'product-media',
+                      mix: mix,
+                      position: forloop.index,
+                      selected_product: selected_product,
                       media: media,
                       sizes: '100vw',
                       loading: 'lazy',

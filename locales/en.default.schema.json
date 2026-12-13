@@ -8,6 +8,38 @@
  * ------------------------------------------------------------
  */
 {
+  "vedic": {
+    "hero": "Hero",
+    "promise": "Promises",
+    "collections": "Collections",
+    "heritage": "Heritage",
+    "story": "Story",
+    "steps": "Steps",
+    "education": "Product guide",
+    "reviews": "Reviews",
+    "gallery": "Gallery",
+    "faq": "FAQ",
+    "closing": "Closing banner",
+    "section": "Vedic editorial",
+    "card": "Card",
+    "layout": "Layout",
+    "title": "Heading",
+    "copy": "Description",
+    "label": "Link label",
+    "link": "Link",
+    "secondary": "Second link label",
+    "destination": "Second link",
+    "image": "Image",
+    "product": "Product",
+    "collection": "Collection",
+    "eyebrow": "Overline",
+    "shipping": "Free shipping threshold in INR (0 disables)",
+    "brand": "Storefront identity",
+    "seo": "Homepage SEO title",
+    "description": "Homepage meta description",
+    "whatsapp": "WhatsApp number with country code, digits only",
+    "contact": "Public contact details and support hours"
+  },
   "categories": {
     "banners": "Banners",
     // Category for fundamental content blocks (text, images, buttons)

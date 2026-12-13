@@ -1,0 +1,37 @@
+{%- doc -%}
+  Responsive theme photography for the two roasted blends.
+  @param {string} mix - Blend key from seed-mix-key
+  @param {number} position - One-based photo number
+  @param {string} alt - Product or image name
+  @param {string} [sizes] - Responsive display sizes
+  @param {string} [loading] - Image loading strategy
+  @param {string} [priority] - Fetch priority
+  @param {string} [class] - Consumer image classes
+  @param {string} [image_ref] - Component image reference
+  @param {string} [style] - Consumer image styles
+  @example
+  {% render 'seed-mix-image', mix: '5', position: 1, alt: product.title %}
+{%- enddoc -%}
+{% liquid
+  assign base = 'rera-mix-' | append: mix | append: '-' | append: position
+  if base == 'rera-mix-5-5'
+    assign base = 'rera-mix-5-pumpkin-soup'
+  endif
+  assign small = base | append: '-240.jpg' | asset_url
+  assign medium = base | append: '-640.jpg' | asset_url
+  assign large = base | append: '-1200.jpg' | asset_url
+%}
+<img
+  src="{{ large }}"
+  srcset="{{ small }} 240w, {{ medium }} 640w, {{ large }} 1200w"
+  sizes="{{ sizes | default: '100vw' | escape }}"
+  width="1200"
+  height="1200"
+  alt="{{ alt | escape }}"
+  loading="{{ loading | default: 'lazy' }}"
+  fetchpriority="{{ priority | default: 'auto' }}"
+  data-max-resolution="{{ large }}"
+  {% if class != blank %}class="{{ class }}"{% endif %}
+  {% if image_ref != blank %}ref="{{ image_ref }}"{% endif %}
+  {% if style != blank %}style="{{ style | escape }}"{% endif %}
+>

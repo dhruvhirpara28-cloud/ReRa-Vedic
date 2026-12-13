@@ -1,6 +1,8 @@
 {%- doc -%}
   Renders a product media component.
 
+  @param {string} [mix] - Theme blend key
+  @param {number} [position] - Gallery photo index
   @param {object} media - The product media object.
   @param {boolean} [preview_image_only] - Renders only the preview image without controls.
   @param {string} [widths] - Image widths for responsive images.
@@ -37,6 +39,16 @@
     endif
     assign focal_point_style = '--focal-point: ' | append: media.presentation.focal_point | append: ';'
   %}
+  {% if mix != blank and position != blank %}
+    {% liquid
+      assign mix_loading = loading
+      if is_main_product_media and loading == blank
+        assign mix_loading = 'eager'
+      endif
+      assign mix_ref = image_ref | default: ref_image_to_transition
+      render 'seed-mix-image', mix: mix, position: position, alt: selected_product.title, sizes: sizes, loading: mix_loading, priority: fetch_priority, class: 'product-media__image', image_ref: mix_ref
+    %}
+  {% else %}
   {{
     media.preview_image
     | image_url: width: 3840
@@ -52,6 +64,8 @@
       style: focal_point_style,
       ref: image_ref
   }}
+
+  {% endif %}
 
   {% unless preview_image_only %}
     {%- case media.media_type -%}

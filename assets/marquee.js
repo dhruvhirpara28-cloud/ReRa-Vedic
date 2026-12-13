@@ -154,7 +154,7 @@ class MarqueeComponent extends Component {
 
   #handleResize = debounce(async () => {
     const { marqueeItems } = this.refs;
-    const { newNumberOfCopies, isHorizontalResize } = await this.#queryNumberOfCopies();
+    const { numberOfCopies: newNumberOfCopies, isHorizontalResize } = await this.#queryNumberOfCopies();
 
     // opt out of marquee manipulation on vertical resizes
     if (!isHorizontalResize) return;
@@ -163,7 +163,7 @@ class MarqueeComponent extends Component {
     const speed = this.#calculateSpeed(newNumberOfCopies);
 
     if (newNumberOfCopies > currentNumberOfCopies) {
-      this.#addRepeatedItems(newNumberOfCopies - currentNumberOfCopies);
+      this.#addRepeatedItems(newNumberOfCopies);
     } else if (newNumberOfCopies < currentNumberOfCopies) {
       this.#removeRepeatedItems(currentNumberOfCopies - newNumberOfCopies);
     }
@@ -202,8 +202,9 @@ class MarqueeComponent extends Component {
 
     if (!marqueeItems[0]) return;
 
-    for (let i = 0; i < numberOfCopies - 1; i++) {
-      const clone = marqueeItems[0].cloneNode(true);
+    for (let i = content.children.length; i < numberOfCopies; i++) {
+      const clone = /** @type {HTMLElement} */ (marqueeItems[0].cloneNode(true));
+      clone.setAttribute('aria-hidden', 'true');
       content.appendChild(clone);
     }
   }

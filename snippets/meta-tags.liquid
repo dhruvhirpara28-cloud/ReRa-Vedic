@@ -24,6 +24,11 @@
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
 
+  if request.page_type == 'index'
+    assign og_title = settings.vedic_seo | default: og_title
+    assign og_description = settings.vedic_description | default: og_description
+  endif
+
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
@@ -104,10 +109,14 @@
 >
 
 <title>
-  {{ page_title }}
+  {% if request.page_type == 'index' %}
+    {{ og_title | escape }}
+  {% else %}
+  {{ page_title | escape }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {% endif %}
 </title>
 
 <link
@@ -115,9 +124,9 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if page_description or request.page_type == 'index' %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ og_description | escape }}"
   >
 {% endif %}

@@ -43,62 +43,49 @@
       reverse
     {% endif %}
   >
-    <div
-      class="collection-links__container"
-      ref="container"
-    >
-      {% for collection in collection_list limit: limit %}
-        {% liquid
-          assign current = false
-
-          if collection.id == active_collection.id
-            assign current = true
-          endif
-        %}
-        {% content_for 'block',
-          type: '_collection-link',
-          id: 'link',
-          closest.collection: collection,
-          index: forloop.index0,
-          current: current
-        %}
-      {% endfor %}
-    </div>
-
-    {% case section.settings.layout %}
-      {% when 'spotlight' %}
-        {% capture slides %}
-          {% for collection in collection_list limit: limit %}
-          {% liquid
-            assign current = false
-
-            if collection.id == active_collection.id
-              assign current = true
-            endif
-          %}
-
-          {% capture slide %}
+    {% assign passes = 1 %}
+    {% if section.settings.layout == 'spotlight' %}
+      {% assign passes = 2 %}
+    {% endif %}
+    {% for pass in (1..passes) %}
+      {% assign image_only = false %}
+      {% if pass == 2 %}
+        {% assign image_only = true %}
+      {% endif %}
+      {% capture links %}
+        {% for collection in collection_list limit: limit %}
+          {% assign current = false %}
+          {% if collection.id == active_collection.id %}
+            {% assign current = true %}
+          {% endif %}
+          {% capture link_content %}
             {% content_for 'block',
               type: '_collection-link',
               id: 'link',
               closest.collection: collection,
               index: forloop.index0,
               current: current,
-              image_only: true
+              image_only: image_only
             %}
           {% endcapture %}
-
-          {% render 'slideshow-slide', children: slide, index: forloop.index0 %}
+          {% if image_only %}
+            {% render 'slideshow-slide', children: link_content, index: forloop.index0 %}
+          {% else %}
+            {{ link_content }}
+          {% endif %}
         {% endfor %}
       {% endcapture %}
-
+      {% if image_only %}
         {% render 'slideshow',
-          slides: slides,
+          slides: links,
           slide_count: collection_list.size,
           class: 'collection-links__images',
           ref: 'slideshow'
         %}
-    {% endcase %}
+      {% else %}
+        <div class="collection-links__container" ref="container">{{ links }}</div>
+      {% endif %}
+    {% endfor %}
   </collection-links-component>
 </div>
 

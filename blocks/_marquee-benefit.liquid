@@ -1,0 +1,93 @@
+{% doc %}
+  Pairs an editable label with a decorative illustration in the scrolling strip.
+  @example
+  Add an icon block to Marquee and select the sprout for plant-based ingredients.
+{% enddoc %}
+{% if block.settings.title != blank %}
+  <span class="marquee-benefit" {{ block.shopify_attributes }}>
+    {% if block.settings.image %}
+      {{ block.settings.image | image_url: width: 168 | image_tag: widths: '48, 64, 112, 168', sizes: '(max-width: 749px) 42px, 56px', alt: '', loading: 'lazy' }}
+    {% else %}
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        {% case block.settings.icon %}
+          {% when 'fire' %}
+            <path fill="#e16b2c" d="M32 3C39 22 51 17 48 35Q54 32 54 25C68 63 19 70 10 45Q6 31 21 19Q19 32 26 30Q36 18 32 3"/>
+            <path fill="#ffc349" d="M34 27C32 40 19 40 24 53C28 63 45 58 45 47Q45 40 34 27"/>
+          {% when 'plant' %}
+            <path fill="#85b842" d="M30 39Q2 42 3 13Q31 10 30 39"/>
+            <path fill="#159568" d="M33 31Q30 3 61 4Q61 34 33 31"/>
+            <path stroke="#146449" stroke-width="4" d="M31 57V33L50 15M31 41 14 24M13 58Q31 49 50 58"/>
+          {% when 'leaf' %}
+            <path fill="#66ab42" d="M32 4C24 13 10 28 12 42C15 65 50 65 52 42Q54 28 32 4"/>
+            <path fill="#cbe886" d="M32 14C6 43 24 54 32 54Q57 49 32 14"/>
+            <path stroke="#48873a" stroke-width="3" d="M31 24Q15 45 31 48"/>
+          {% when 'star' %}
+            {% for i in (0..11) %}
+              {% assign angle = i | times: 30 %}
+              <ellipse cx="32" cy="15" rx="6" ry="13" transform="rotate({{ angle }} 32 32)" fill="#f6ae22" stroke="#e99015"/>
+            {% endfor %}
+            <circle cx="32" cy="32" r="14" fill="#784524"/>
+            <path stroke="#ffcd70" stroke-width="4" stroke-dasharray=".1 7" d="M25 26H40M22 32H43M25 38H40"/>
+          {% when 'heart' %}
+            <path fill="#db5052" d="M32 56 9 33C-9 12 18-4 32 15C46-4 73 12 55 33Z"/>
+            <path stroke="#fff" stroke-width="4" d="M13 30H24L29 20 36 41 41 30H51"/>
+          {% when 'apple' %}
+            <path fill="#ef6044" d="M32 19C3 3 1 38 17 56Q23 63 32 58Q45 64 51 53C65 25 52 8 32 19"/>
+            <path stroke="#6d422c" stroke-width="4" d="M32 23Q32 10 24 6"/>
+            <path fill="#5fa93f" d="M34 15Q38 1 53 4Q49 18 34 15"/>
+            <path stroke="#fff" stroke-width="4" d="M15 34Q15 26 21 25"/>
+          {% else %}
+            <path fill="#147e99" d="M3 28H61Q55 54 32 54T3 28"/>
+            <path stroke="#094c70" stroke-width="5" d="M19 56H45M4 29H60"/>
+            <path stroke="#da8937" stroke-width="7" d="M12 21 17 17M26 18 24 12M35 21 40 17M48 19 54 22"/>
+            <path stroke="#318653" stroke-width="6" d="M35 9 40 7M20 23 24 23"/>
+        {% endcase %}
+      </svg>
+    {% endif %}
+    {{ block.settings.title | escape }}
+  </span>
+{% endif %}
+
+{% stylesheet %}
+  .marquee-benefit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--padding-md);
+    font: 700 clamp(1rem, 1.2vw, 1.2rem)/1.3 var(--font-body--family);
+  }
+  .marquee-benefit :is(img, svg) {
+    flex: none;
+    width: clamp(42px, 4vw, 56px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.icon",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:vedic.title", "default": "t:names.text" },
+    { "type": "image_picker", "id": "image", "label": "t:vedic.image" },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:settings.icon",
+      "visible_if": "{{ block.settings.image == blank }}",
+      "default": "plant",
+      "options": [
+        { "value": "plant", "label": "t:options.plant" },
+        { "value": "fire", "label": "t:options.fire" },
+        { "value": "leaf", "label": "t:options.leaf" },
+        { "value": "star", "label": "t:options.star" },
+        { "value": "heart", "label": "t:options.heart" },
+        { "value": "apple", "label": "t:options.apple" },
+        { "value": "bowl", "label": "t:vedic.product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:names.icon" }]
+}
+{% endschema %}
