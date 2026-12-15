@@ -17,10 +17,10 @@
         "eyebrow": "REARA VEDIC  /  Roasted seed mixes",
         "title": "A little crunch goes a long way",
         "copy": "<p>Two roasted seed mixes inspired by Indian kitchens. Choose five seeds or try the extra crunch of soybean and sesame.</p>",
-        "label": "Shop both mixes",
-        "link": "#shop-blends",
-        "secondary": "",
-        "destination": ""
+        "label": "Shop 5-in-1",
+        "link": "#shop-5-idea0",
+        "secondary": "Shop 7-in-1",
+        "destination": "#shop-7-idea1"
       }
     },
     "promise": {
@@ -493,28 +493,28 @@
           "type": "card",
           "settings": {
             "title": "Indian roots",
-            "copy": "<p>Our starting point is the Indian kitchen and its many ways of using seeds.</p>"
+            "copy": "<p>Inspired by Indian kitchens, where seeds lend crunch to chutneys and sweets.</p>"
           }
         },
         "card1": {
           "type": "card",
           "settings": {
-            "title": "Distinct blends",
-            "copy": "<p>Choose five seeds for a familiar mix or seven for more variety.</p>"
+            "title": "Whole seeds",
+            "copy": "<p>From tiny flax seeds to broad pumpkin seeds, each bite has a mix of textures.</p>"
           }
         },
         "card2": {
           "type": "card",
           "settings": {
-            "title": "A roasted finish",
-            "copy": "<p>Roasting brings out the nutty flavour and crunch of the seeds.</p>"
+            "title": "Roasted crunch",
+            "copy": "<p>Roasting brings out a nutty flavour. Enjoy a handful straight from the pack.</p>"
           }
         },
         "card3": {
           "type": "card",
           "settings": {
-            "title": "A direct connection",
-            "copy": "<p>Ask us about the blends before you decide.</p>",
+            "title": "A personal touch",
+            "copy": "<p>Choosing a pack or checking an ingredient? Ask us before you order.</p>",
             "label": "Contact us",
             "link": "shopify://pages/contact"
           }
@@ -529,7 +529,7 @@
       "name": "Heritage",
       "settings": {
         "layout": "heritage",
-        "title": "Why Choose REARA VEDIC?",
+        "title": "Why choose Rera Vedic?",
         "copy": ""
       }
     },
@@ -1057,10 +1057,10 @@
           "settings": {
             "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
             "photo": 1,
-            "eyebrow": "Five seeds",
+            "eyebrow": "Light & nutty",
             "title": "5-in-1 Roasted Mix",
-            "copy": "<p>Pumpkin, sunflower, watermelon, chia and flax seeds add crunch to chewy bars and golden oat cookies.</p>",
-            "label": "Shop 5-in-1"
+            "copy": "<p>Pumpkin, sunflower, watermelon, chia and flax. Spoon over oats or snack straight from the pack.</p>",
+            "label": ""
           }
         },
         "idea1": {
@@ -1068,10 +1068,10 @@
           "settings": {
             "product": "7-in-1-super-seeds-mix",
             "photo": 1,
-            "eyebrow": "Seven ingredients",
+            "eyebrow": "Bold & hearty",
             "title": "7-in-1 Roasted Mix",
-            "copy": "<p>Soybean and white sesame join the five seeds for a hearty crunch in chikki and chocolate cookies. <strong>Contains soy and sesame.</strong></p>",
-            "label": "Shop 7-in-1"
+            "copy": "<p>Our five seeds plus roasted soybean and white sesame. Fold into seed bars for extra bite. <strong>Contains soy and sesame.</strong></p>",
+            "label": ""
           }
         }
       },
@@ -1080,7 +1080,7 @@
         "idea1"
       ],
       "settings": {
-        "title": "Which crunch is yours?",
+        "title": "Find your crunch",
         "anchor": "shop-blends"
       }
     }

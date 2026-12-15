@@ -146,6 +146,16 @@
                 style="{% render 'submenu-font-styles', settings: block_settings %}"
               >
                 {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
+                {% if link.handle == 'shop-all' and block_settings.shop_products != blank and menu_content_type == 'featured_products' %}
+                  <div class="blend-nav">
+                    <div class="blend-nav__links">
+                      {% for child in link.links %}
+                        <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+                      {% endfor %}
+                    </div>
+                    {% render 'blend-nav-products', products: block_settings.shop_products %}
+                  </div>
+                {% else %}
                 <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
                   <div
                     class="mega-menu__grid"
@@ -164,6 +174,7 @@
                     %}
                   </div>
                 </div>
+                {% endif %}
               </div>
             </div>
           {%- endif -%}
@@ -814,6 +825,83 @@
   .menu-list__list-item:not(:has([aria-expanded='true'])) > .menu-list__submenu product-component {
     display: none;
   }
+  .header-menu .menu-list__link {
+    font-weight: 700;
+    color: var(--menu-top-level-font-color);
+  }
+  .header-menu .menu-list__link-title { padding-inline: clamp(.55rem, 1vw, 1.15rem); }
+  .header-menu .menu-list__trigger {
+    align-items: center;
+  }
+  .header-menu .menu-list__trigger .menu-list__link-title { padding-inline-end: 0; }
+  .header-menu .menu-list__disclosure {
+    position: static;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    min-width: 32px;
+    min-height: 36px;
+  }
+  .header-menu .menu-list__link:is(:hover,:focus-visible,[aria-current="page"]) .menu-list__link-title {
+    text-decoration: underline;
+    text-underline-offset: .35em;
+    text-decoration-thickness: 2px;
+  }
+  .blend-nav {
+    display: grid;
+    grid-template-columns: minmax(10rem,.55fr) repeat(2,minmax(0,1fr));
+    width: min(100%, 70rem);
+    padding: var(--padding-sm) var(--padding-xs);
+    margin-inline: auto;
+    gap: clamp(1rem,2vw,1.75rem);
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .blend-nav a { display: flex; align-items: center; color: inherit; min-height: 44px; }
+  .blend-nav__links a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  .blend-nav__product {
+    gap: clamp(.75rem,1.35vw,1.25rem);
+    padding: clamp(.875rem,1.5vw,1.375rem);
+    border-radius: 1rem;
+    background: color-mix(in srgb,currentColor 5%,transparent);
+  }
+  .blend-nav__product:is(:hover,:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
+  .blend-nav__product > span:first-of-type { min-width: 0; text-wrap: balance; }
+  .blend-nav__product img { width: clamp(64px,7vw,104px); height: auto; border-radius: .7rem; }
+  .blend-nav__product small { display: block; margin-block-start: .4rem; font-weight: 400; }
+  .blend-nav__arrow {
+    --icon-stroke-width: 2px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    margin-inline-start: auto;
+    width: 2.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-primary-button-background);
+    color: var(--color-primary-button-text);
+  }
+  .blend-nav__arrow svg { width: 1.5rem; height: 1.5rem; }
+  @media (max-width: 959px) {
+    .blend-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .blend-nav__links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--gap-lg); }
+  }
+  .blend-nav:dir(rtl) span[aria-hidden] { transform: scaleX(-1); }
+  [slot="overflow"] .blend-nav,
+  .blend-nav.blend-nav--drawer { grid-template-columns: minmax(0,1fr); }
+  .blend-nav.blend-nav--drawer {
+    padding: var(--padding-xs) 0 var(--padding-sm);
+    gap: var(--gap-sm);
+    font-size: .9375rem;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .blend-nav--drawer .blend-nav__product { padding: .75rem; gap: .75rem; }
+  .blend-nav--drawer .blend-nav__product img { flex: none; width: clamp(52px,17vw,76px); }
+  .blend-nav--drawer .blend-nav__arrow { width: 2rem; }
 {% endstylesheet %}
 
 {% schema %}
@@ -826,6 +914,12 @@
       "id": "menu",
       "label": "t:settings.menu",
       "default": "main-menu"
+    },
+    {
+      "type": "product_list",
+      "id": "shop_products",
+      "label": "t:vedic.product",
+      "limit": 2
     },
     {
       "type": "header",

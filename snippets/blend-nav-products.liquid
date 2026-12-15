@@ -1,0 +1,20 @@
+{% doc %}
+  Product links shared by the desktop menu and mobile drawer.
+  @param {product[]} products - Featured seed mixes
+  @example
+  {% render 'blend-nav-products', products: block.settings.shop_products %}
+{% enddoc %}
+{% for item in products %}
+  {% capture mix %}{% render 'seed-mix-key', item: item %}{% endcapture %}
+  <a class="blend-nav__product" href="{{ item.url }}">
+    {% if mix != blank %}
+      {% render 'seed-mix-image', mix: mix, position: 1, alt: '', sizes: '104px' %}
+    {% elsif item.featured_image %}
+      {{ item.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+    {% endif %}
+    <span>{{ item.title | escape }}
+      <small>{% if item.available %}{{ item.price_min | money_with_currency }}{% else %}{{ 'content.product_badge_sold_out' | t }}{% endif %}</small>
+    </span>
+    <span class="blend-nav__arrow" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+  </a>
+{% endfor %}

@@ -155,6 +155,11 @@
                         role="list"
                         tabindex="-1"
                       >
+                        {% if link.handle == 'shop-all' and block_settings.shop_products != blank and block_settings.menu_style == 'featured_products' %}
+                          <li class="blend-nav blend-nav--drawer">
+                            {% render 'blend-nav-products', products: block_settings.shop_products %}
+                          </li>
+                        {% endif %}
                         {%- for childlink in link.links -%}
                           <li
                             class="menu-drawer__list-item"

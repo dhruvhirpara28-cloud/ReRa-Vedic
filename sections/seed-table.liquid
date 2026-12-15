@@ -2,6 +2,7 @@
   Section contract. Shoppable blend comparisons.
   @example Set a product and a photo number on each card.
 {% endcomment %}
+{% render 'add-to-cart-button-styles' %}
 {% capture tiles %}
   {% for block in section.blocks %}
     {% assign b = block.settings %}
@@ -10,23 +11,58 @@
     {% if mix == blank %}{% continue %}{% endif %}
     <article class="seed-table__tile" {{ block.shopify_attributes }}>
       <a href="{{ item.url }}">
-        {% render 'seed-mix-image', mix: mix, position: b.photo, alt: b.title, sizes: '(max-width: 749px) 92vw, (max-width: 1100px) 44vw, 380px' %}
-        <div>
-          <strong>{{ b.eyebrow | escape }}</strong>
+        <div class="seed-table__portrait">
+          {% render 'seed-mix-image', mix: mix, position: b.photo, alt: b.title, sizes: '(max-width: 749px) 84vw, (max-width: 1200px) 41vw, 490px' %}
+          {% if b.photo == 1 %}
+            {% render 'seed-mix-image', mix: mix, position: 2, alt: '', class: 'seed-table__sample', sizes: '112px' %}
+          {% endif %}
+        </div>
+        <div class="seed-table__intro"{% if section.settings.anchor == 'shop-blends' %} id="shop-{{ mix }}-{{ block.id | escape }}"{% endif %}>
+          <strong class="seed-table__kicker">{{ b.eyebrow | escape }}</strong>
           <h3>{{ b.title | escape }}</h3>
           {{ b.copy }}
         </div>
-        <span class="button">{{ b.label | escape }} &nbsp; &rarr;</span>
       </a>
-      {% if b.photo == 1 %}
-        <div class="seed-table__sizes">
+      {% if b.photo == 1 and item.available and item.requires_selling_plan == false %}
+        {% assign group_id = section.id | append: '-' | append: block.id %}
+        {% assign selected = item.selected_or_first_available_variant %}
+        {% assign cart_text = 'actions.add_to_cart' | t %}
+        <fieldset class="seed-table__sizes">
+          <legend>{{ item.options.first | escape }}</legend>
           {% for variant in item.variants %}
-            {% if variant.available %}
-              <a href="{{ variant.url }}">{{ variant.title | escape }} &middot; {{ variant.price | money_with_currency }}</a>
-            {% endif %}
+            {% unless variant.available %}{% continue %}{% endunless %}
+            {% assign form_id = group_id | append: '-' | append: variant.id %}
+            <label class="seed-table__choice">
+              <input type="radio" name="pack-{{ group_id }}" value="{{ variant.id }}" {% if variant.id == selected.id %}checked{% endif %}>
+              <span>{{ variant.title | downcase | replace: 'gram', 'g' | replace: 'gm', 'g' | escape }}</span>
+            </label>
+            <product-form-component data-section-id="{{ section.id }}" data-product-id="{{ item.id }}" on:submit="/handleSubmit">
+              <div class="visually-hidden" role="status" aria-atomic="true" ref="liveRegion"></div>
+              <span class="seed-table__price">
+                {% if variant.compare_at_price > variant.price %}
+                  <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
+                {% endif %}
+                <b>{{ variant.price | money }} <small>{{ cart.currency.iso_code | escape }}</small></b>
+                {% if variant.compare_at_price > variant.price %}
+                  <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
+                  <s>{{ variant.compare_at_price | money }}</s>
+                  {% assign saving = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round %}
+                  {% if saving > 0 %}<span class="seed-table__saving" dir="ltr">−{{ saving }}%</span>{% endif %}
+                {% endif %}
+              </span>
+              {% form 'product', item, id: form_id, data-type: 'add-to-cart-form' %}
+                <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}">
+                <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min | default: 1 }}">
+                <span class="hidden" ref="addToCartTextError"><span class="svg-wrapper">{{ 'icon-error.svg' | inline_asset_content }}</span></span>
+                {% render 'add-to-cart-button', product: item, can_add_to_cart: true, add_to_cart_text: cart_text, show_icon: true, class: 'add-to-cart-button' %}
+              {% endform %}
+            </product-form-component>
           {% endfor %}
-        </div>
+        </fieldset>
+      {% elsif item.available == false %}
+        <p class="seed-table__sold">{{ 'products.product.sold_out' | t }}</p>
       {% endif %}
+      {% if b.label != blank %}<a class="seed-table__details" href="{{ item.url }}">{{ b.label | escape }} &rarr;</a>{% endif %}
     </article>
   {% endfor %}
 {% endcapture %}
@@ -39,19 +75,45 @@
 {% stylesheet %}
   .seed-table { padding: clamp(2rem,5vw,5rem) 5%; scroll-margin-top: 6rem; color: var(--color-foreground); }
   .seed-table h2 { font-size: clamp(2rem,3.4vw,3.6rem); text-align: center; margin: 0 0 1em; text-wrap: balance; }
-  .seed-table__grid { display: grid; max-width: 1200px; margin: auto; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1.5rem; }
-  .seed-table__grid:has(> :last-child:nth-child(2)) { max-width: 940px; }
-  .seed-table__tile { min-width: 0; display: flex; flex-direction: column; background: color-mix(in srgb,var(--color-primary-button-background) 8%,var(--color-background)); border-radius: 1.35rem; overflow: hidden; overflow-wrap: anywhere; }
-  .seed-table__tile:nth-child(even) { background: color-mix(in srgb,#dc7446 12%,var(--color-background)); }
-  .seed-table__tile > a { display: flex; flex: 1; flex-direction: column; color: inherit; }
-  .seed-table__tile img { width: 100%; height: auto; }
-  .seed-table__tile > a div { padding: 1.5rem; flex: 1; }
-  .seed-table__tile strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
-  .seed-table__tile h3 { margin: .4em 0; font-size: 1.8rem; }
-  .seed-table__tile p { margin: 0; line-height: 1.55; }
-  .seed-table__tile .button { margin: 0 1.5rem 1.5rem; }
-  .seed-table__sizes { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0 1.5rem 1.5rem; }
-  .seed-table__sizes a { padding: .8rem; border: 1px solid currentColor; border-radius: .6rem; color: inherit; }
+  .seed-table__grid { display: grid; max-width: 1100px; margin: auto; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: clamp(1.5rem,4vw,4rem); }
+  .seed-table__tile {
+    --mix-paper: color-mix(in srgb,var(--color-primary-button-background) 8%,var(--color-background));
+    --mix-inset: clamp(.75rem,1.5vw,1.25rem);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--mix-paper);
+    border-radius: 2rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+    padding: var(--mix-inset) var(--mix-inset) 1.6rem;
+  }
+  .seed-table__tile:nth-child(even) { --mix-paper: color-mix(in srgb,#dc7446 12%,var(--color-background)); }
+  .seed-table__tile > a:first-child { flex: 1; color: inherit; }
+  .seed-table__portrait { position: relative; }
+  .seed-table__portrait img { width: 100%; height: auto; border-radius: 1.15rem; display: block; }
+  .seed-table__portrait .seed-table__sample { position: absolute; width: 22%; inset-inline-end: 3%; bottom: -5%; border: .35rem solid var(--mix-paper); border-radius: 50%; }
+  .seed-table__intro { scroll-margin-block-start: 9rem; padding: 2.2rem .75rem 1.25rem; }
+  .seed-table__kicker { display: flex; justify-content: center; align-items: center; gap: .8rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+  .seed-table__kicker::before, .seed-table__kicker::after { content: ''; width: 1.75rem; height: 1px; background: currentColor; opacity: .5; }
+  .seed-table__tile h3 { margin: .3em 0; font-size: clamp(1.65rem,3vw,2.4rem); }
+  .seed-table__tile p { margin: auto; max-width: 42ch; line-height: 1.5; text-wrap: pretty; }
+  .seed-table__sizes { border: 0; min-width: 0; margin: 0; padding-inline: 3%; padding-block: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+  .seed-table__sizes legend { margin-inline: 0 auto; padding: 0 0 .6rem; font-weight: 700; }
+  .seed-table__choice { display: flex; align-items: center; justify-content: center; position: relative; flex: 1 1 6rem; padding: .75rem 1.5rem; min-height: 50px; background: var(--color-background); border-radius: .8rem; border: 1px solid color-mix(in srgb,currentColor 35%,transparent); cursor: pointer; font-weight: 700; }
+  .seed-table__choice:has(:checked) { background: var(--color-foreground); color: var(--color-background); }
+  .seed-table__choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .seed-table__choice:has(:focus-visible) { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+  .seed-table__price { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .6rem; margin: .65rem 0 1rem; }
+  .seed-table__price b { font-size: 1.5rem; }
+  .seed-table__price small { font-size: .7rem; letter-spacing: .04em; }
+  .seed-table__price s { font-size: .95rem; }
+  .seed-table__saving { padding: .25rem .6rem; border-radius: 2rem; background: var(--color-background); font-weight: 700; font-size: .85rem; }
+  .seed-table__sizes product-form-component { display: none; order: 1; flex: 0 0 100%; min-width: 0; }
+  .seed-table__choice:has(:checked) + product-form-component { display: block; }
+  .seed-table__sizes :is(add-to-cart-component,.button) { width: 100%; }
+  .seed-table__details, .seed-table__tile .seed-table__sold { padding: 1rem; color: inherit; text-align: center; }
+  .seed-table__details { text-decoration: underline; text-underline-offset: .25em; }
   .seed-table__tile a:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }
 {% endstylesheet %}
 {% schema %}
