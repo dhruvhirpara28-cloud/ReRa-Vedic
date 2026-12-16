@@ -14,13 +14,12 @@
       "name": "Hero",
       "settings": {
         "layout": "hero",
-        "eyebrow": "REARA VEDIC  /  Roasted seed mixes",
-        "title": "A little crunch goes a long way",
-        "copy": "<p>Two roasted seed mixes inspired by Indian kitchens. Choose five seeds or try the extra crunch of soybean and sesame.</p>",
-        "label": "Shop 5-in-1",
-        "link": "#shop-5-idea0",
-        "secondary": "Shop 7-in-1",
-        "destination": "#shop-7-idea1"
+        "eyebrow": "ReRa Vedic · Roasted seed mixes",
+        "title": "A little crunch, wherever you go",
+        "copy": "<p>Sprinkle our 5-in-1 mix over breakfast or take the heartier 7-in-1 with you for a snack. Both are ready to eat, straight from the pack.</p>",
+        "label": "Shop All",
+        "link": "/collections/all",
+        "image": "shopify://shop_images/reara-seeds-1536.jpg"
       }
     },
     "promise": {
@@ -99,7 +98,8 @@
         "padding-block-start": 24,
         "padding-block-end": 24,
         "gap_between_elements": 36
-      }
+      },
+      "disabled": true
     },
     "categories": {
       "type": "vedic-editorial",
@@ -492,29 +492,29 @@
         "card0": {
           "type": "card",
           "settings": {
-            "title": "Indian roots",
-            "copy": "<p>Inspired by Indian kitchens, where seeds lend crunch to chutneys and sweets.</p>"
+            "title": "Made for daily life",
+            "copy": "<p>We choose products with one question in mind. Will you reach for this again tomorrow?</p>"
           }
         },
         "card1": {
           "type": "card",
           "settings": {
-            "title": "Whole seeds",
-            "copy": "<p>From tiny flax seeds to broad pumpkin seeds, each bite has a mix of textures.</p>"
+            "title": "Know what’s inside",
+            "copy": "<p>See what each product is made of and what sets it apart before you choose.</p>"
           }
         },
         "card2": {
           "type": "card",
           "settings": {
-            "title": "Roasted crunch",
-            "copy": "<p>Roasting brings out a nutty flavour. Enjoy a handful straight from the pack.</p>"
+            "title": "Ideas to try",
+            "copy": "<p>Explore simple ways to use each product, from your first try to a favourite routine.</p>"
           }
         },
         "card3": {
           "type": "card",
           "settings": {
-            "title": "A personal touch",
-            "copy": "<p>Choosing a pack or checking an ingredient? Ask us before you order.</p>",
+            "title": "Ask us directly",
+            "copy": "<p>Need help choosing or checking delivery to your country? Get in touch before you order.</p>",
             "label": "Contact us",
             "link": "shopify://pages/contact"
           }
@@ -529,20 +529,24 @@
       "name": "Heritage",
       "settings": {
         "layout": "heritage",
-        "title": "Why choose Rera Vedic?",
+        "title": "Why choose ReRa Vedic?",
         "copy": ""
-      }
+      },
+      "disabled": true
     },
     "story": {
       "type": "vedic-editorial",
       "name": "Story",
       "settings": {
         "layout": "story",
-        "eyebrow": "Our Vedic story",
-        "title": "Rooted in Tradition. Made for Today.",
-        "copy": "<p>In Indian kitchens, a spoonful of roasted seeds and a little jaggery can become a tray of crisp chikki. That familiar snap inspires the mixes we make for your kitchen.</p>",
-        "secondary": "Discover Our Story",
-        "more": "<p>Our aim is to keep these traditions within reach on busy mornings. We bring seeds together in ready-to-use blends and help you choose the one that suits your table.</p>"
+        "eyebrow": "Roasted seed mixes",
+        "title": "Five seeds, two kinds of crunch",
+        "copy": "<p><strong>5-in-1 · Light and nutty</strong>Sprinkle roasted pumpkin, sunflower, watermelon, chia and flax seeds over oats or yogurt.</p><p><strong>7-in-1 · A heartier bite</strong>We add roasted soybeans and white sesame to the same five seeds. Enjoy a handful straight from the pack or toss it into a salad.</p><p><strong>Inside both blends</strong>Sunflower seeds contain vitamin E, and pumpkin seeds provide magnesium.</p>",
+        "label": "Compare packs & prices",
+        "link": "#shop-blends",
+        "secondary": "",
+        "more": "",
+        "image": "shopify://shop_images/rera-mix-story-1-1200.jpg"
       }
     },
     "bundles": {
@@ -815,28 +819,6 @@
         "copy": ""
       }
     },
-    "reviews": {
-      "type": "vedic-editorial",
-      "name": "Reviews",
-      "settings": {
-        "layout": "reviews",
-        "title": "What Our Customers Say",
-        "copy": "",
-        "product": "7-in-1-super-seeds-mix",
-        "label": "Shop Customer Favorites",
-        "link": "shopify://collections/seeds"
-      }
-    },
-    "gallery": {
-      "type": "vedic-editorial",
-      "name": "Gallery",
-      "settings": {
-        "layout": "gallery",
-        "title": "REARA VEDIC in Everyday Life",
-        "copy": "",
-        "label": "Follow Our Journey"
-      }
-    },
     "journal": {
       "type": "featured-blog-posts",
       "blocks": {
@@ -898,7 +880,8 @@
         "gap": 12,
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
+      },
+      "disabled": true
     },
     "faq": {
       "type": "vedic-editorial",
@@ -906,15 +889,15 @@
         "card0": {
           "type": "card",
           "settings": {
-            "title": "What is REARA VEDIC?",
-            "copy": "<p>We offer roasted seed blends inspired by Indian kitchen traditions.</p>"
+            "title": "How do I use roasted mixed seeds?",
+            "copy": "<p>Both blends are ready to eat. Stir them into overnight oats for a softer texture or add them just before eating for crunch. For a portable snack, press the mix into date and oat bars.</p>"
           }
         },
         "card1": {
           "type": "card",
           "settings": {
             "title": "How can I place an order?",
-            "copy": "<p>Select a blend and pack size, add it to your cart and continue to checkout.</p>"
+            "copy": "<p>Choose a product and size, select Add to Cart, then open your cart to check out.</p>"
           }
         },
         "card2": {
@@ -934,8 +917,8 @@
         "card4": {
           "type": "card",
           "settings": {
-            "title": "How long does delivery take?",
-            "copy": "<p>Delivery depends on your address. Check for an estimate at checkout or contact us with your PIN code.</p>"
+            "title": "Do you deliver to my country?",
+            "copy": "<p>Enter your address at checkout to see available shipping options and any delivery estimates. If your country is not listed, <a href=\"/pages/contact\">contact us</a> with your country and postal code.</p>"
           }
         },
         "card5": {
@@ -983,13 +966,13 @@
         "title": {
           "type": "text",
           "settings": {
-            "text": "<h2>Stay Connected with REARA VEDIC</h2>"
+            "text": "<h2>Fresh ideas for your inbox</h2>"
           }
         },
         "intro": {
           "type": "text",
           "settings": {
-            "text": "<p>Explore our latest collections, brand updates and exclusive offers.</p>"
+            "text": "<p>Get simple recipes, ingredient guides and first looks at new products.</p>"
           }
         },
         "email_signup_crihX7": {
@@ -1001,7 +984,7 @@
             "border_style": "all",
             "input_style": "custom",
             "border_width": 1,
-            "border_radius": 4,
+            "border_radius": 12,
             "input_background_color": "{{ settings.color_palette.background }}",
             "input_text_color": "{{ settings.color_palette.color1 }}",
             "input_border_color": "{{ settings.color_palette.color2 }}",
@@ -1034,20 +1017,17 @@
       "settings": {
         "horizontal_alignment_flex_direction_column": "center",
         "gap": 16,
-        "padding-block-start": 40,
-        "padding-block-end": 40
-      }
-    },
-    "closing": {
-      "type": "vedic-editorial",
-      "name": "Closing",
-      "settings": {
-        "layout": "closing",
-        "title": "Which mix will you bake with?",
-        "copy": "<p>Choose five seeds or go for the extra bite of soybean and sesame.</p>",
-        "label": "Shop Now",
-        "link": "#shop-blends"
-      }
+        "padding-block-start": 56,
+        "padding-block-end": 56,
+        "background_color": "#eaf1e3"
+      },
+      "custom_css": [
+        ".section-content-wrapper { text-align: center; }",
+        ".email-signup-block { max-width: 36rem; }",
+        "h2 { font-size: clamp(2rem, 3.4vw, 3rem); text-wrap: balance; }",
+        ".text-block:last-child p { font-size: 0.84rem; line-height: 1.55; }",
+        "@media (max-width: 540px) { .email-signup__input-group { display: grid; grid-template-columns: minmax(0, 1fr); } }"
+      ]
     },
     "shop": {
       "type": "seed-table",
@@ -1083,25 +1063,344 @@
         "title": "Find your crunch",
         "anchor": "shop-blends"
       }
+    },
+    "trust": {
+      "type": "crunch-guide",
+      "name": "Shopping essentials",
+      "settings": {
+        "layout": "trust"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Delivery",
+            "detail": "See rates at checkout"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Secure checkout",
+            "detail": "Local payment options"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Returns",
+            "detail": "Ask about eligibility"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "FSSAI licence",
+            "detail": "20725022004138"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "trial": {
+      "type": "crunch-guide",
+      "name": "First taste",
+      "settings": {
+        "layout": "trial",
+        "title": "Start with 7-in-1",
+        "eyebrow": "Try a smaller pack",
+        "copy": "<p>Five seeds, roasted soybeans and white sesame. Try the smaller pack before you stock up.</p>",
+        "second": "7-in-1-super-seeds-mix",
+        "label": "Shop the starter pack"
+      }
+    },
+    "quiz": {
+      "type": "crunch-guide",
+      "name": "Find your crunch",
+      "settings": {
+        "layout": "quiz",
+        "title": "What’s your crunch personality?",
+        "eyebrow": "Find your crunch",
+        "copy": "<p>Answer 3 quick questions. We’ll pick your mix.</p>",
+        "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+        "second": "7-in-1-super-seeds-mix",
+        "label": "Your match",
+        "note": "<p>Contains soy and sesame.</p>"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "When do you reach for seeds?",
+            "detail": "Breakfast|Snack time|Evening",
+            "copy": "Sprinkle over oats just before serving.|Pack a handful for your afternoon break.|Fold it into homemade date bars."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Which flavour sounds good?",
+            "detail": "Light & nutty|Bold & hearty"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Is soy okay for you?",
+            "detail": "Yes|No"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "moments": {
+      "type": "crunch-guide",
+      "name": "A day with ReRa Vedic",
+      "settings": {
+        "layout": "moments",
+        "title": "One pack, four moments.",
+        "eyebrow": "A day with ReRa Vedic"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Morning",
+            "detail": "Sprinkle over oats, poha or curd."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "11 am desk break",
+            "detail": "Keep a small bowl of seeds by your desk."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Chocolate seed bars",
+            "detail": "Press dates and seeds into bars, then dip the ends in dark chocolate."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "After a workout",
+            "detail": "Top a chilled berry smoothie with seeds."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "swap": {
+      "type": "crunch-guide",
+      "name": "Snack swaps",
+      "settings": {
+        "layout": "swap",
+        "title": "Swap one snack. Keep the crunch.",
+        "eyebrow": "Snack swaps",
+        "copy": "<p>Next time you reach for something fried, try a handful of roasted seeds.</p>",
+        "label": "Usual snack",
+        "other": "ReRa Vedic swap"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Fried namkeen",
+            "detail": "Roasted seed mix"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Biscuits with tea",
+            "detail": "7-in-1 with chai"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Chips at your desk",
+            "detail": "A handful of 5-in-1"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "process": {
+      "type": "crunch-guide",
+      "name": "From seed to pack",
+      "settings": {
+        "layout": "process",
+        "title": "How your crunch is made",
+        "eyebrow": "From seed to pack"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Select",
+            "detail": "Pumpkin, sunflower, watermelon, chia and flax form the base."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Prepare",
+            "detail": "The ingredients are sorted and cleaned before roasting."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Roast",
+            "detail": "Roasting brings out the nutty aroma and crisp texture."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "Seal",
+            "detail": "The mix is sealed in a pouch. Reseal after opening to keep it crunchy."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "gift": {
+      "type": "crunch-guide",
+      "name": "Seasonal gifting",
+      "settings": {
+        "layout": "gift",
+        "title": "Give a little crunch",
+        "eyebrow": "New Year & Uttarayan",
+        "copy": "<p>Planning gifts for family, friends or your team? Ask about pairing both blends, personal notes and bulk orders.</p>",
+        "phone": "919773247445",
+        "label": "Ask about gift packs",
+        "link": "/pages/contact"
+      }
+    },
+    "challenge": {
+      "type": "crunch-guide",
+      "name": "30-day challenge",
+      "settings": {
+        "layout": "challenge",
+        "title": "Try the 30-Day Crunch Habit",
+        "eyebrow": "One spoon a day",
+        "copy": "<p>Try a new pairing each week. On days 29 and 30, repeat your two favourites.</p>",
+        "label": "Join the challenge",
+        "note": "<p>Sign up for challenge news and marketing emails. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Week 1",
+            "detail": "Top a warm breakfast bowl."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Week 2",
+            "detail": "Layer yogurt, fruit and seeds."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Week 3",
+            "detail": "Add crunch to a fresh salad."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "Week 4",
+            "detail": "Press dates and seeds into bars."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "founder": {
+      "type": "crunch-guide",
+      "name": "Our roots",
+      "settings": {
+        "layout": "founder",
+        "title": "The story behind ReRa Vedic",
+        "eyebrow": "Surat, Gujarat",
+        "copy": "<p>Founded by Dhruv Hirpara in Surat, ReRa Vedic began with two roasted blends. Our first collection brings the same ingredients from a quick breakfast to a shared snack at tea time.</p>"
+      }
+    },
+    "chat": {
+      "type": "crunch-guide",
+      "name": "Order support",
+      "settings": {
+        "layout": "chat",
+        "title": "Questions? Chat with us.",
+        "eyebrow": "Order support",
+        "copy": "<p>Ask about ingredients, delivery to your country or a bulk order.</p>",
+        "phone": "919773247445",
+        "label": "Chat on WhatsApp",
+        "link": "/pages/contact"
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "promise",
+    "trust",
     "shop",
+    "trial",
+    "quiz",
+    "moments",
+    "swap",
+    "story",
+    "process",
+    "gift",
+    "challenge",
+    "founder",
+    "faq",
+    "newsletter",
+    "chat",
     "categories",
     "product_list_fa6P9H",
     "signature",
-    "heritage",
-    "story",
     "bundles",
     "guide",
     "steps",
-    "reviews",
-    "gallery",
-    "journal",
-    "faq",
-    "newsletter",
-    "closing"
+    "promise",
+    "heritage",
+    "journal"
   ]
 }

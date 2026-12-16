@@ -18,30 +18,26 @@
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "gap": 12,
-            "background_color": "#fcf9f1",
-            "padding-block-start": 20,
-            "padding-block-end": 20,
-            "padding-inline-start": 20,
-            "padding-inline-end": 20
+            "gap": 14
           },
           "blocks": {
             "logo": {
               "type": "logo",
               "settings": {
-                "percent_width": 60
+                "percent_width": 100,
+                "unit": "percent"
               }
             },
             "text_LWt8Pz": {
               "type": "text",
               "settings": {
-                "text": "<h3>REARA VEDIC</h3>"
+                "text": "<h3>Everyday nutrition</h3>"
               }
             },
             "text_f9CFLH": {
               "type": "text",
               "settings": {
-                "text": "<p>Roasted seed mixes inspired by the everyday rituals of Indian kitchens.</p>"
+                "text": "<p>Two roasted blends, plenty of ways to enjoy them. Find your favourite crunch.</p>"
               }
             }
           },
@@ -61,13 +57,13 @@
             "title": {
               "type": "text",
               "settings": {
-                "text": "<h3>Quick links</h3>"
+                "text": "<h3>Shop</h3>"
               }
             },
             "links": {
               "type": "text",
               "settings": {
-                "text": "<p><a href=\"/\">Home</a></p><p><a href=\"/collections/all\">Shop All</a></p><p><a href=\"/collections/seeds?sort_by=best-selling\">Best Sellers</a></p><p><a href=\"/collections/seeds?sort_by=created-descending\">New Arrivals</a></p><p><a href=\"/#our-story\">Our Story</a></p>"
+                "text": "<p><a href=\"/#shop-5-idea0\">5-in-1 seed mix</a></p><p><a href=\"/#shop-7-idea1\">7-in-1 seed mix</a></p><p><a href=\"/collections/all\">Shop all products →</a></p>"
               }
             }
           },
@@ -86,13 +82,13 @@
             "title": {
               "type": "text",
               "settings": {
-                "text": "<h3>Customer support</h3>"
+                "text": "<h3>Discover</h3>"
               }
             },
             "links": {
               "type": "text",
               "settings": {
-                "text": "<p><a href=\"/#faq\">FAQs</a></p><p><a href=\"/account\">Track your order</a></p><p><a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
+                "text": "<p><a href=\"/#our-story\">Seed nutrition</a></p><p><a href=\"/#heritage\">Why ReRa Vedic</a></p><p><a href=\"/#faq\">FAQs</a></p>"
               }
             }
           },
@@ -111,13 +107,13 @@
             "title": {
               "type": "text",
               "settings": {
-                "text": "<h3>Contact us</h3>"
+                "text": "<h3>Help</h3>"
               }
             },
             "links": {
               "type": "text",
               "settings": {
-                "text": "<p><a href=\"/pages/contact\">Send us a message</a></p>"
+                "text": "<p><a href=\"/pages/contact\">Contact us</a></p><p><a href=\"/account\">Track your order</a></p><p><a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
               }
             },
             "payments": {
@@ -141,8 +137,8 @@
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
-        "gap": 20,
-        "background_color": "#f3ecdf",
+        "gap": 28,
+        "background_color": "#103e2b",
         "padding-block-start": 56,
         "padding-block-end": 48
       }
@@ -187,12 +183,12 @@
       "name": "t:names.utilities",
       "settings": {
         "section_width": "page-width",
-        "gap": 24,
-        "background_color": "{{ settings.color_palette.background }}",
+        "gap": 16,
+        "background_color": "#103e2b",
         "divider_thickness": 1,
-        "divider_color": "{{ settings.color_palette.color2 }}",
+        "divider_color": "#456855",
         "padding-block-start": 20,
-        "padding-block-end": 48
+        "padding-block-end": 24
       }
     }
   },

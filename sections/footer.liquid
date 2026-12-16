@@ -1,5 +1,7 @@
-
-
+{% comment %}
+  Section contract. Footer navigation, brand and payment groups.
+  @example Configure the four groups in the footer section group.
+{% endcomment %}
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -38,6 +40,11 @@
   <div
     class="
       footer-content
+      {% if total_blocks == 4 %}footer-content--columns{% endif %}
+      {% if section.settings.background_color != blank %}
+        {% assign footer_lightness = section.settings.background_color | color_brightness %}
+        {% if footer_lightness < 128 %}footer-content--dark{% endif %}
+      {% endif %}
       spacing-style
       {% if has_isolated_grid_item_desktop %}footer-content--isolated-grid-item-desktop{% endif %}
       {% if has_isolated_grid_item_tablet %}footer-content--isolated-grid-item-tablet{% endif %}
@@ -57,7 +64,7 @@
 {% stylesheet %}
   .footer-content {
     contain: content;
-    content-visibility: auto;
+    min-width: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--footer-gap);
@@ -96,6 +103,86 @@
     .footer-content--isolated-grid-item-desktop > :last-child {
       grid-column: 1 / -1;
     }
+  }
+  .footer-content--columns > .group-block {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-content--columns .logo-block {
+    width: min(10rem, 100%);
+  }
+
+  .footer-content--dark .logo-block__image {
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-content--columns .text-block :is(h3, p) {
+    margin: 0;
+    color: var(--color-foreground);
+  }
+
+  .footer-content--columns .text-block h3 {
+    font-size: clamp(1.35rem, 1.7vw, 1.65rem);
+    line-height: 1.25;
+  }
+
+  .footer-content--columns > .group-block:not(:first-child) h3 {
+    font: 700 .875rem/1.5 var(--font-body--family);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    padding-block-end: var(--padding-sm);
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / .25);
+  }
+
+  .footer-content--columns .text-block p {
+    max-width: 33ch;
+    font-size: .95rem;
+    line-height: 1.55;
+    color: rgb(var(--color-foreground-rgb) / .87);
+  }
+
+  .footer-content--columns .text-block a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .footer-content--columns .text-block a:is(:hover, :focus-visible) {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+
+  @media (min-width: 990px) {
+    .footer-content.footer-content--columns {
+      grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr));
+    }
+
+    .footer-content--columns > .group-block:first-child {
+      border-inline-end: 1px solid rgb(var(--color-foreground-rgb) / .22);
+      padding-inline-end: var(--footer-gap);
+    }
+  }
+
+  @media (max-width: 749px) {
+    .footer-content.footer-content--columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--padding-md);
+    }
+
+    .footer-content--columns > :is(:first-child, :last-child) {
+      grid-column: 1 / -1;
+    }
+
+    .footer-content--columns > :last-child {
+      border-block-start: 1px solid rgb(var(--color-foreground-rgb) / .22);
+      padding-block-start: var(--footer-gap);
+    }
+
+    .footer-content--columns .text-block a { min-height: 44px; }
   }
 {% endstylesheet %}
 

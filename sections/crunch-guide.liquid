@@ -1,0 +1,385 @@
+{% comment %}
+  Section contract. Merchant-configured shopping and serving guides for the two blends.
+  @example Configure a quiz with three ordered question cards and two product pickers.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign mode = s.layout
+  assign five = s.product
+  assign seven = s.second
+  assign phone = settings.vedic_whatsapp | default: s.phone | strip | remove: '+' | remove: ' '
+  assign uid = 'crunch-' | append: section.id
+  if mode == 'founder' and request.page_type == 'index'
+    assign uid = 'heritage'
+  endif
+  assign action = s.link
+  if mode == 'chat' or mode == 'gift'
+    if phone != blank
+      assign action = 'https://wa.me/' | append: phone
+    endif
+  endif
+%}
+<section class="cr cr--{{ mode }}" id="{{ uid }}">
+  <div class="cr__inner">
+    {% if s.title != blank %}
+      <header>
+        {% if s.eyebrow != blank %}<span>{{ s.eyebrow | escape }}</span>{% endif %}
+        <h2>{{ s.title | escape }}</h2>
+        {{ s.copy }}
+      </header>
+    {% endif %}
+    {% case mode %}
+      {% when 'quiz' %}
+        {% render 'add-to-cart-button-styles' %}
+        {% assign cart_text = 'actions.add_to_cart' | t %}
+        <div class="cr__quiz">
+          {% for block in section.blocks %}
+            {% assign question = forloop.index %}
+            {% assign answers = block.settings.detail | split: '|' %}
+            <fieldset {{ block.shopify_attributes }}>
+              <legend>{{ question }}. {{ block.settings.title | escape }}</legend>
+              {% for answer in answers %}
+                <label><input type="radio" name="{{ uid }}-{{ question }}" value="{{ forloop.index }}">{{ answer | strip | escape }}</label>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+          <div class="cr__result" aria-live="polite">
+            {% for i in (1..2) %}
+              {% liquid
+                assign item = five
+                if i == 2
+                  assign item = seven
+                endif
+                assign v = item.selected_or_first_available_variant
+                assign fid = uid | append: '-' | append: i
+                capture mix
+                  render 'seed-mix-key', item: item
+                endcapture
+              %}
+              <div class="cr__match cr__match--{{ i }}">
+                {% if mix != blank %}{% render 'seed-mix-image', mix: mix, position: 1, alt: '', sizes: '100px' %}{% endif %}
+                <div>
+                  <b>{{ s.label | escape }}</b>
+                  <h3>{{ item.title | escape }}</h3>
+                  {% assign tips = section.blocks.first.settings.copy | split: '|' %}
+                  {% for option in tips %}
+                    <span class="cr__tip">{{ option | strip | escape }}</span>
+                  {% endfor %}
+                  {% if mix == '7' and s.note != blank %}{{ s.note }}{% endif %}
+                  {% if item.available and item.requires_selling_plan == false %}
+                    <div class="cr__price">{{ v.title | escape }} · {{ v.price | money_with_currency }}
+                      {% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}
+                    </div>
+                    <product-form-component data-section-id="{{ section.id }}" data-product-id="{{ item.id }}" on:submit="/handleSubmit">
+                      <div class="visually-hidden" role="status" aria-atomic="true" ref="liveRegion"></div>
+                      {% form 'product', item, id: fid, data-type: 'add-to-cart-form' %}
+                        <input type="hidden" name="id" ref="variantId" value="{{ v.id }}">
+                        <input type="hidden" name="quantity" value="{{ v.quantity_rule.min | default: 1 }}">
+                        <span class="hidden" ref="addToCartTextError"><span class="svg-wrapper">{{ 'icon-error.svg' | inline_asset_content }}</span></span>
+                        {% render 'add-to-cart-button', product: item, can_add_to_cart: true, add_to_cart_text: cart_text, show_icon: true, class: 'add-to-cart-button' %}
+                      {% endform %}
+                    </product-form-component>
+                  {% elsif item.available %}<a href="{{ item.url }}">{{ item.title | escape }}</a>
+                  {% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% when 'trial' %}
+        {% assign pack = seven.variants | where: 'available', true | sort: 'price' | first %}
+        {% if pack %}
+          <a class="cr__pack" href="{{ pack.url }}">
+            {% render 'seed-mix-image', mix: '7', position: 1, alt: seven.title, sizes: '104px' %}
+            <span>{{ pack.title | escape }} · {{ pack.price | money_with_currency }}</span>
+            <span class="button">{{ s.label | escape }}</span>
+          </a>
+        {% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+      {% when 'swap' %}
+        <table>
+          <thead><tr><th scope="col">{{ s.label | escape }}</th><th scope="col">{{ s.other | escape }}</th></tr></thead>
+          <tbody>
+            {% for block in section.blocks %}
+              <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.title | escape }}</th><td>{{ block.settings.detail | escape }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% when 'gift', 'chat', 'founder' %}
+        {% if s.image %}{{ s.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '280,480,800', sizes: '(max-width: 749px) 88vw, 32vw' }}{% endif %}
+        {% if action != blank and s.label != blank %}<a class="button" href="{{ action | escape }}">{{ s.label | escape }}</a>{% endif %}
+        {% if mode == 'chat' and phone != blank %}
+          <a class="cr__float" href="{{ action | escape }}" aria-label="{{ 'vedic.whatsapp' | t }}">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 17a10 10 0 1 1 4 4l-6 1Z"/><path d="M8 7q-2 5 7 10l2-2-3-2-1 1-3-3 1-1-2-3Z"/></svg>
+          </a>
+        {% endif %}
+      {% else %}
+        <div class="cr__cards">
+          {% for block in section.blocks %}
+            <div {{ block.shopify_attributes }}>
+              {% if block.settings.image %}
+                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '240,400,600,800', sizes: '(max-width: 749px) 44vw, 23vw' }}
+              {% elsif mode == 'moments' %}
+                {% if block.id == 'c2' %}
+                  {% render 'seed-mix-image', mix: '7', position: 4, alt: block.settings.title, sizes: '(max-width: 749px) 44vw, 260px' %}
+                {% else %}
+                <div class="cr__photo">
+                  {% assign moments = images['rera-moments.jpg'] %}
+                  {% if moments != blank %}
+                    {{ moments | image_url: width: 1254 | image_tag: widths: '640,960,1254', sizes: '(max-width: 749px) 100vw, 50vw', loading: 'lazy', alt: '' }}
+                  {% else %}
+                    <img src="{{ 'rera-moments.jpg' | asset_url }}" width="1254" height="1254" loading="lazy" alt="">
+                  {% endif %}
+                </div>
+                {% endif %}
+              {% elsif mode == 'trust' %}
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  {% case forloop.index %}
+                    {% when 1 %}<path d="M2 6h13v11H2zM15 10h4l3 4v3h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
+                    {% when 2 %}<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M5 15h5"/>
+                    {% when 3 %}<path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>
+                    {% else %}<path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM7 12l4 4 6-7"/>
+                  {% endcase %}
+                </svg>
+              {% else %}<span>0{{ forloop.index }}</span>{% endif %}
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.detail | escape }}</p>
+            </div>
+          {% endfor %}
+        </div>
+        {% if mode == 'challenge' %}
+          {% assign signup_id = uid | append: '-signup' %}
+          {% form 'customer', id: signup_id %}
+            <input type="hidden" name="contact[tags]" value="newsletter,crunch-30">
+            {% if form.posted_successfully? %}<p role="status">{{ 'blocks.email_signup.success' | t }}</p>
+            {% else %}
+              {{ form.errors | default_errors }}
+              <input type="email" required name="contact[email]" autocomplete="email" placeholder="{{ 'blocks.email_signup.placeholder' | t }}" aria-label="{{ 'blocks.email_signup.label' | t }}">
+              <button class="button" type="submit">{{ s.label | escape }}</button>
+            {% endif %}
+          {% endform %}
+          {{ s.note }}
+        {% endif %}
+    {% endcase %}
+  </div>
+</section>
+{% stylesheet %}
+  .cr { --wash:color-mix(in srgb,var(--color-primary-button-background) 8%,var(--color-background)); text-align:center; overflow-wrap:anywhere; scroll-margin-block-start:7rem; }
+  .cr__inner { max-width:1200px; margin:auto; padding:clamp(2rem,5vw,4.5rem) 5%; }
+  .cr header { max-width:62ch; margin:0 auto 2rem; }
+  .cr h2 { font-size:clamp(2rem,3.4vw,3.5rem); line-height:1.08; text-wrap:balance; margin:0; }
+  .cr h3 { font-size:clamp(1.2rem,1.7vw,1.6rem); margin:0; }
+  .cr p { line-height:1.55; margin:.65rem auto 0; max-width:62ch; }
+  .cr header span,.cr__cards > div > span { display:block; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; margin-block-end:.85rem; }
+  .cr__cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.75rem,2vw,2rem); }
+  .cr__cards > div { min-width:0; text-align:start; }
+  .cr__cards img,.cr__photo { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:1.3rem; margin-block-end:1rem; }
+  .cr__photo { overflow:hidden; direction:ltr; position:relative; }
+  .cr .cr__photo img { width:202%; max-width:none; border-radius:0; display:block; margin:0; }
+  .cr__cards > :nth-child(even) .cr__photo img { margin-inline-start:-102%; }
+  .cr__cards > :nth-child(n+3) .cr__photo img { margin-block-start:-102%; }
+  .cr__photo img { position:absolute; inset:0 auto auto 0; }
+  .cr--trust .cr__inner { padding-block:1.5rem; }
+  .cr--trust .cr__cards { gap:0; }
+  .cr--trust .cr__cards > div { text-align:center; padding:.75rem .4rem; }
+  .cr--trust .cr__cards > div + div { border-inline-start:1px solid rgb(var(--color-foreground-rgb) / .16); }
+  .cr--trust svg { display:block; margin-inline:auto; width:46px; height:46px; padding:10px; background:var(--wash); border-radius:50%; }
+  .cr--trust .cr__cards p { font-family:var(--font-body--family); letter-spacing:normal; }
+  .cr__match { max-width:44rem; margin:auto; }
+  .cr__match > div { min-width:0; flex:1 1 16rem; }
+  .cr__match img { height:auto; border-radius:1rem; width:clamp(8rem,16vw,12rem); }
+  .cr__match p { font-size:.88rem; }
+  .cr__price { font-weight:700; margin-block:.75rem; }
+  .cr__price s { font-weight:400; margin-inline-start:.4rem; }
+  .cr__match .button { width:100%; }
+  @media(max-width:749px) {
+    .cr--trust .cr__cards > div:nth-child(odd) { border-inline-start:0; }
+    .cr--trust .cr__cards > div:nth-child(n+3) { border-block-start:1px solid rgb(var(--color-foreground-rgb) / .16); }
+  }
+  .cr--trust h3 { font:700 1rem/1.3 var(--font-body--family); margin-block-start:.5rem; }
+  .cr--trust p,.cr__quiz > p,.cr--challenge form + p { font-size:.86rem; margin-block-start:.4rem; }
+  .cr--trial,.cr--challenge,.cr--swap,.cr--chat { background:var(--wash); }
+  .cr:is(.cr--trial,.cr--chat,.cr--gift) .cr__inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; text-align:start; padding-block:2rem; }
+  .cr:is(.cr--trial,.cr--chat,.cr--gift) header { margin:0; flex:1 1 20rem; }
+  .cr:is(.cr--trial,.cr--chat,.cr--gift) h2 { font-size:clamp(1.7rem,2.5vw,2.6rem); }
+  .cr__pack,.cr__match,.cr--challenge form { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:1rem; }
+  .cr__pack { color:inherit; font-weight:700; }
+  .cr__pack img { width:6.5rem; height:auto; border-radius:1rem; }
+  .cr fieldset { margin:0; padding:0; border:none; min-width:0; }
+  .cr legend { width:100%; font-weight:700; margin-block-end:.6rem; }
+  .cr label { display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1rem; min-height:44px; border:1px solid rgb(var(--color-foreground-rgb) / .3); border-radius:.8rem; cursor:pointer; }
+  .cr input[type=radio] { margin:0; accent-color:var(--color-primary-button-background); }
+  .cr label:has(:checked) { background:var(--wash); border-color:currentColor; }
+  .cr label:has(:focus-visible) { outline:2px solid; }
+  .cr__quiz { display:grid; gap:1.25rem; }
+  .cr__quiz fieldset { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+  .cr__result,.cr__match,.cr__tip { display:none; }
+  .cr__quiz:has(fieldset:first-child :checked):has(fieldset:nth-child(2) :checked):has(fieldset:nth-child(3) :checked) .cr__result { display:block; }
+  .cr__quiz:has(fieldset:nth-child(2) [value="2"]:checked):has(fieldset:nth-child(3) [value="1"]:checked) .cr__match--2,
+  .cr__quiz:has(fieldset:nth-child(2) [value="1"]:checked,fieldset:nth-child(3) [value="2"]:checked) .cr__match--1 { display:flex; background:var(--wash); padding:1.5rem; border-radius:1.5rem; }
+  .cr__quiz:has(fieldset:first-child [value="1"]:checked) .cr__tip:nth-of-type(1),
+  .cr__quiz:has(fieldset:first-child [value="2"]:checked) .cr__tip:nth-of-type(2),
+  .cr__quiz:has(fieldset:first-child [value="3"]:checked) .cr__tip:nth-of-type(3) { display:block; margin-block:.75rem; }
+  .cr .button { max-width:100%; white-space:normal; margin-inline:auto; }
+  .cr table { border-collapse:collapse; width:100%; max-width:46rem; margin:auto; text-align:start; table-layout:fixed; }
+  .cr :is(th,td) { padding:1rem; text-align:start; border-block-end:1px solid rgb(var(--color-foreground-rgb) / .18); }
+  .cr :is(td,th:last-child) { background:var(--color-background); font-weight:700; }
+  .cr tbody th { font-weight:400; }
+  .cr--process .cr__cards > div,.cr--challenge .cr__cards > div { padding:1.2rem; background:var(--color-background); border-radius:1rem; }
+  .cr--process .cr__cards > div { background:var(--wash); }
+  .cr--challenge form { margin-block-start:1.5rem; }
+  .cr--challenge input { padding:1rem; border-radius:.6rem; width:min(100%,22rem); border:1px solid currentColor; }
+  .cr--challenge form .button { margin:0; }
+  .cr--founder img,.cr--gift img { max-width:min(100%,18rem); height:auto; border-radius:1rem; }
+  .cr__float { position:fixed; inset-inline-end:1rem; inset-block-end:calc(1rem + env(safe-area-inset-bottom)); display:grid; place-items:center; width:50px; height:50px; border-radius:50%; background:var(--color-primary-button-background); color:var(--color-primary-button-text); z-index:3; box-shadow:var(--shadow-button); }
+  @media(max-width:749px) {
+    .cr__cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cr__cards p { font-size:.86rem; }
+    .cr__pack { width:100%; }
+    .cr__pack .button { flex-basis:100%; }
+    .cr--challenge .cr__cards > div,.cr--process .cr__cards > div,.cr :is(th,td) { padding:.8rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:vedic.education",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:vedic.layout",
+      "options": [
+        {
+          "value": "trust",
+          "label": "t:vedic.promise"
+        },
+        {
+          "value": "trial",
+          "label": "t:vedic.product"
+        },
+        {
+          "value": "quiz",
+          "label": "t:vedic.faq"
+        },
+        {
+          "value": "moments",
+          "label": "t:vedic.gallery"
+        },
+        {
+          "value": "swap",
+          "label": "t:names.comparison_slider"
+        },
+        {
+          "value": "process",
+          "label": "t:vedic.steps"
+        },
+        {
+          "value": "gift",
+          "label": "t:vedic.collections"
+        },
+        {
+          "value": "challenge",
+          "label": "t:names.email_signup"
+        },
+        {
+          "value": "founder",
+          "label": "t:vedic.story"
+        },
+        {
+          "value": "chat",
+          "label": "t:vedic.whatsapp"
+        }
+      ],
+      "default": "process"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:vedic.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:vedic.title"
+    },
+    {
+      "type": "richtext",
+      "id": "copy",
+      "label": "t:vedic.copy"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:vedic.label"
+    },
+    {
+      "type": "text",
+      "id": "other",
+      "label": "t:vedic.secondary"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "t:vedic.description"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:vedic.link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:vedic.image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:vedic.product"
+    },
+    {
+      "type": "product",
+      "id": "second",
+      "label": "t:vedic.product"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "t:vedic.whatsapp"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:vedic.card",
+      "type": "card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:vedic.title"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "t:vedic.description"
+        },
+        {
+          "type": "text",
+          "id": "copy",
+          "label": "t:vedic.copy"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:vedic.image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:vedic.education"
+    }
+  ]
+}
+{% endschema %}

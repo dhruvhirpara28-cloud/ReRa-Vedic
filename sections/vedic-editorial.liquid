@@ -5,14 +5,16 @@
 {% liquid
   assign s = section.settings
   assign mode = s.layout
+  assign action_url = s.link
+  if mode == 'hero' and action_url == '/collections/all'
+    assign action_url = routes.all_products_collection_url
+  endif
   assign reason_count = 0
   capture panel_mix
     render 'seed-mix-key', item: s.product
   endcapture
   assign photo = s.image | default: s.product.featured_image
-  if mode == 'reviews'
-    assign photo = nil
-  endif
+  assign photo_alt = photo.alt | default: s.title
   assign anchor = 'vedic-' | append: section.id
   if request.page_type == 'index'
     case mode
@@ -26,14 +28,6 @@
   endif
 %}
 {% capture cards %}
-  {% if mode == 'reviews' and s.product.metafields.reviews.rating_count.value > 0 and s.product.metafields.reviews.rating.value != blank %}
-    {% assign score = s.product.metafields.reviews.rating.value %}
-    <article>
-      <strong>★ {{ score.rating }} / {{ score.scale_max }}</strong>
-      <h3>{{ s.product.title | escape }}</h3>
-      <a href="{{ s.product.url }}">{{ s.product.metafields.reviews.rating_count.value }} {{ 'content.reviews' | t }}</a>
-    </article>
-  {% endif %}
   {% for block in section.blocks %}
     {% capture entry %}
     {% if block.type == '@app' %}
@@ -94,7 +88,7 @@
 {% endcapture %}
 {% assign cards = cards | strip %}
 {% assign visible = true %}
-{% if mode == 'gallery' or mode == 'reviews' %}
+{% if mode == 'gallery' %}
   {% if cards == blank %}
     {% assign visible = false %}
   {% endif %}
@@ -108,8 +102,6 @@
         {% elsif photo == blank %}
           <img
             src="{{ 'reara-seeds-1536.jpg' | asset_url }}"
-            srcset="{{ 'reara-seeds-768.jpg' | asset_url }} 768w, {{ 'reara-seeds-1536.jpg' | asset_url }} 1536w"
-            sizes="(max-width: 749px) 100vw, 55vw"
             width="1536"
             height="1024"
             loading="eager"
@@ -123,9 +115,9 @@
           {% endif %}
           {% render 'seed-mix-image', mix: panel_mix, position: photo_number, alt: s.product.title, sizes: '(max-width: 749px) 100vw, 45vw' %}
         {% elsif mode == 'hero' %}
-          {{ photo | image_url: width: 1920 | image_tag: widths: '480,720,960,1280,1600,1920', sizes: '(max-width: 749px) 100vw, 58vw', loading: 'eager', fetchpriority: 'high' }}
+          {{ photo | image_url: width: 1920 | image_tag: alt: photo_alt, widths: '480,720,960,1280,1600,1920', sizes: '(max-width: 749px) 100vw, 58vw', loading: 'eager', fetchpriority: 'high' }}
         {% else %}
-          {{ photo | image_url: width: 1400 | image_tag: widths: '360,540,720,960,1400', sizes: '(max-width: 749px) 100vw, 45vw', loading: 'lazy' }}
+          {{ photo | image_url: width: 1400 | image_tag: alt: photo_alt, widths: '360,540,720,960,1400', sizes: '(max-width: 749px) 100vw, 45vw', loading: 'lazy' }}
         {% endif %}
       </div>
     {% endif %}
@@ -152,7 +144,7 @@
       {% endif %}
       {% if s.label != blank and s.link != blank %}
         <div class="rv__actions">
-          <a class="button" href="{{ s.link | escape }}">{{ s.label | escape }}</a>
+          <a class="button" href="{{ action_url | escape }}">{{ s.label | escape }}</a>
           {% if s.secondary != blank and s.destination != blank %}
             <a href="{{ s.destination | escape }}">{{ s.secondary | escape }}</a>
           {% endif %}
@@ -184,13 +176,64 @@
   .rv--photo { display: grid; grid-template-columns: 45% 55%; background: var(--rv-wash); text-align: start; }
   .rv--photo .rv__body { align-self: center; margin: 0; padding-inline: 10%; }
   .rv--photo p { margin-inline: 0; }
+  .rv--story .rv__body {
+    min-width: 0;
+    padding: clamp(2rem, 4vw, 4.5rem) 8%;
+    color: var(--color-foreground);
+    font-family: var(--font-body--family);
+  }
+  .rv--story .rv__kicker {
+    margin-block-end: .8rem;
+    font: var(--font-subheading--weight) .8125rem/1.45 var(--font-subheading--family);
+    letter-spacing: .11em;
+  }
+  .rv--story h2 {
+    margin-inline: 0;
+    max-width: 22ch;
+    color: inherit;
+    font: var(--font-heading--style) var(--font-heading--weight) clamp(2rem, 3.5vw, 3.25rem)/1.13 var(--font-heading--family);
+    letter-spacing: -.02em;
+  }
+  .rv--story p {
+    margin-block: 1.25rem 0;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--rv-accent);
+    color: inherit;
+    font: var(--font-body--weight) clamp(1rem, 1.12vw, 1.125rem)/1.55 var(--font-body--family);
+    text-wrap: pretty;
+  }
+  .rv--story p strong {
+    display: block;
+    margin-block-end: .25rem;
+    font: var(--font-subheading--weight) 1.12em/1.35 var(--font-subheading--family);
+  }
+  .rv--story .rv__actions { margin-block-start: 1.5rem; }
+  .rv--story .rv__actions .button { font-size: .9375rem; line-height: 1.4; white-space: normal; max-width: 100%; }
+  @media (min-width: 750px) and (max-width: 989px) {
+    .rv--story { grid-template-columns: 42% 58%; }
+    .rv--story .rv__body { padding: 2rem 6%; }
+  }
+  @media (max-width: 749px) {
+    .rv--story .rv__media { width: 100%; aspect-ratio: 3/2; }
+    .rv--story .rv__media img { object-position: 50% 60%; }
+    .rv--story p { margin-block-start: 1rem; padding-inline-start: .8rem; }
+    .rv--story .rv__actions .button { width: 100%; }
+  }
   .rv--photo .rv__actions { justify-content: start; }
   .rv__media { min-width: 0; position: relative; min-height: 26rem; }
   .rv__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .rv--education .rv__media img, .rv--closing .rv__media img { object-fit: contain; background: white; }
-  .rv--hero { grid-template-columns: 45% 55%; }
   .rv--hero .rv__media { grid-area: 1 / 2; min-height: 0; aspect-ratio: 3/2; align-self: center; width: 100%; }
-  .rv--hero .rv__body { padding-inline-end: 4%; }
+  .rv--hero .rv__body { min-width: 0; padding: clamp(1.5rem, 4vw, 5rem) 8%; }
+  .rv--hero h1 { font-size: clamp(2rem, 4.4vw, 5.25rem); line-height: 1.08; }
+  .rv--hero .rv__kicker { letter-spacing: .12em; margin-block-end: .8rem; }
+  .rv--hero .rv__actions { margin-block-start: 1.4rem; }
+  .rv--hero .button { min-width: min(11rem, 100%); }
+  @media (min-width: 750px) and (max-width: 989px) {
+    .rv--hero .rv__body { padding: 1.25rem 6%; }
+    .rv--hero p { font-size: .94rem; line-height: 1.45; }
+    .rv--hero .rv__kicker { font-size: .68rem; }
+  }
   .rv__grid { display: grid; gap: var(--padding-xl); grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); margin-block-start: 2.4rem; }
   .rv article { min-width: 0; position: relative; }
   .rv article a::after { content: ''; position: absolute; inset: 0; }
@@ -259,11 +302,26 @@
     .rv--photo .rv__body { padding: 2rem 5%; width: 100%; }
     .rv__media { min-height: 0; aspect-ratio: 4/3; }
     .rv--hero .rv__media { min-height: 0; aspect-ratio: 3/2; }
+    .rv--hero .rv__body { text-align: center; padding: 1.5rem 5% 2rem; }
+    .rv--hero h1 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+    .rv--hero p { margin-inline: auto; line-height: 1.5; }
+    .rv--hero .rv__actions { justify-content: center; }
+    .rv--hero .button { width: min(100%, 21rem); }
     .rv__actions { gap: .8rem; font-size: .85rem; margin-block-start: 1rem; }
     .rv__actions .button { padding-inline: 1rem; font-size: .8rem; }
     .rv--collections article:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - .5rem); justify-self: center; }
     .rv--promise article { flex-direction: column; }
-    .rv--promise .rv__grid,.rv--collections .rv__grid,.rv--gallery .rv__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+    .rv--promise .rv__grid,.rv--collections .rv__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+    .rv--gallery .rv__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(86%, 22rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: .35rem;
+      gap: var(--padding-md);
+    }
+    .rv--gallery article { scroll-snap-align: center; }
   }
 {% endstylesheet %}
 
@@ -303,10 +361,6 @@
         {
           "value": "education",
           "label": "t:vedic.education"
-        },
-        {
-          "value": "reviews",
-          "label": "t:vedic.reviews"
         },
         {
           "value": "gallery",

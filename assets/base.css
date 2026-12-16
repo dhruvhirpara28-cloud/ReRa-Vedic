@@ -923,6 +923,21 @@ button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
   --button-border-color: var(--color-primary-button-hover-border);
 }
 
+/* Match purchase controls to the selected size buttons. */
+.product-information__grid {
+  --purchase-radius: min(10px, var(--variant-picker-button-radius));
+}
+
+.product-information__grid :is(variant-picker, .product-form-buttons) {
+  --variant-picker-button-radius: var(--purchase-radius);
+}
+
+.product-form-buttons {
+  --style-border-radius-buttons-primary: var(--variant-picker-button-radius);
+  --style-border-radius-buttons-secondary: var(--variant-picker-button-radius);
+  --style-border-radius-inputs: var(--variant-picker-button-radius);
+}
+
 /* Needed to override the default Shopify styles */
 button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
   background-color: var(--button-background-color);

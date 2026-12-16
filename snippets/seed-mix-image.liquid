@@ -14,17 +14,22 @@
 {%- enddoc -%}
 {% liquid
   assign base = 'rera-mix-' | append: mix | append: '-' | append: position
-  if base == 'rera-mix-5-5'
-    assign base = 'rera-mix-5-pumpkin-soup'
+  assign filename = base | append: '-1200.jpg'
+  assign photo = images[filename]
+  if photo != blank
+    assign small = photo | image_url: width: 240
+    assign medium = photo | image_url: width: 640
+    assign large = photo | image_url: width: 1200
+  else
+    assign large = filename | asset_url
   endif
-  assign small = base | append: '-240.jpg' | asset_url
-  assign medium = base | append: '-640.jpg' | asset_url
-  assign large = base | append: '-1200.jpg' | asset_url
 %}
 <img
   src="{{ large }}"
-  srcset="{{ small }} 240w, {{ medium }} 640w, {{ large }} 1200w"
-  sizes="{{ sizes | default: '100vw' | escape }}"
+  {% if photo != blank %}
+    srcset="{{ small }} 240w, {{ medium }} 640w, {{ large }} 1200w"
+    sizes="{{ sizes | default: '100vw' | escape }}"
+  {% endif %}
   width="1200"
   height="1200"
   alt="{{ alt | escape }}"
