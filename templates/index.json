@@ -124,12 +124,13 @@
     "featured": {
       "type": "rv-featured",
       "settings": {
+        "columns_mobile": "1",
+        "bg_color": "#FBF9F1",
         "products": [
           "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
           "7-in-1-super-seeds-mix"
         ],
         "collection": "seeds",
-        "bg_color": "#FFFFFF",
         "button_link": "shopify://collections/all"
       }
     },
@@ -232,149 +233,10 @@
       ],
       "settings": {}
     },
-    "compare": {
-      "type": "rv-compare",
-      "blocks": {
-        "m5": {
-          "type": "mix",
-          "settings": {
-            "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-            "label": "5 SEEDS",
-            "title": "5-in-1 Roasted Seeds Mix",
-            "text": "Our everyday five-seed blend.",
-            "included": "Pumpkin, Sunflower, Chia, Flax, Watermelon",
-            "flavours": "Salted, Unflavoured",
-            "allergen_label": "Allergen information:",
-            "allergen": "Made with pumpkin, sunflower, chia, flax and watermelon seeds. Please check the pack label for full allergen details.",
-            "button_label": "Shop Now"
-          }
-        },
-        "m7": {
-          "type": "mix",
-          "settings": {
-            "product": "7-in-1-super-seeds-mix",
-            "label": "7 SEEDS",
-            "title": "7-in-1 Roasted Seeds Mix",
-            "text": "The same five seeds, plus soybean and white sesame.",
-            "included": "Pumpkin, Sunflower, Chia, Flax, Watermelon, Soybean, White Sesame",
-            "flavours": "Salted, Unflavoured",
-            "allergen_label": "Contains soybean and sesame.",
-            "allergen": "Please check the pack label for full allergen details.",
-            "featured": true,
-            "button_label": "Shop Now"
-          }
-        }
-      },
-      "block_order": [
-        "m5",
-        "m7"
-      ],
-      "settings": {}
-    },
     "story": {
       "type": "rv-story",
       "settings": {
         "image": "shopify://shop_images/rera-mix-story-1-1200.jpg"
-      }
-    },
-    "enjoy": {
-      "type": "rv-enjoy",
-      "blocks": {
-        "e1": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-moments.jpg",
-            "focal_x": 0,
-            "focal_y": 100,
-            "zoom": 200,
-            "title": "Straight from the Pack",
-            "text": "Enjoy a handful any time of day, with chai or on its own."
-          }
-        },
-        "e2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-moments.jpg",
-            "focal_x": 0,
-            "focal_y": 0,
-            "zoom": 200,
-            "title": "Breakfast & Yoghurt Bowls",
-            "text": "Sprinkle 1–2 tablespoons over oats, curd, yoghurt or fruit."
-          }
-        },
-        "e3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-5-1200.jpg",
-            "focal_x": 50,
-            "focal_y": 50,
-            "zoom": 100,
-            "title": "Salads & Everyday Meals",
-            "text": "Add crunch to salads, soups, roti, sabzi or khichdi."
-          }
-        },
-        "e4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-moments.jpg",
-            "focal_x": 100,
-            "focal_y": 0,
-            "zoom": 200,
-            "title": "On-the-Go Snacking",
-            "text": "Keep a little close for office breaks, travel and workouts."
-          }
-        }
-      },
-      "block_order": [
-        "e1",
-        "e2",
-        "e3",
-        "e4"
-      ],
-      "settings": {}
-    },
-    "flavours": {
-      "type": "rv-flavours",
-      "blocks": {
-        "f1": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-1-1200.jpg",
-            "eyebrow": "FLAVOUR",
-            "title": "Salted",
-            "text": "A light touch of salt that brings out the roasted flavour.",
-            "button_label": "Shop Salted",
-            "link": "shopify://collections/seeds",
-            "bg_color": "#234D35",
-            "text_color": "#F8F4E9",
-            "light_button": true,
-            "decor": "branch",
-            "decor_color": "#C9A45C"
-          }
-        },
-        "f2": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-5-1-1200.jpg",
-            "eyebrow": "FLAVOUR",
-            "title": "Unflavoured",
-            "text": "Simply roasted seeds for a clean, classic crunch.",
-            "button_label": "Shop Unflavoured",
-            "link": "shopify://collections/seeds",
-            "bg_color": "#E8DDC7",
-            "text_color": "#30291F",
-            "light_button": false,
-            "decor": "sprig",
-            "decor_color": "#234D35"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2"
-      ],
-      "settings": {
-        "bg_color": "#FFFFFF"
       }
     },
     "reviews": {
@@ -453,6 +315,156 @@
         "decor_color": "#C9A45C",
         "decor_opacity": 12
       }
+    },
+    "quiz": {
+      "type": "crunch-guide",
+      "name": "Find your crunch",
+      "settings": {
+        "layout": "quiz",
+        "title": "What’s your crunch personality?",
+        "eyebrow": "Find your crunch",
+        "copy": "<p>Answer five quick questions to find your roasted seed mix.</p>",
+        "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+        "second": "7-in-1-super-seeds-mix",
+        "label": "Your match",
+        "note": "<p>Contains soy and sesame.</p>"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "When do you reach for seeds?",
+            "detail": "Breakfast|Snack time|Evening",
+            "copy": "Sprinkle over oats just before serving.|Pack a handful for your afternoon break.|Fold it into homemade date bars."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Which flavour sounds good?",
+            "detail": "Light & nutty|Bold & hearty"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "How do you like your seeds?",
+            "detail": "Sprinkled over a meal|By the handful"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "What kind of crunch do you prefer?",
+            "detail": "Small, delicate seeds|A mix of seeds and chunky bites"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "title": "Are both soy and sesame okay for you?",
+            "detail": "Yes|No or unsure"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "moments": {
+      "type": "crunch-guide",
+      "name": "A day with ReRa Vedic",
+      "settings": {
+        "layout": "moments",
+        "title": "One pack, four moments.",
+        "eyebrow": "A day with ReRa Vedic"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Morning",
+            "detail": "Sprinkle over oats, poha or curd."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "11 am desk break",
+            "detail": "Keep a small bowl of seeds by your desk."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Chocolate seed bars",
+            "detail": "Press dates and seeds into bars, then dip the ends in dark chocolate."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "After a workout",
+            "detail": "Top a chilled berry smoothie with seeds."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "challenge": {
+      "type": "crunch-guide",
+      "name": "30-day challenge",
+      "settings": {
+        "layout": "challenge",
+        "title": "Try the 30-Day Crunch Habit",
+        "eyebrow": "One spoon a day",
+        "copy": "<p>Try a new pairing each week. On days 29 and 30, repeat your two favourites.</p>"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Week 1",
+            "detail": "Top a warm breakfast bowl."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Week 2",
+            "detail": "Layer yogurt, fruit and seeds."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Week 3",
+            "detail": "Add crunch to a fresh salad."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "Week 4",
+            "detail": "Press dates and seeds into bars."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
     }
   },
   "order": [
@@ -460,11 +472,11 @@
     "trust",
     "categories",
     "featured",
+    "quiz",
     "ingredients",
-    "compare",
     "story",
-    "enjoy",
-    "flavours",
+    "moments",
+    "challenge",
     "reviews",
     "blog",
     "faq",

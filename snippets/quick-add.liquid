@@ -3,6 +3,7 @@
 
   @param {object} product - The product object
   @param {string} section_id - The section ID
+  @param {boolean} [featured_actions] - Display the current pack form beside a Quick View link.
   @param {object} [block] - The block object
 {%- enddoc -%}
 
@@ -49,6 +50,16 @@
     assign render_choose = true
   endif
 
+  if featured_actions
+    assign product_form_id = product_form_id | append: section_id
+    assign render_add = true
+    assign render_choose = true
+    assign add_to_cart_text = 'actions.add_to_cart' | t
+    unless can_add_to_cart
+      assign add_to_cart_text = 'rera.sold_out' | t
+    endunless
+  endif
+
   if uses_selling_plans
     assign initial_button = 'choose'
     assign render_add = false
@@ -78,7 +89,7 @@
   quick-add modal via quick-add-component/handleClick - so it lives outside the form.
 {% endcomment %}
 <quick-add-component
-  class="quick-add custom-color-quick-add"
+  class="{% if featured_actions %}rv-blend__actions{% else %}quick-add custom-color-quick-add{% endif %}"
   ref="quickAdd"
   data-product-title="{{ product.title }}"
   data-product-id="{{ product.id }}"
@@ -92,7 +103,7 @@
       data-section-id="{{ section_id }}"
       data-product-id="{{ product.id }}"
       on:submit="/handleSubmit"
-      class="quick-add__product-form-component"
+      {% unless featured_actions %}class="quick-add__product-form-component"{% endunless %}
     >
       <div
         class="visually-hidden"
@@ -116,9 +127,13 @@
           name="quantity"
           value="{% if variant.quantity_rule.min %}{{ variant.quantity_rule.min }}{% else %}1{% endif %}"
         >
+        {% assign button_class = 'quick-add__button quick-add__button--add add-to-cart-button' %}
+        {% if featured_actions %}
+          {% assign button_class = 'rv-blend__add add-to-cart-button' %}
+        {% endif %}
         {% render 'add-to-cart-button',
           add_to_cart_text: add_to_cart_text,
-          class: 'quick-add__button quick-add__button--add add-to-cart-button',
+          class: button_class,
           can_add_to_cart: can_add_to_cart,
           show_icon: true,
           product: product
@@ -127,7 +142,18 @@
     </product-form-component>
   {% endif %}
 
-  {% if render_choose %}
+  {% if featured_actions %}
+    <a class="rv-blend__view" href="{{ product.url }}"
+      aria-label="{{ 'rera.quick_view' | t | escape }} – {{ product.title | escape }}"
+      {% if settings.quick_add or settings.mobile_quick_add %}
+        on:click="quick-add-component/handleClick" aria-haspopup="dialog"
+      {% endif %}
+    >
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/>
+      </svg>
+    </a>
+  {% elsif render_choose %}
     <button
       class="button quick-add__button quick-add__button--choose add-to-cart-button"
       name="add"

@@ -21,7 +21,7 @@
     assign medium = photo | image_url: width: 640
     assign large = photo | image_url: width: 1200
   else
-    assign large = filename | asset_url
+    assign large = filename | file_url
   endif
 %}
 <img

@@ -775,45 +775,6 @@
         "bg_color": "#FFFFFF"
       }
     },
-    "compare": {
-      "type": "rv-compare",
-      "blocks": {
-        "m5": {
-          "type": "mix",
-          "settings": {
-            "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-            "label": "5 SEEDS",
-            "title": "5-in-1 Roasted Seeds Mix",
-            "text": "Our everyday five-seed blend.",
-            "included": "Pumpkin, Sunflower, Chia, Flax, Watermelon",
-            "flavours": "Salted, Unflavoured",
-            "allergen_label": "Allergen information:",
-            "allergen": "Made with pumpkin, sunflower, chia, flax and watermelon seeds. Please check the pack label for full allergen details.",
-            "button_label": "Shop Now"
-          }
-        },
-        "m7": {
-          "type": "mix",
-          "settings": {
-            "product": "7-in-1-super-seeds-mix",
-            "label": "7 SEEDS",
-            "title": "7-in-1 Roasted Seeds Mix",
-            "text": "The same five seeds, plus soybean and white sesame.",
-            "included": "Pumpkin, Sunflower, Chia, Flax, Watermelon, Soybean, White Sesame",
-            "flavours": "Salted, Unflavoured",
-            "allergen_label": "Contains soybean and sesame.",
-            "allergen": "Please check the pack label for full allergen details.",
-            "featured": true,
-            "button_label": "Shop Now"
-          }
-        }
-      },
-      "block_order": [
-        "m5",
-        "m7"
-      ],
-      "settings": {}
-    },
     "reviews": {
       "type": "rv-reviews",
       "settings": {}
@@ -830,7 +791,6 @@
     "details",
     "ingredients",
     "enjoy",
-    "compare",
     "reviews",
     "product_recommendations_qggXJq",
     "pairs",

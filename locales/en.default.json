@@ -359,6 +359,7 @@
     }
   },
   "rera": {
+    "quick_view": "Quick view",
     "add_to_cart": "Quick add",
     "adding": "Adding…",
     "added": "Added to cart",

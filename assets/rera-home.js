@@ -34,7 +34,8 @@
 
     update() {
       const selected = this.selectedOptions();
-      const variant = this.product.variants.find((v) => v.options.every((value, i) => selected[i] == null || selected[i] === value));
+      const id = this.querySelector('input[name="id"]:checked')?.value || (!selected.length && this.idInput?.value);
+      const variant = id ? this.product.variants.find((v) => String(v.id) === id) : this.product.variants.find((v) => v.options.every((value, i) => selected[i] == null || selected[i] === value));
       this.variant = variant;
       if (!variant) {
         this.setButton(false, this.strings.unavailable);
@@ -47,6 +48,8 @@
       if (now) now.textContent = variant.price;
       if (was) was.textContent = variant.compare || '';
       if (weight && variant.weight) weight.textContent = variant.weight;
+      const discount = this.querySelector('[data-rv-discount]');
+      if (discount) discount.textContent = variant.discount ? '−' + variant.discount + '%' : '';
       const sale = this.querySelector('[data-rv-sale]');
       if (sale) sale.hidden = !variant.compare;
       const sold = this.querySelector('[data-rv-soldout]');
@@ -96,7 +99,7 @@
         this.announce(this.strings.error);
       } finally {
         this.removeAttribute('aria-busy');
-        this.setButton(true, this.strings.add);
+        this.update();
       }
     }
   }

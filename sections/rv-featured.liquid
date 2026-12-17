@@ -37,7 +37,7 @@
     {%- if count > 0 -%}
       <ul class="rv-grid rv-fp__grid rv-fp__grid--count-{{ count | at_most: 4 }}" role="list" style="--rv-cols: {{ s.columns }}; --rv-cols-m: {{ s.columns_mobile }};">
         {%- for p in items limit: s.limit -%}
-          <li>{% render 'rv-product-card', product: p, show_rating: s.show_rating, show_secondary: s.show_secondary, show_options: s.show_options %}</li>
+          <li>{% render 'rv-product-card', product: p, card_settings: s, section_id: section.id, show_rating: s.show_rating, show_secondary: s.show_secondary, show_options: s.show_options %}</li>
         {%- endfor -%}
       </ul>
     {%- endif -%}
@@ -73,6 +73,42 @@
       "type": "textarea",
       "id": "text",
       "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "blend_5_tag",
+      "label": "t:options.subheading",
+      "default": "Light & nutty"
+    },
+    {
+      "type": "text",
+      "id": "blend_5_title",
+      "label": "t:options.heading",
+      "default": "5-in-1 Roasted Mix"
+    },
+    {
+      "type": "textarea",
+      "id": "blend_5_copy",
+      "label": "t:vedic.description",
+      "default": "Pumpkin, sunflower, watermelon, chia and flax. Spoon over oats or snack straight from the pack."
+    },
+    {
+      "type": "text",
+      "id": "blend_7_tag",
+      "label": "t:options.subheading",
+      "default": "Bold & hearty"
+    },
+    {
+      "type": "text",
+      "id": "blend_7_title",
+      "label": "t:options.heading",
+      "default": "7-in-1 Roasted Mix"
+    },
+    {
+      "type": "textarea",
+      "id": "blend_7_copy",
+      "label": "t:vedic.description",
+      "default": "Our five seeds plus roasted soybean and white sesame. Fold into seed bars for extra bite. Contains soy and sesame."
     },
     {
       "type": "product_list",

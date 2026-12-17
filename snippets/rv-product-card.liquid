@@ -2,6 +2,8 @@
   RERA product card: 4:5 photo with hover image, title, weight and flavour, live price and compare-at price,
   optional rating, variant pills and Quick add (uses the theme cart drawer through rera-home.js).
 
+  @param {object} [card_settings] - Featured section copy for the two blends
+  @param {string} [section_id] - Unique section identifier for radio groups
   @param {product} product - Product to show
   @param {boolean} [show_rating] - Show the star rating when the product has reviews
   @param {boolean} [show_secondary] - Swap to the second image on hover
@@ -12,6 +14,18 @@
   {% render 'rv-product-card', product: product, show_rating: true, show_secondary: true, show_options: true %}
 {% enddoc %}
 {%- liquid
+  assign add_key = 'rera.add_to_cart'
+  if request.page_type == 'index'
+    capture mix
+      render 'seed-mix-key', item: product
+    endcapture
+  endif
+  if mix != blank
+    assign prefix = 'blend_' | append: mix
+    assign tag_key = prefix | append: '_tag'
+    assign title_key = prefix | append: '_title'
+    assign copy_key = prefix | append: '_copy'
+  endif
   assign current = product.selected_or_first_available_variant
   assign weight_index = -1
   assign flavour_index = -1
@@ -24,16 +38,23 @@
     endif
   endfor
   assign img_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
-  assign uid = section.id | append: '-' | append: product.id
+  assign uid = section_id | append: '-' | append: product.id
 -%}
-<rv-product-card class="rv-pcard">
-  <a class="rv-pcard__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-    {%- if product.featured_media -%}
+{% if mix != blank %}
+  <product-card class="rv-pcard rv-blend rv-blend--{{ mix }}" data-product-id="{{ product.id }}" data-no-navigation>
+{% else %}
+  <rv-product-card class="rv-pcard">
+{% endif %}
+  <a class="rv-pcard__media" {% if mix != blank %}ref="productCardLink"{% endif %} href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if mix != blank -%}
+      {% render 'seed-mix-image', mix: mix, position: 1, alt: '', sizes: '(max-width: 749px) 90vw, (max-width: 1100px) 44vw, 470px' %}
+      {% render 'seed-mix-image', mix: mix, position: 2, alt: '', sizes: '100px', class: 'rv-blend__detail' %}
+    {%- elsif product.featured_media -%}
       {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
-    {%- if show_secondary and product.media.size > 1 -%}
+    {%- if mix == blank and show_secondary and product.media.size > 1 -%}
       {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
     {%- endif -%}
     <span class="rv-pcard__badges">
@@ -42,11 +63,17 @@
     </span>
   </a>
   <div class="rv-pcard__body">
+    {% if mix != blank %}
+      {% if card_settings[tag_key] != blank %}<p class="rv-blend__tag">{{ card_settings[tag_key] | escape }}</p>{% endif %}
+      <h3 class="rv-pcard__title"><a href="{{ product.url }}">{{ card_settings[title_key] | default: product.title | escape }}</a></h3>
+      {% if card_settings[copy_key] != blank %}<p class="rv-blend__copy">{{ card_settings[copy_key] | escape }}</p>{% endif %}
+    {% else %}
     <h3 class="rv-pcard__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
     <p class="rv-pcard__meta">
       {%- if weight_index >= 0 -%}<span data-rv-weight>{{ current.options[weight_index] | escape }}</span>{%- endif -%}
       {%- if flavour_index >= 0 -%}<span>{{ current.options[flavour_index] | escape }}</span>{%- endif -%}
     </p>
+    {% endif %}
     {%- liquid
       assign rating = product.metafields.reviews.rating.value
       assign rating_count = product.metafields.reviews.rating_count.value | default: 0
@@ -58,14 +85,20 @@
         <span aria-hidden="true">{{ rating.rating | round: 1 }} ({{ rating_count }})</span>
       </p>
     {%- endif -%}
-    <p class="rv-price">
-      <span class="rv-price__now" data-rv-price>{{ current.price | money }}</span>
+    <p class="rv-price" aria-live="polite">
+      <span class="rv-price__now" data-rv-price>{% if mix != blank %}{{ current.price | money_with_currency }}{% else %}{{ current.price | money }}{% endif %}</span>
       <s class="rv-price__was" data-rv-compare>{% if current.compare_at_price > current.price %}{{ current.compare_at_price | money }}{% endif %}</s>
+      {% if mix != blank %}
+        <span data-rv-discount>{% if current.compare_at_price > current.price %}−{{ current.compare_at_price | minus: current.price | times: 100.0 | divided_by: current.compare_at_price | round }}%{% endif %}</span>
+      {% endif %}
     </p>
+    {% if mix != blank %}
+      {% render 'quick-add', product: product, section_id: section_id, featured_actions: true %}
+    {% else %}
     <form class="rv-pcard__form" action="{{ routes.cart_add_url }}" method="post" style="display: contents;">
       <input type="hidden" name="id" value="{{ current.id }}" data-rv-variant-id>
       <input type="hidden" name="quantity" value="1">
-      {%- if show_options and product.has_only_default_variant == false -%}
+      {%- if mix == blank and show_options and product.has_only_default_variant == false -%}
         {%- for option in product.options_with_values -%}
           {%- if option.values.size > 1 -%}
             <fieldset class="rv-opts" data-rv-option-group>
@@ -87,17 +120,21 @@
       <div class="rv-pcard__cta">
         <button type="submit" class="rv-btn" data-rv-add {% unless current.available %}disabled{% endunless %}>
           <svg class="rv-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 5h11l-1 8.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 0 1 5 0v1"/></svg>
-          <span data-rv-label>{% if current.available %}{{ 'rera.add_to_cart' | t }}{% else %}{{ 'rera.sold_out' | t }}{% endif %}</span>
+          <span data-rv-label>{% if current.available %}{{ add_key | t }}{% else %}{{ 'rera.sold_out' | t }}{% endif %}</span>
           <span class="rv-sr">: {{ product.title | escape }}</span>
         </button>
       </div>
     </form>
     <p class="rv-pcard__status" data-rv-status role="status" aria-live="polite" aria-atomic="true"></p>
+    {% endif %}
   </div>
+{% if mix != blank %}
+</product-card>
+{% else %}
   <script type="application/json">
     {
       "strings": {
-        "add": {{ 'rera.add_to_cart' | t | json }},
+        "add": {{ add_key | t | json }},
         "adding": {{ 'rera.adding' | t | json }},
         "added": {{ 'rera.added' | t | json }},
         "soldOut": {{ 'rera.sold_out' | t | json }},
@@ -109,7 +146,8 @@
           {
             "id": {{ v.id }},
             "options": {{ v.options | json }},
-            "price": {{ v.price | money | json }},
+            "price": {% if mix != blank %}{{ v.price | money_with_currency | json }}{% else %}{{ v.price | money | json }}{% endif %},
+            "discount": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}0{% endif %},
             "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %},
             "available": {{ v.available | json }},
             "weight": {% if weight_index >= 0 %}{{ v.options[weight_index] | json }}{% else %}""{% endif %}
@@ -119,3 +157,71 @@
     }
   </script>
 </rv-product-card>
+{% endif %}
+
+{% stylesheet %}
+  .rv-fp .rv-fp__grid:has(.rv-blend) { list-style: none; padding: 0; margin-inline: auto; }
+  .rv-fp .rv-fp__grid--count-2:has(.rv-blend) {
+    max-width: 69rem;
+    gap: clamp(1.25rem, 4vw, 4rem);
+  }
+  @media (min-width: 750px) {
+    .rv-fp .rv-fp__grid--count-2:has(.rv-blend) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .rv-pcard.rv-blend {
+    --blend-bg: #e9f0e0;
+    background: var(--blend-bg);
+    color: var(--rv-green-deep);
+    padding: clamp(12px, 1.5vw, 20px);
+    border: 0;
+    border-radius: 1.75rem;
+    text-align: center;
+    container-type: inline-size;
+  }
+  .rv-blend.rv-blend--7 { --blend-bg: #f8e9db; }
+  .rv-blend .rv-pcard__media { aspect-ratio: 1; overflow: visible; flex: none; background: transparent; }
+  .rv-blend .rv-pcard__media img { border-radius: 1rem; transform: none; }
+  .rv-blend .rv-pcard__media .rv-blend__detail {
+    inset: auto;
+    inset-inline-end: 3%;
+    inset-block-end: -5%;
+    width: 22%;
+    height: 22%;
+    border: 4px solid var(--blend-bg);
+    border-radius: 50%;
+  }
+  .rv-blend [data-rv-sale], .rv-blend [hidden] { display: none; }
+  .rv-blend .rv-pcard__body { padding: 9% 3% 1%; gap: .75rem; }
+  .rv-blend .rv-blend__tag { display: flex; align-items: center; justify-content: center; gap: .75rem; margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; }
+  .rv-blend__tag::before, .rv-blend__tag::after { content: ''; width: 1.75rem; border-block-start: 1px solid var(--rv-sage); }
+  .rv-blend .rv-pcard__title { font-size: clamp(1.5rem, 7.6cqi, 2.35rem); line-height: 1.12; color: inherit; }
+  .rv-blend .rv-blend__copy { margin: 0 auto .6rem; max-width: 42ch; line-height: 1.5; font-size: 1rem; text-wrap: pretty; }
+  .rv-blend .rv-price { align-items: center; justify-content: center; margin-block-start: auto; }
+  .rv-blend .rv-price__now { font-size: 1.35rem; font-weight: 700; }
+  .rv-blend [data-rv-discount]:not(:empty) { background: var(--rv-ivory); padding: .3rem .6rem; border-radius: 2rem; font-size: .8rem; font-weight: 700; }
+  .rv-blend__actions { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: .65rem; margin-block-start: .35rem; }
+  .rv-blend__actions :is(product-form-component, form, add-to-cart-component) { display: grid; min-width: 0; margin: 0; }
+  .rv-blend__actions :is(.rv-blend__add, .rv-blend__view) {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 48px;
+    padding: .65rem .4rem;
+    border-radius: .6rem;
+    border: 1px solid var(--rv-green);
+    background: transparent;
+    color: var(--rv-green);
+    font: 600 .95rem/1.25 var(--font-body--family);
+    text-transform: none;
+    text-decoration: none;
+    letter-spacing: normal;
+  }
+  .rv-blend__actions .rv-blend__add { background: var(--rv-green); color: var(--rv-white); }
+  .rv-blend__actions .rv-blend__add:hover { background: var(--rv-green-deep); }
+  .rv-blend__actions .rv-blend__view { padding: 0; min-height: 52px; background: var(--rv-ivory); }
+  .rv-blend__actions .rv-blend__view:is(:hover, :focus-visible) { background: var(--rv-green); color: var(--rv-white); }
+  .rv-blend__actions .rv-blend__view:only-child { grid-column: 2; }
+{% endstylesheet %}
