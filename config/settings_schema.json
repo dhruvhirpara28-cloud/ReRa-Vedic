@@ -2147,5 +2147,152 @@
         "label": "t:vedic.contact"
       }
     ]
+  },
+  {
+    "name": "RERA brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand colours"
+      },
+      {
+        "type": "color",
+        "id": "rv_green",
+        "label": "Forest green (primary)",
+        "default": "#234D35"
+      },
+      {
+        "type": "color",
+        "id": "rv_ivory",
+        "label": "Warm ivory (background)",
+        "default": "#F8F4E9"
+      },
+      {
+        "type": "color",
+        "id": "rv_gold",
+        "label": "Muted gold (accent)",
+        "default": "#C9A45C"
+      },
+      {
+        "type": "color",
+        "id": "rv_sage",
+        "label": "Sage green (secondary)",
+        "default": "#8FA68C"
+      },
+      {
+        "type": "color",
+        "id": "rv_sand",
+        "label": "Sand beige (alternative)",
+        "default": "#E8DDC7"
+      },
+      {
+        "type": "color",
+        "id": "rv_brown",
+        "label": "Earth brown (text)",
+        "default": "#30291F"
+      },
+      {
+        "type": "color",
+        "id": "rv_white",
+        "label": "White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "header",
+        "content": "Layout and type"
+      },
+      {
+        "type": "range",
+        "id": "rv_container",
+        "label": "Maximum container width",
+        "min": 1100,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "rv_h1_desktop",
+        "label": "Heading 1 size, desktop",
+        "min": 40,
+        "max": 88,
+        "step": 2,
+        "unit": "px",
+        "default": 68
+      },
+      {
+        "type": "range",
+        "id": "rv_h1_mobile",
+        "label": "Heading 1 size, mobile",
+        "min": 28,
+        "max": 52,
+        "step": 1,
+        "unit": "px",
+        "default": 38
+      },
+      {
+        "type": "range",
+        "id": "rv_h2_desktop",
+        "label": "Heading 2 size, desktop",
+        "min": 28,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "default": 44
+      },
+      {
+        "type": "range",
+        "id": "rv_h2_mobile",
+        "label": "Heading 2 size, mobile",
+        "min": 22,
+        "max": 44,
+        "step": 1,
+        "unit": "px",
+        "default": 30
+      },
+      {
+        "type": "range",
+        "id": "rv_body_size",
+        "label": "Body text size",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "rv_button_radius",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "rv_card_radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 12
+      },
+      {
+        "type": "checkbox",
+        "id": "rv_paper_texture",
+        "label": "Show subtle paper texture",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "rv_footer_decor",
+        "label": "Show botanical illustration in footer",
+        "default": true
+      }
+    ]
   }
 ]

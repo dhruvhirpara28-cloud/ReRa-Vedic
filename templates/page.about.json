@@ -1,0 +1,197 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "rv-page-hero",
+      "settings": {
+        "eyebrow": "ABOUT RERA VEDIC",
+        "heading": "Rooted in Nature. Made for Every Day.",
+        "text": "<p>Thoughtfully blended roasted seeds, made to bring a little natural goodness and a lot of crunch to your everyday routine.</p>",
+        "image": "shopify://shop_images/reara-seeds-1536.jpg",
+        "image_shape": "arch",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "pad_top": 72,
+        "pad_bottom": 72
+      }
+    },
+    "story": {
+      "type": "rv-story",
+      "settings": {
+        "anchor": "our-story",
+        "image": "shopify://shop_images/rera-mix-story-1-1200.jpg",
+        "eyebrow": "OUR STORY",
+        "heading": "Simple Seeds, Thoughtfully Blended.",
+        "text": "<p>RERA VEDIC began with a simple idea: everyday snacking should feel good and taste good. We bring together familiar seeds, roast them for flavour and crunch, and pack them so they are easy to enjoy any time of day.</p>",
+        "quote": "Grown to nourish. Blended to delight.",
+        "button_label": "",
+        "bg_color": "#E8DDC7"
+      }
+    },
+    "philosophy": {
+      "type": "rv-story",
+      "settings": {
+        "anchor": "our-philosophy",
+        "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+        "image_position": "right",
+        "eyebrow": "OUR PHILOSOPHY",
+        "heading": "Let Nature Lead.",
+        "text": "<p>We keep our mixes simple. Every pack lists exactly what is inside, so you always know what you are eating. Fewer, familiar ingredients, roasted with care.</p>",
+        "quote": "",
+        "button_label": "",
+        "bg_color": "#E4EAE1",
+        "decor_name": "branch",
+        "decor2_show": false
+      }
+    },
+    "ingredients": {
+      "type": "rv-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Pumpkin",
+            "text": "Flat green seeds with a mild, nutty flavour.",
+            "focal_x": 50,
+            "focal_y": 5,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Sunflower",
+            "text": "Slender kernels with a gentle, toasty taste.",
+            "focal_x": 92,
+            "focal_y": 59,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Chia",
+            "text": "Tiny speckled seeds that add a light crunch.",
+            "focal_x": 28,
+            "focal_y": 83,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Flax",
+            "text": "Glossy brown seeds, also known as alsi.",
+            "focal_x": 83,
+            "focal_y": 22,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Watermelon",
+            "text": "Small creamy kernels with a delicate bite.",
+            "focal_x": 68,
+            "focal_y": 83,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i6": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Soybean",
+            "text": "Round roasted beans with a hearty crunch.",
+            "focal_x": 8,
+            "focal_y": 56,
+            "zoom": 300,
+            "tag": "7-in-1 only"
+          }
+        },
+        "i7": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "White Sesame",
+            "text": "Delicate seeds with a familiar toasted flavour.",
+            "focal_x": 16,
+            "focal_y": 20,
+            "zoom": 300,
+            "tag": "7-in-1 only"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7"
+      ],
+      "settings": {
+        "eyebrow": "INGREDIENTS",
+        "heading": "Carefully Selected Ingredients.",
+        "text": "The seeds that go into our 5-in-1 and 7-in-1 mixes.",
+        "match_product": false
+      }
+    },
+    "approach": {
+      "type": "rv-story",
+      "settings": {
+        "anchor": "our-approach",
+        "image": "shopify://shop_images/rera-mix-7-5-1200.jpg",
+        "eyebrow": "EVERYDAY SNACKING",
+        "heading": "Our Approach to Everyday Snacking.",
+        "text": "<p>Our mixes are made to fit into the way you already eat. Enjoy a handful on its own, or sprinkle 1 to 2 tablespoons over oats, curd, salads, soups or sabzi for extra crunch.</p>",
+        "quote": "",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "bg_color": "#F8F4E9",
+        "decor_name": "sprig"
+      }
+    },
+    "products": {
+      "type": "rv-featured",
+      "settings": {
+        "products": [
+          "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+          "7-in-1-super-seeds-mix"
+        ],
+        "collection": "seeds",
+        "bg_color": "#FFFFFF",
+        "button_link": "shopify://collections/all",
+        "eyebrow": "DISCOVER",
+        "heading": "Discover Our Products."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "philosophy",
+    "ingredients",
+    "approach",
+    "products"
+  ]
+}

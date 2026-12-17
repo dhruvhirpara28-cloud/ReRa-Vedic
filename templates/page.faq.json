@@ -1,0 +1,280 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "rv-page-hero",
+      "settings": {
+        "eyebrow": "HELP CENTRE",
+        "heading": "Frequently Asked Questions",
+        "text": "<p>Answers about our seed mixes, orders and delivery. Can't find what you need? We're happy to help.</p>",
+        "align": "center",
+        "show_image": false,
+        "button_label": "Contact Support",
+        "button_link": "/pages/contact"
+      }
+    },
+    "f1": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "products-ingredients",
+        "eyebrow": "01",
+        "heading": "Products & Ingredients",
+        "text": "",
+        "button_label": "",
+        "open_first": false,
+        "bg_color": "#F8F4E9",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between the 5-in-1 and 7-in-1 mixes?",
+            "answer": "<p>The 5-in-1 mix has pumpkin, sunflower, watermelon, chia and flax seeds. The 7-in-1 mix has the same five seeds, plus soybean and white sesame.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Are the seeds roasted?",
+            "answer": "<p>Yes. Both mixes are roasted seed mixes, ready to eat straight from the pack.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I see the full ingredient list?",
+            "answer": "<p>Each product page lists its ingredients, and the full list is printed on every pack.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2"
+      ]
+    },
+    "f2": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "flavours-pack-sizes",
+        "eyebrow": "02",
+        "heading": "Flavours & Pack Sizes",
+        "text": "",
+        "button_label": "",
+        "open_first": false,
+        "bg_color": "#FFFFFF",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "Which flavours are available?",
+            "answer": "<p>Both mixes come in Salted and Unflavoured. Choose your flavour on the product page.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which pack sizes can I buy?",
+            "answer": "<p>The 5-in-1 mix comes in 250 g and 500 g packs, and the 7-in-1 mix in 200 g and 250 g packs. Current sizes and prices are always shown on each product page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1"
+      ]
+    },
+    "f3": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "storage-usage",
+        "eyebrow": "03",
+        "heading": "Storage & Usage",
+        "text": "",
+        "button_label": "",
+        "open_first": false,
+        "bg_color": "#F8F4E9",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store the seeds?",
+            "answer": "<p>Keep the pack in a cool, dry place and reseal the zip-lock after every use. Once opened, enjoy within 10 to 15 days for the best crunch.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How can I enjoy them?",
+            "answer": "<p>Enjoy a handful on its own, or sprinkle 1 to 2 tablespoons over oats, yoghurt, curd, fruit, salads, soups, roti, sabzi or khichdi.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1"
+      ]
+    },
+    "f4": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "allergen-information",
+        "eyebrow": "04",
+        "heading": "Allergen Information",
+        "text": "",
+        "button_label": "",
+        "open_first": false,
+        "bg_color": "#FFFFFF",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "Do the mixes contain allergens?",
+            "answer": "<p>The 7-in-1 mix contains soybean and sesame. Please always check the pack label for full allergen information before eating.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is in the 5-in-1 mix?",
+            "answer": "<p>Pumpkin, sunflower, watermelon, chia and flax seeds. Please check the pack label for full allergen information.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1"
+      ]
+    },
+    "f5": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "orders-payments",
+        "eyebrow": "05",
+        "heading": "Orders & Payments",
+        "text": "",
+        "button_label": "",
+        "open_first": false,
+        "bg_color": "#F8F4E9",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How do I place an order?",
+            "answer": "<p>Choose your mix, flavour and pack size, add it to your cart and check out. You will receive an order confirmation by email.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods can I use?",
+            "answer": "<p>All available payment methods are shown at checkout. Payments are processed securely.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1"
+      ]
+    },
+    "f6": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "shipping-delivery",
+        "eyebrow": "06",
+        "heading": "Shipping & Delivery",
+        "text": "",
+        "button_label": "",
+        "open_first": false,
+        "bg_color": "#FFFFFF",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery and how long does it take?",
+            "answer": "<p>Delivery options and charges are shown at checkout after you enter your address.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you will receive an email with tracking details. You can also see your orders in your account.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1"
+      ]
+    },
+    "f7": {
+      "type": "rv-faq",
+      "settings": {
+        "anchor": "returns-refunds",
+        "eyebrow": "07",
+        "heading": "Returns & Refunds",
+        "text": "",
+        "button_label": "Contact Support",
+        "open_first": false,
+        "bg_color": "#F8F4E9",
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "decor_show": false
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or get a refund on my order?",
+            "answer": "<p>If there is a problem with your order, please <a href=\"/pages/contact\">contact us</a> with your order number and we will help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7"
+  ]
+}

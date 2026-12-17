@@ -1,0 +1,398 @@
+{%- liquid
+  assign s = section.settings
+  assign vis = ''
+  if s.visibility == 'desktop'
+    assign vis = 'rv-hide-mobile'
+  elsif s.visibility == 'mobile'
+    assign vis = 'rv-hide-desktop'
+  endif
+-%}
+{% comment %}
+  Section contract.
+  Category pills: a row of links to collections, products or filtered URLs. The link matching the current page is highlighted.
+  Scrolls sideways on mobile.
+  @example
+  <!-- Add "RERA category pills" above the product grid and add one link block per category -->
+{% endcomment %}
+<div id="rv-{{ section.id }}" class="rv-section rv-cnav rv-cnav--{{ s.align }} {{ vis }}" style="{% render 'rv-section-style', s: s %}">
+  <div class="rv-container">
+    <nav aria-label="{{ s.label | escape }}">
+      <ul class="rv-cnav__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign href = b.link
+            if href == blank and b.collection != blank
+              assign href = b.collection.url
+            endif
+            if href == blank
+              assign href = routes.all_products_collection_url
+            endif
+            assign is_current = false
+            if b.link == blank and b.collection != blank and collection and collection.handle == b.collection.handle
+              assign is_current = true
+            elsif b.link != blank and request.path == b.link
+              assign is_current = true
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="rv-cnav__link" href="{{ href }}" {% if is_current %}aria-current="page"{% endif %}>
+              {%- if b.image != blank -%}{{ b.image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+              {{- b.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RERA category pills",
+  "tag": "section",
+  "class": "rv-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Navigation name for screen readers",
+      "default": "Shop by category"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F8F4E9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#30291F"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Brand container (1440px)"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow (1200px)"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "all",
+          "label": "All devices"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop and tablet only"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile only"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "label": "Top padding, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "label": "Bottom padding, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "label": "Top padding, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "label": "Bottom padding, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Botanical SVG decoration"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor_show",
+      "label": "Show corner illustration",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "decor_name",
+      "label": "Illustration",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Leaf branch"
+        },
+        {
+          "value": "sprig",
+          "label": "Sprig"
+        },
+        {
+          "value": "plant",
+          "label": "Plant outline"
+        },
+        {
+          "value": "seeds",
+          "label": "Scattered seeds"
+        },
+        {
+          "value": "arch",
+          "label": "Organic arch"
+        },
+        {
+          "value": "ring",
+          "label": "Gold ring"
+        }
+      ],
+      "default": "branch"
+    },
+    {
+      "type": "select",
+      "id": "decor_position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "center-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "center-right",
+          "label": "Middle right"
+        }
+      ],
+      "default": "top-right"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor2_show",
+      "label": "Show second illustration",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "decor2_name",
+      "label": "Second illustration",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Leaf branch"
+        },
+        {
+          "value": "sprig",
+          "label": "Sprig"
+        },
+        {
+          "value": "plant",
+          "label": "Plant outline"
+        },
+        {
+          "value": "seeds",
+          "label": "Scattered seeds"
+        },
+        {
+          "value": "arch",
+          "label": "Organic arch"
+        },
+        {
+          "value": "ring",
+          "label": "Gold ring"
+        }
+      ],
+      "default": "seeds"
+    },
+    {
+      "type": "select",
+      "id": "decor2_position",
+      "label": "Second position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "center-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "center-right",
+          "label": "Middle right"
+        }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "color",
+      "id": "decor_color",
+      "label": "Illustration colour",
+      "default": "#C9A45C"
+    },
+    {
+      "type": "range",
+      "id": "decor_opacity",
+      "label": "Illustration opacity",
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "decor_size",
+      "label": "Illustration size",
+      "min": 120,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "checkbox",
+      "id": "pattern_show",
+      "label": "Show seed pattern background",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "pattern_opacity",
+      "label": "Seed pattern opacity",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "%",
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Category link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "All Products"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Overrides the collection link."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Small round image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "RERA category pills"
+    }
+  ]
+}
+{% endschema %}

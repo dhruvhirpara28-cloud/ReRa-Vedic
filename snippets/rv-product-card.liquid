@@ -1,0 +1,121 @@
+{% doc %}
+  RERA product card: 4:5 photo with hover image, title, weight and flavour, live price and compare-at price,
+  optional rating, variant pills and Quick add (uses the theme cart drawer through rera-home.js).
+
+  @param {product} product - Product to show
+  @param {boolean} [show_rating] - Show the star rating when the product has reviews
+  @param {boolean} [show_secondary] - Swap to the second image on hover
+  @param {boolean} [show_options] - Show variant pills
+  @param {string} [sizes] - Image sizes attribute
+
+  @example
+  {% render 'rv-product-card', product: product, show_rating: true, show_secondary: true, show_options: true %}
+{% enddoc %}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign weight_index = -1
+  assign flavour_index = -1
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'size' or oname contains 'weight' or oname contains 'pack'
+      assign weight_index = forloop.index0
+    elsif oname contains 'flavour' or oname contains 'flavor' or oname contains 'taste'
+      assign flavour_index = forloop.index0
+    endif
+  endfor
+  assign img_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign uid = section.id | append: '-' | append: product.id
+-%}
+<rv-product-card class="rv-pcard">
+  <a class="rv-pcard__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    {%- if show_secondary and product.media.size > 1 -%}
+      {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
+    {%- endif -%}
+    <span class="rv-pcard__badges">
+      <span class="rv-badge" data-rv-sale {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ 'rera.sale' | t }}</span>
+      <span class="rv-badge rv-badge--soldout" data-rv-soldout {% if current.available %}hidden{% endif %}>{{ 'rera.sold_out' | t }}</span>
+    </span>
+  </a>
+  <div class="rv-pcard__body">
+    <h3 class="rv-pcard__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    <p class="rv-pcard__meta">
+      {%- if weight_index >= 0 -%}<span data-rv-weight>{{ current.options[weight_index] | escape }}</span>{%- endif -%}
+      {%- if flavour_index >= 0 -%}<span>{{ current.options[flavour_index] | escape }}</span>{%- endif -%}
+    </p>
+    {%- liquid
+      assign rating = product.metafields.reviews.rating.value
+      assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+    -%}
+    {%- if show_rating and rating != blank and rating_count > 0 -%}
+      {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 | round: 1 -%}
+      <p class="rv-stars" style="margin: 0;">
+        <span class="rv-stars__bar" style="--pct: {{ pct }}%;" role="img" aria-label="{{ 'rera.rating_label' | t: rating: rating.rating, count: rating_count }}"></span>
+        <span aria-hidden="true">{{ rating.rating | round: 1 }} ({{ rating_count }})</span>
+      </p>
+    {%- endif -%}
+    <p class="rv-price">
+      <span class="rv-price__now" data-rv-price>{{ current.price | money }}</span>
+      <s class="rv-price__was" data-rv-compare>{% if current.compare_at_price > current.price %}{{ current.compare_at_price | money }}{% endif %}</s>
+    </p>
+    <form class="rv-pcard__form" action="{{ routes.cart_add_url }}" method="post" style="display: contents;">
+      <input type="hidden" name="id" value="{{ current.id }}" data-rv-variant-id>
+      <input type="hidden" name="quantity" value="1">
+      {%- if show_options and product.has_only_default_variant == false -%}
+        {%- for option in product.options_with_values -%}
+          {%- if option.values.size > 1 -%}
+            <fieldset class="rv-opts" data-rv-option-group>
+              <legend>{{ option.name | escape }}</legend>
+              <div class="rv-opts__list">
+                {%- for value in option.values -%}
+                  <label class="rv-pill">
+                    <input type="radio" name="rv-{{ uid }}-{{ forloop.parentloop.index }}" value="{{ value | escape }}" data-rv-option {% if option.selected_value == value %}checked{% endif %}>
+                    <span>{{ value | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- else -%}
+            <span data-rv-option-group hidden><input type="radio" value="{{ option.values.first | escape }}" data-rv-option checked tabindex="-1" name="rv-{{ uid }}-{{ forloop.index }}"></span>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      <div class="rv-pcard__cta">
+        <button type="submit" class="rv-btn" data-rv-add {% unless current.available %}disabled{% endunless %}>
+          <svg class="rv-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 5h11l-1 8.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 0 1 5 0v1"/></svg>
+          <span data-rv-label>{% if current.available %}{{ 'rera.add_to_cart' | t }}{% else %}{{ 'rera.sold_out' | t }}{% endif %}</span>
+          <span class="rv-sr">: {{ product.title | escape }}</span>
+        </button>
+      </div>
+    </form>
+    <p class="rv-pcard__status" data-rv-status role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <script type="application/json">
+    {
+      "strings": {
+        "add": {{ 'rera.add_to_cart' | t | json }},
+        "adding": {{ 'rera.adding' | t | json }},
+        "added": {{ 'rera.added' | t | json }},
+        "soldOut": {{ 'rera.sold_out' | t | json }},
+        "unavailable": {{ 'rera.unavailable' | t | json }},
+        "error": {{ 'rera.add_error' | t | json }}
+      },
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id }},
+            "options": {{ v.options | json }},
+            "price": {{ v.price | money | json }},
+            "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %},
+            "available": {{ v.available | json }},
+            "weight": {% if weight_index >= 0 %}{{ v.options[weight_index] | json }}{% else %}""{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</rv-product-card>

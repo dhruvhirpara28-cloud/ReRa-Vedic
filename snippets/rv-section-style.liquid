@@ -1,0 +1,21 @@
+{% doc %}
+  Outputs the inline custom properties shared by every RERA homepage section:
+  colours, container width and desktop/mobile padding, read from the section's common settings.
+
+  @param {object} s - The section's settings object
+
+  @example
+  <section style="{% render 'rv-section-style', s: section.settings %}">
+{% enddoc %}
+{%- liquid
+  case s.width
+    when 'full'
+      assign max = 'none'
+    when 'narrow'
+      assign max = '1200px'
+    else
+      assign max = 'var(--rv-max)'
+  endcase
+-%}
+{%- if s.bg_color != blank and s.bg_color.alpha != 0 %}--rv-bg: {{ s.bg_color }};{% endif -%}
+{%- if s.text_color != blank and s.text_color.alpha != 0 %} --rv-fg: {{ s.text_color }};{% endif %} --rv-section-max: {{ max }}; --rv-pt: {{ s.pad_top | default: 0 }}px; --rv-pb: {{ s.pad_bottom | default: 0 }}px; --rv-pt-m: {{ s.pad_top_m | default: 0 }}px; --rv-pb-m: {{ s.pad_bottom_m | default: 0 }}px;

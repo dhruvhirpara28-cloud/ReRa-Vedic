@@ -1,0 +1,42 @@
+{% doc %}
+  Outputs the RERA brand tokens from the "RERA brand" theme settings as CSS custom properties.
+  Rendered once in the layout head.
+
+  @example
+  {% render 'rv-brand-vars' %}
+{% enddoc %}
+<style>
+  :root {
+    --rv-green: {{ settings.rv_green | default: '#234D35' }};
+    --rv-green-deep: {{ settings.rv_green | default: '#234D35' | color_darken: 8 }};
+    --rv-ivory: {{ settings.rv_ivory | default: '#F8F4E9' }};
+    --rv-gold: {{ settings.rv_gold | default: '#C9A45C' }};
+    --rv-gold-ink: {{ settings.rv_gold | default: '#C9A45C' | color_darken: 28 }};
+    --rv-sage: {{ settings.rv_sage | default: '#8FA68C' }};
+    --rv-sage-tint: {{ settings.rv_sage | default: '#8FA68C' | color_mix: settings.rv_ivory, 30 }};
+    --rv-sand: {{ settings.rv_sand | default: '#E8DDC7' }};
+    --rv-brown: {{ settings.rv_brown | default: '#30291F' }};
+    --rv-brown-soft: {{ settings.rv_brown | default: '#30291F' | color_mix: settings.rv_ivory, 78 }};
+    --rv-white: {{ settings.rv_white | default: '#FFFFFF' }};
+    --rv-max: {{ settings.rv_container | default: 1440 }}px;
+    --rv-h1-d: {{ settings.rv_h1_desktop | default: 68 }}px;
+    --rv-h1-m: {{ settings.rv_h1_mobile | default: 38 }}px;
+    --rv-h2-d: {{ settings.rv_h2_desktop | default: 44 }}px;
+    --rv-h2-m: {{ settings.rv_h2_mobile | default: 30 }}px;
+    --rv-body: {{ settings.rv_body_size | default: 16 }}px;
+    --rv-btn-radius: {{ settings.rv_button_radius | default: 6 }}px;
+    --rv-card-radius: {{ settings.rv_card_radius | default: 12 }}px;
+    --rv-paper: {% if settings.rv_paper_texture %}1{% else %}0{% endif %};
+  }
+</style>
+{%- if settings.rv_footer_decor -%}
+  <style>
+    .shopify-section-group-footer-group:first-of-type { position: relative; isolation: isolate; overflow: hidden; }
+    .shopify-section-group-footer-group:first-of-type::after {
+      content: ''; position: absolute; z-index: -1; pointer-events: none;
+      inset: auto -40px -60px auto; width: 380px; height: 380px; opacity: 0.1;
+      background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23C9A45C' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M40 190C70 140 110 100 180 60'/%3E%3Cpath d='M70 146c-20-4-34-18-38-38 20 4 34 18 38 38zM96 118c-4-22 4-40 22-52 4 22-4 40-22 52zM112 104c-20-2-36-14-42-32 20 2 36 14 42 32zM138 82c0-20 10-34 28-42 0 20-10 34-28 42zM150 74c-18-6-30-20-32-38 18 6 30 20 32 38z'/%3E%3C/svg%3E");
+    }
+    @media (max-width: 749px) { .shopify-section-group-footer-group:first-of-type::after { width: 220px; height: 220px; } }
+  </style>
+{%- endif -%}

@@ -1,0 +1,368 @@
+{%- liquid
+  assign s = section.settings
+  assign vis = ''
+  if s.visibility == 'desktop'
+    assign vis = 'rv-hide-mobile'
+  elsif s.visibility == 'mobile'
+    assign vis = 'rv-hide-desktop'
+  endif
+-%}
+{% comment %}
+  Section contract.
+  Share bar for articles and products: Facebook, X, WhatsApp, Pinterest and copy link.
+  @example
+  <!-- Add "RERA share links" under the article content -->
+{% endcomment %}
+{%- liquid
+  assign share_url = request.origin | append: request.path
+  assign share_title = page_title
+  if article
+    assign share_title = article.title
+  elsif product
+    assign share_title = product.title
+  endif
+  assign enc_url = share_url | url_encode
+  assign enc_title = share_title | url_encode
+-%}
+<div id="rv-{{ section.id }}" class="rv-section rv-share {{ vis }}" style="{% render 'rv-section-style', s: s %}">
+  <div class="rv-container">
+    <div class="rv-share__inner">
+      <p class="rv-share__label">{{ s.label | escape }}</p>
+      <ul class="rv-social" role="list">
+        {%- if s.facebook -%}<li><a href="https://www.facebook.com/sharer/sharer.php?u={{ enc_url }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'Facebook' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">F</span></a></li>{%- endif -%}
+        {%- if s.x -%}<li><a href="https://x.com/intent/post?url={{ enc_url }}&text={{ enc_title }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'X' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">X</span></a></li>{%- endif -%}
+        {%- if s.whatsapp -%}<li><a href="https://wa.me/?text={{ enc_title }}%20{{ enc_url }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'WhatsApp' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">W</span></a></li>{%- endif -%}
+        {%- if s.pinterest -%}<li><a href="https://pinterest.com/pin/create/button/?url={{ enc_url }}&description={{ enc_title }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'Pinterest' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">P</span></a></li>{%- endif -%}
+      </ul>
+      <button type="button" class="rv-btn rv-btn--outline rv-share__copy" data-rv-copy="{{ share_url | escape }}" data-copied="{{ 'templates.rv.link_copied' | t }}">{{ 'templates.rv.copy_link' | t }}</button>
+      <span class="rv-share__status" data-rv-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RERA share links",
+  "tag": "section",
+  "class": "rv-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Share this"
+    },
+    {
+      "type": "checkbox",
+      "id": "facebook",
+      "label": "Facebook",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "x",
+      "label": "X",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pinterest",
+      "label": "Pinterest",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F8F4E9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#30291F"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Brand container (1440px)"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow (1200px)"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "all",
+          "label": "All devices"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop and tablet only"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile only"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "label": "Top padding, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "label": "Bottom padding, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "label": "Top padding, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "label": "Bottom padding, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Botanical SVG decoration"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor_show",
+      "label": "Show corner illustration",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "decor_name",
+      "label": "Illustration",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Leaf branch"
+        },
+        {
+          "value": "sprig",
+          "label": "Sprig"
+        },
+        {
+          "value": "plant",
+          "label": "Plant outline"
+        },
+        {
+          "value": "seeds",
+          "label": "Scattered seeds"
+        },
+        {
+          "value": "arch",
+          "label": "Organic arch"
+        },
+        {
+          "value": "ring",
+          "label": "Gold ring"
+        }
+      ],
+      "default": "branch"
+    },
+    {
+      "type": "select",
+      "id": "decor_position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "center-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "center-right",
+          "label": "Middle right"
+        }
+      ],
+      "default": "top-right"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor2_show",
+      "label": "Show second illustration",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "decor2_name",
+      "label": "Second illustration",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Leaf branch"
+        },
+        {
+          "value": "sprig",
+          "label": "Sprig"
+        },
+        {
+          "value": "plant",
+          "label": "Plant outline"
+        },
+        {
+          "value": "seeds",
+          "label": "Scattered seeds"
+        },
+        {
+          "value": "arch",
+          "label": "Organic arch"
+        },
+        {
+          "value": "ring",
+          "label": "Gold ring"
+        }
+      ],
+      "default": "seeds"
+    },
+    {
+      "type": "select",
+      "id": "decor2_position",
+      "label": "Second position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "center-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "center-right",
+          "label": "Middle right"
+        }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "color",
+      "id": "decor_color",
+      "label": "Illustration colour",
+      "default": "#C9A45C"
+    },
+    {
+      "type": "range",
+      "id": "decor_opacity",
+      "label": "Illustration opacity",
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "decor_size",
+      "label": "Illustration size",
+      "min": 120,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "checkbox",
+      "id": "pattern_show",
+      "label": "Show seed pattern background",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "pattern_opacity",
+      "label": "Seed pattern opacity",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "%",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "RERA share links"
+    }
+  ]
+}
+{% endschema %}

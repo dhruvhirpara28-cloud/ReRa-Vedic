@@ -23,6 +23,10 @@
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
+    {%- render 'rv-brand-vars' -%}
+    {{ 'rera-home.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'rera-home.js' | asset_url }}" defer></script>
+    {%- unless template.name == 'index' -%}{{ 'rera-pages.css' | asset_url | stylesheet_tag }}{%- endunless -%}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
