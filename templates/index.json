@@ -50,9 +50,9 @@
         "t4": {
           "type": "item",
           "settings": {
-            "icon": "india",
-            "title": "Made in India",
-            "text": "Proudly made in India"
+            "icon": "pack",
+            "title": "Two Roasted Blends",
+            "text": "Choose Mix 5-in-1 or Mix 7-in-1"
           }
         }
       },

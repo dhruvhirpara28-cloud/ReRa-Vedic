@@ -192,6 +192,14 @@
   padding: 36px clamp(20px, 4vw, 56px) 48px;
 }
 .rv-hero__content .rv-eyebrow { margin: 0; }
+.rv-hero__content .rv-lede {
+  font-size: 17px; line-height: 1.6; font-weight: 400;
+  color: var(--rv-brown); opacity: 0.85;
+  max-width: 40ch; text-wrap: balance;
+}
+@media (min-width: 990px) {
+  .rv-hero__content .rv-lede { font-size: 19px; }
+}
 .rv-hero__media { position: relative; min-height: 360px; aspect-ratio: 4 / 3.3; }
 .rv-hero__frame {
   position: absolute; inset: 0; overflow: hidden;
@@ -235,11 +243,14 @@
 
 /* ---------- Trust strip ---------- */
 .rv-trust__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
-@media (min-width: 990px) { .rv-trust__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+@media (min-width: 990px) { .rv-trust__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; } }
 .rv-trust__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 @media (min-width: 990px) {
-  .rv-trust__item { flex-direction: row; text-align: left; justify-content: center; gap: 16px; }
-  .rv-trust__item + .rv-trust__item { border-left: 1px solid rgb(201 164 92 / 0.45); }
+  .rv-trust__item { position: relative; flex-direction: row; align-items: center; text-align: left; justify-content: flex-start; gap: 16px; padding: 8px 28px; }
+  .rv-trust__item + .rv-trust__item::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 1px; height: 64px; background: rgb(201 164 92 / 0.55);
+  }
 }
 .rv-trust__icon { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 1px solid var(--rv-gold); display: grid; place-items: center; color: var(--rv-green); background: var(--rv-ivory); }
 .rv-trust__icon svg { width: 28px; height: 28px; }
