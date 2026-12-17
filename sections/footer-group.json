@@ -31,13 +31,13 @@
             "text_LWt8Pz": {
               "type": "text",
               "settings": {
-                "text": "<h3>Everyday nutrition</h3>"
+                "text": "<h3>Rooted in Nature. Made for Every Day.</h3>"
               }
             },
             "text_f9CFLH": {
               "type": "text",
               "settings": {
-                "text": "<p>Two roasted blends, plenty of ways to enjoy them. Find your favourite crunch.</p>"
+                "text": "<p>RERA VEDIC makes thoughtfully blended roasted seed mixes for delicious, everyday snacking.</p>"
               }
             }
           },
@@ -48,54 +48,38 @@
           ]
         },
         "quick": {
-          "type": "group",
+          "type": "menu",
           "settings": {
-            "content_direction": "column",
-            "gap": 12
-          },
-          "blocks": {
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<h3>Shop</h3>"
-              }
-            },
-            "links": {
-              "type": "text",
-              "settings": {
-                "text": "<p><a href=\"/#shop-5-idea0\">5-in-1 seed mix</a></p><p><a href=\"/#shop-7-idea1\">7-in-1 seed mix</a></p><p><a href=\"/collections/all\">Shop all products →</a></p>"
-              }
-            }
-          },
-          "block_order": [
-            "title",
-            "links"
-          ]
+            "menu": "rera-footer-shop",
+            "heading": "Shop",
+            "menu_spacing": 12,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
+            "heading_preset": "h6",
+            "link_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          }
         },
         "support": {
-          "type": "group",
+          "type": "menu",
           "settings": {
-            "content_direction": "column",
-            "gap": 12
-          },
-          "blocks": {
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<h3>Discover</h3>"
-              }
-            },
-            "links": {
-              "type": "text",
-              "settings": {
-                "text": "<p><a href=\"/#our-story\">Seed nutrition</a></p><p><a href=\"/#heritage\">Why ReRa Vedic</a></p><p><a href=\"/#faq\">FAQs</a></p>"
-              }
-            }
-          },
-          "block_order": [
-            "title",
-            "links"
-          ]
+            "menu": "rera-footer-support",
+            "heading": "Support",
+            "menu_spacing": 12,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
+            "heading_preset": "h6",
+            "link_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          }
         },
         "contact": {
           "type": "group",
@@ -107,13 +91,13 @@
             "title": {
               "type": "text",
               "settings": {
-                "text": "<h3>Help</h3>"
+                "text": "<h3>Stay connected</h3>"
               }
             },
             "links": {
               "type": "text",
               "settings": {
-                "text": "<p><a href=\"/pages/contact\">Contact us</a></p><p><a href=\"/account\">Track your order</a></p><p><a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
+                "text": "<p>Questions about our mixes? <a href=\"/pages/contact\">Send us a message</a>.</p>"
               }
             },
             "payments": {
@@ -138,8 +122,8 @@
       "settings": {
         "section_width": "page-width",
         "gap": 28,
-        "background_color": "#103e2b",
-        "padding-block-start": 56,
+        "background_color": "#234D35",
+        "padding-block-start": 72,
         "padding-block-end": 48
       }
     },
@@ -184,9 +168,9 @@
       "settings": {
         "section_width": "page-width",
         "gap": 16,
-        "background_color": "#103e2b",
+        "background_color": "#234D35",
         "divider_thickness": 1,
-        "divider_color": "#456855",
+        "divider_color": "#4E6F5A",
         "padding-block-start": 20,
         "padding-block-end": 24
       }

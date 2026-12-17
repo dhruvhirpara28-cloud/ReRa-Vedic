@@ -1,0 +1,19 @@
+{% doc %}
+  Renders the decorative layers controlled by a RERA section's SVG settings:
+  a corner illustration, an optional second illustration and an optional seed pattern.
+
+  @param {object} s - The section's settings object
+
+  @example
+  {% render 'rv-section-decor', s: section.settings %}
+{% enddoc %}
+{%- if s.pattern_show -%}
+  <span class="rv-pattern" style="--rv-decor-color: {{ s.decor_color | default: 'currentColor' }}; --rv-pattern-opacity: {{ s.pattern_opacity | default: 6 | times: 1.0 | divided_by: 100 }};" aria-hidden="true"></span>
+{%- endif -%}
+{%- if s.decor_show -%}
+  {%- render 'rv-decor', name: s.decor_name, color: s.decor_color, opacity: s.decor_opacity, size: s.decor_size, position: s.decor_position -%}
+{%- endif -%}
+{%- if s.decor2_show -%}
+  {%- assign size2 = s.decor_size | times: 0.7 | round -%}
+  {%- render 'rv-decor', name: s.decor2_name, color: s.decor_color, opacity: s.decor_opacity, size: size2, position: s.decor2_position -%}
+{%- endif -%}

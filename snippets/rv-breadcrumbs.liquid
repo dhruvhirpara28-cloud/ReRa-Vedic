@@ -1,0 +1,48 @@
+{% doc %}
+  Breadcrumb trail for the current page, built from the request (product, collection, blog, article, page, search).
+
+  @param {string} [current] - Override for the last crumb label
+
+  @example
+  {% render 'rv-breadcrumbs' %}
+{% enddoc %}
+{%- liquid
+  assign last = current
+  if last == blank
+    case template.name
+      when 'product'
+        assign last = product.title
+      when 'collection'
+        assign last = collection.title
+      when 'list-collections'
+        assign last = 'templates.rv.collections' | t
+      when 'blog'
+        assign last = blog.title
+      when 'article'
+        assign last = article.title
+      when 'page'
+        assign last = page.title
+      when 'search'
+        assign last = 'templates.rv.search' | t
+      when 'cart'
+        assign last = 'templates.rv.cart' | t
+      else
+        assign last = page_title
+    endcase
+  endif
+-%}
+<nav class="rv-crumbs" aria-label="{{ 'templates.rv.breadcrumbs' | t }}">
+  <ol>
+    <li><a href="{{ routes.root_url }}">{{ 'templates.rv.home' | t }}</a></li>
+    {%- if template.name == 'product' and collection -%}
+      <li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+    {%- elsif template.name == 'product' -%}
+      <li><a href="{{ routes.all_products_collection_url }}">{{ 'templates.rv.shop_all' | t }}</a></li>
+    {%- elsif template.name == 'collection' -%}
+      <li><a href="{{ routes.collections_url }}">{{ 'templates.rv.collections' | t }}</a></li>
+    {%- elsif template.name == 'article' -%}
+      <li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li>
+    {%- endif -%}
+    <li><span aria-current="page">{{ last | escape }}</span></li>
+  </ol>
+</nav>

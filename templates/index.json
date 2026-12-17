@@ -9,1398 +9,465 @@
  */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "vedic-editorial",
-      "name": "Hero",
+    "hero": {
+      "type": "rv-hero",
       "settings": {
-        "layout": "hero",
-        "eyebrow": "ReRa Vedic · Roasted seed mixes",
-        "title": "A little crunch, wherever you go",
-        "copy": "<p>Sprinkle our 5-in-1 mix over breakfast or take the heartier 7-in-1 with you for a snack. Both are ready to eat, straight from the pack.</p>",
-        "label": "Shop All",
-        "link": "/collections/all",
-        "image": "shopify://shop_images/reara-seeds-1536.jpg"
-      }
-    },
-    "promise": {
-      "type": "marquee",
-      "blocks": {
-        "card0": {
-          "type": "_marquee-benefit",
-          "name": "Plant-Based Ingredients",
-          "settings": {
-            "title": "Plant-Based Ingredients",
-            "icon": "plant"
-          }
-        },
-        "card1": {
-          "type": "_marquee-benefit",
-          "name": "Roasted & Crunchy",
-          "settings": {
-            "title": "Roasted & Crunchy",
-            "icon": "fire"
-          }
-        },
-        "card2": {
-          "type": "_marquee-benefit",
-          "name": "5-in-1 & 7-in-1 Blends",
-          "settings": {
-            "title": "5-in-1 & 7-in-1 Blends",
-            "icon": "bowl"
-          }
-        },
-        "card3": {
-          "type": "_marquee-benefit",
-          "name": "Pumpkin Seeds",
-          "settings": {
-            "title": "Pumpkin Seeds",
-            "icon": "leaf"
-          }
-        },
-        "card4": {
-          "type": "_marquee-benefit",
-          "name": "Sunflower Seeds",
-          "settings": {
-            "title": "Sunflower Seeds",
-            "icon": "star"
-          }
-        },
-        "card5": {
-          "type": "_marquee-benefit",
-          "name": "Make Seed Bars",
-          "settings": {
-            "title": "Make Seed Bars",
-            "icon": "apple"
-          }
-        },
-        "card6": {
-          "type": "_marquee-benefit",
-          "name": "Everyday Snacking",
-          "settings": {
-            "title": "Everyday Snacking",
-            "icon": "heart"
-          }
-        }
-      },
-      "block_order": [
-        "card0",
-        "card1",
-        "card2",
-        "card3",
-        "card4",
-        "card5",
-        "card6"
-      ],
-      "name": "Seed mix highlights",
-      "settings": {
-        "movement_direction": "normal",
-        "background_color": "#ffffff",
-        "padding-block-start": 24,
-        "padding-block-end": 24,
-        "gap_between_elements": 36
-      },
-      "disabled": true
-    },
-    "categories": {
-      "type": "vedic-editorial",
-      "blocks": {
-        "card0": {
-          "type": "card",
-          "settings": {
-            "title": "Roasted seeds",
-            "copy": "<p>Compare our two blends.</p>",
-            "label": "Shop Now",
-            "collection": "seeds"
-          }
-        },
-        "card1": {
-          "type": "card",
-          "settings": {
-            "title": "Five seeds",
-            "copy": "<p>Pumpkin, sunflower, watermelon, chia and flax.</p>",
-            "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-            "label": "Shop Now"
-          }
-        },
-        "card2": {
-          "type": "card",
-          "settings": {
-            "title": "Seven seeds",
-            "copy": "<p>A little more variety in every handful.</p>",
-            "product": "7-in-1-super-seeds-mix",
-            "label": "Shop Now"
-          }
-        }
-      },
-      "block_order": [
-        "card0",
-        "card1",
-        "card2"
-      ],
-      "disabled": true,
-      "name": "Collections",
-      "settings": {
-        "layout": "collections",
-        "title": "Explore Our Collections",
-        "copy": ""
-      }
-    },
-    "product_list_fa6P9H": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h2>Shop Seed Mixes</h2>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "rating": {
-              "type": "review",
-              "settings": {
-                "show_number": true
-              }
-            },
-            "options": {
-              "type": "swatches",
-              "settings": {}
-            },
-            "intro": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Roasted seeds for snacking and sprinkling.</p>"
-              }
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4",
-            "intro",
-            "rating",
-            "options"
-          ]
-        }
-      },
-      "disabled": true,
-      "name": "Featured collection",
-      "settings": {
-        "collection": "seeds",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 2,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 24,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
-    },
-    "signature": {
-      "type": "featured-product-information",
-      "blocks": {
-        "media-gallery": {
-          "type": "_featured-product-information-carousel",
-          "static": true,
-          "settings": {
-            "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 0,
-            "extend_media": false,
-            "hide_variants": true,
-            "slideshow_controls_style": "counter",
-            "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "bottom",
-            "thumbnail_width": 44
-          }
-        },
-        "product-details": {
-          "type": "_product-details",
-          "static": true,
-          "settings": {
-            "gap": 28,
-            "sticky_details_desktop": true,
-            "padding-block-start": 24,
-            "padding-block-end": 24
-          },
-          "blocks": {
-            "header": {
-              "type": "group",
-              "name": "t:names.header",
-              "settings": {
-                "gap": 12
-              },
-              "blocks": {
-                "title": {
-                  "type": "product-title",
-                  "name": "t:names.title",
-                  "settings": {
-                    "type_preset": "rte"
-                  }
-                },
-                "price": {
-                  "type": "price",
-                  "name": "t:names.product_price",
-                  "settings": {
-                    "show_installments": true,
-                    "show_tax_info": true
-                  }
-                }
-              },
-              "block_order": [
-                "title",
-                "price"
-              ]
-            },
-            "review_stars": {
-              "type": "review",
-              "name": "t:names.product_review_stars",
-              "settings": {}
-            },
-            "variant_picker": {
-              "type": "variant-picker",
-              "name": "t:names.product_variant_picker",
-              "settings": {}
-            },
-            "buy_buttons": {
-              "type": "buy-buttons",
-              "name": "t:names.product_buy_buttons",
-              "settings": {},
-              "blocks": {
-                "quantity": {
-                  "type": "quantity",
-                  "static": true,
-                  "settings": {}
-                },
-                "add-to-cart": {
-                  "type": "add-to-cart",
-                  "static": true,
-                  "settings": {}
-                },
-                "accelerated-checkout": {
-                  "type": "accelerated-checkout",
-                  "static": true,
-                  "settings": {}
-                }
-              }
-            },
-            "summary": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Seven seeds, one slow-roasted blend. Scatter a spoonful over poha just before serving for a crisp finish.</p>"
-              }
-            },
-            "details": {
-              "type": "button",
-              "settings": {
-                "label": "View Details",
-                "link": "shopify://products/7-in-1-super-seeds-mix",
-                "style_class": "button-secondary"
-              }
-            }
-          },
-          "block_order": [
-            "header",
-            "summary",
-            "review_stars",
-            "variant_picker",
-            "buy_buttons",
-            "details"
-          ]
-        }
-      },
-      "disabled": true,
-      "settings": {
-        "product": "7-in-1-super-seeds-mix",
-        "equal_columns": true,
-        "gap": 48,
-        "padding-block-start": 40,
-        "padding-block-end": 40
-      }
-    },
-    "heritage": {
-      "type": "vedic-editorial",
-      "blocks": {
-        "card0": {
-          "type": "card",
-          "settings": {
-            "title": "Made for daily life",
-            "copy": "<p>We choose products with one question in mind. Will you reach for this again tomorrow?</p>"
-          }
-        },
-        "card1": {
-          "type": "card",
-          "settings": {
-            "title": "Know what’s inside",
-            "copy": "<p>See what each product is made of and what sets it apart before you choose.</p>"
-          }
-        },
-        "card2": {
-          "type": "card",
-          "settings": {
-            "title": "Ideas to try",
-            "copy": "<p>Explore simple ways to use each product, from your first try to a favourite routine.</p>"
-          }
-        },
-        "card3": {
-          "type": "card",
-          "settings": {
-            "title": "Ask us directly",
-            "copy": "<p>Need help choosing or checking delivery to your country? Get in touch before you order.</p>",
-            "label": "Contact us",
-            "link": "shopify://pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "card0",
-        "card1",
-        "card2",
-        "card3"
-      ],
-      "name": "Heritage",
-      "settings": {
-        "layout": "heritage",
-        "title": "Why choose ReRa Vedic?",
-        "copy": ""
-      },
-      "disabled": true
-    },
-    "story": {
-      "type": "vedic-editorial",
-      "name": "Story",
-      "settings": {
-        "layout": "story",
-        "eyebrow": "Roasted seed mixes",
-        "title": "Five seeds, two kinds of crunch",
-        "copy": "<p><strong>5-in-1 · Light and nutty</strong>Sprinkle roasted pumpkin, sunflower, watermelon, chia and flax seeds over oats or yogurt.</p><p><strong>7-in-1 · A heartier bite</strong>We add roasted soybeans and white sesame to the same five seeds. Enjoy a handful straight from the pack or toss it into a salad.</p><p><strong>Inside both blends</strong>Sunflower seeds contain vitamin E, and pumpkin seeds provide magnesium.</p>",
-        "label": "Compare packs & prices",
-        "link": "#shop-blends",
-        "secondary": "",
-        "more": "",
-        "image": "shopify://shop_images/rera-mix-story-1-1200.jpg"
-      }
-    },
-    "bundles": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h2>Discover More. Save More.</h2>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "rating": {
-              "type": "review",
-              "settings": {
-                "show_number": true
-              }
-            },
-            "options": {
-              "type": "swatches",
-              "settings": {}
-            },
-            "intro": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Roasted seeds for snacking and sprinkling.</p>"
-              }
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4",
-            "intro",
-            "rating",
-            "options"
-          ]
-        }
-      },
-      "disabled": true,
-      "name": "Value bundles",
-      "settings": {
-        "collection": "",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 2,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 24,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
-    },
-    "guide": {
-      "type": "vedic-editorial",
-      "disabled": true,
-      "name": "Education",
-      "settings": {
-        "layout": "education",
-        "title": "Discover What Makes Our Products Special",
-        "copy": "<p>Pumpkin and sunflower seeds give the 5-in-1 mix its bite. Smaller chia and flax seeds settle between them, alongside watermelon seeds. Check the pack for the full ingredient list, allergen information and storage directions.</p>",
-        "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-        "label": "Explore the 5-in-1 mix",
-        "link": "shopify://products/5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack"
-      }
-    },
-    "steps": {
-      "type": "vedic-editorial",
-      "blocks": {
-        "card0": {
-          "type": "card",
-          "settings": {
-            "title": "Prepare your poha",
-            "copy": "<p>Cook the poha as usual and take it off the heat.</p>"
-          }
-        },
-        "card1": {
-          "type": "card",
-          "settings": {
-            "title": "Add the seeds",
-            "copy": "<p>Sprinkle the 7-in-1 roasted mix over each warm bowl.</p>"
-          }
-        },
-        "card2": {
-          "type": "card",
-          "settings": {
-            "title": "Serve straight away",
-            "copy": "<p>Fold the seeds through lightly so they keep their crunch.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "card0",
-        "card1",
-        "card2"
-      ],
-      "disabled": true,
-      "name": "Steps",
-      "settings": {
-        "layout": "steps",
-        "title": "A crunchy finish for your poha",
-        "copy": ""
-      }
-    },
-    "journal": {
-      "type": "featured-blog-posts",
-      "blocks": {
-        "static-blog-title": {
-          "type": "_featured-blog-posts-title",
-          "name": "t:names.title",
-          "static": true,
-          "settings": {
-            "text": "<h2>Explore the World of Vedic Heritage</h2>",
-            "type_preset": "rte"
-          }
-        },
-        "static-blog-post-card": {
-          "type": "_featured-blog-posts-card",
-          "name": "t:names.blog_card",
-          "static": true,
-          "settings": {},
-          "blocks": {
-            "title": {
-              "type": "_heading",
-              "name": "t:names.title",
-              "static": true,
-              "settings": {
-                "text": "<h4>{{ closest.article.title }}</h4>",
-                "show_alignment": false
-              }
-            },
-            "blog-post-info-text": {
-              "type": "_blog-post-info-text",
-              "name": "t:names.details",
-              "static": true,
-              "settings": {
-                "show_alignment": false,
-                "padding-block-start": 0,
-                "padding-block-end": 0
-              }
-            },
-            "blog-post-description": {
-              "type": "_blog-post-description",
-              "name": "t:names.excerpt",
-              "static": true,
-              "settings": {
-                "padding-block-start": 8,
-                "padding-block-end": 0
-              }
-            }
-          }
-        }
-      },
-      "settings": {
-        "blog": "news",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "post_limit": 3,
-        "columns": 3,
-        "mobile_columns": "2",
-        "columns_gap": 8,
-        "rows_gap": 8,
-        "gap": 12,
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      },
-      "disabled": true
-    },
-    "faq": {
-      "type": "vedic-editorial",
-      "blocks": {
-        "card0": {
-          "type": "card",
-          "settings": {
-            "title": "How do I use roasted mixed seeds?",
-            "copy": "<p>Both blends are ready to eat. Stir them into overnight oats for a softer texture or add them just before eating for crunch. For a portable snack, press the mix into date and oat bars.</p>"
-          }
-        },
-        "card1": {
-          "type": "card",
-          "settings": {
-            "title": "How can I place an order?",
-            "copy": "<p>Choose a product and size, select Add to Cart, then open your cart to check out.</p>"
-          }
-        },
-        "card2": {
-          "type": "card",
-          "settings": {
-            "title": "How can I track my order?",
-            "copy": "<p>Use the order status link in your confirmation. Tracking details appear when available.</p>"
-          }
-        },
-        "card3": {
-          "type": "card",
-          "settings": {
-            "title": "Which payment methods can I use?",
-            "copy": "<p>Checkout shows the payment options available for your order.</p>"
-          }
-        },
-        "card4": {
-          "type": "card",
-          "settings": {
-            "title": "Do you deliver to my country?",
-            "copy": "<p>Enter your address at checkout to see available shipping options and any delivery estimates. If your country is not listed, <a href=\"/pages/contact\">contact us</a> with your country and postal code.</p>"
-          }
-        },
-        "card5": {
-          "type": "card",
-          "settings": {
-            "title": "Can I return an order?",
-            "copy": "<p>Please <a href=\"/pages/contact\">contact us</a> with your order number to check eligibility before sending anything back.</p>"
-          }
-        },
-        "card6": {
-          "type": "card",
-          "settings": {
-            "title": "How can I reach customer support?",
-            "copy": "<p>Send a message through our <a href=\"/pages/contact\">contact form</a>.</p>"
-          }
-        },
-        "card7": {
-          "type": "card",
-          "settings": {
-            "title": "Where can I check ingredients?",
-            "copy": "<p>See the product page and check the pack label for ingredients and allergen information.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "card0",
-        "card1",
-        "card2",
-        "card3",
-        "card4",
-        "card5",
-        "card6",
-        "card7"
-      ],
-      "name": "Faq",
-      "settings": {
-        "layout": "faq",
-        "title": "Frequently Asked Questions",
-        "copy": ""
-      }
-    },
-    "newsletter": {
-      "type": "section",
-      "blocks": {
-        "title": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Fresh ideas for your inbox</h2>"
-          }
-        },
-        "intro": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Get simple recipes, ingredient guides and first looks at new products.</p>"
-          }
-        },
-        "email_signup_crihX7": {
-          "type": "email-signup",
-          "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "heading_preset": "h3",
-            "border_style": "all",
-            "input_style": "custom",
-            "border_width": 1,
-            "border_radius": 12,
-            "input_background_color": "{{ settings.color_palette.background }}",
-            "input_text_color": "{{ settings.color_palette.color1 }}",
-            "input_border_color": "{{ settings.color_palette.color2 }}",
-            "input_type_preset": "paragraph",
-            "style_class": "button",
-            "display_type": "text",
-            "label": "Subscribe",
-            "integrated_button": false,
-            "button_type_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "privacy": {
-          "type": "text",
-          "settings": {
-            "text": "<p>By subscribing, you agree to receive marketing emails. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "intro",
-        "email_signup_crihX7",
-        "privacy"
-      ],
-      "settings": {
-        "horizontal_alignment_flex_direction_column": "center",
-        "gap": 16,
-        "padding-block-start": 56,
-        "padding-block-end": 56,
-        "background_color": "#eaf1e3"
-      },
-      "custom_css": [
-        ".section-content-wrapper { text-align: center; }",
-        ".email-signup-block { max-width: 36rem; }",
-        "h2 { font-size: clamp(2rem, 3.4vw, 3rem); text-wrap: balance; }",
-        ".text-block:last-child p { font-size: 0.84rem; line-height: 1.55; }",
-        "@media (max-width: 540px) { .email-signup__input-group { display: grid; grid-template-columns: minmax(0, 1fr); } }"
-      ]
-    },
-    "shop": {
-      "type": "seed-table",
-      "blocks": {
-        "idea0": {
-          "type": "card",
-          "settings": {
-            "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-            "photo": 1,
-            "eyebrow": "Light & nutty",
-            "title": "5-in-1 Roasted Mix",
-            "copy": "<p>Pumpkin, sunflower, watermelon, chia and flax. Spoon over oats or snack straight from the pack.</p>",
-            "label": ""
-          }
-        },
-        "idea1": {
-          "type": "card",
-          "settings": {
-            "product": "7-in-1-super-seeds-mix",
-            "photo": 1,
-            "eyebrow": "Bold & hearty",
-            "title": "7-in-1 Roasted Mix",
-            "copy": "<p>Our five seeds plus roasted soybean and white sesame. Fold into seed bars for extra bite. <strong>Contains soy and sesame.</strong></p>",
-            "label": ""
-          }
-        }
-      },
-      "block_order": [
-        "idea0",
-        "idea1"
-      ],
-      "settings": {
-        "title": "Find your crunch",
-        "anchor": "shop-blends"
+        "image": "shopify://shop_images/reara-seeds-1536.jpg",
+        "image_mobile": "shopify://shop_images/rera-mix-5-1-1200.jpg",
+        "button_link": "shopify://collections/seeds",
+        "button2_link": "/collections/all",
+        "focal_x": 52,
+        "focal_y": 60
       }
     },
     "trust": {
-      "type": "crunch-guide",
-      "name": "Shopping essentials",
-      "settings": {
-        "layout": "trust"
-      },
+      "type": "rv-trust",
       "blocks": {
-        "c0": {
-          "type": "card",
+        "t1": {
+          "type": "item",
           "settings": {
-            "title": "Delivery",
-            "detail": "See rates at checkout"
+            "icon": "leaf",
+            "title": "Carefully Selected Ingredients",
+            "text": "Familiar seeds, thoughtfully blended"
           }
         },
-        "c1": {
-          "type": "card",
+        "t2": {
+          "type": "item",
           "settings": {
-            "title": "Secure checkout",
-            "detail": "Local payment options"
+            "icon": "roast",
+            "title": "Delicious Roasted Crunch",
+            "text": "Every seed in the mix is roasted"
           }
         },
-        "c2": {
-          "type": "card",
+        "t3": {
+          "type": "item",
           "settings": {
-            "title": "Returns",
-            "detail": "Ask about eligibility"
+            "icon": "bowl",
+            "title": "Everyday Snacking",
+            "text": "From the pack, bowls or meals"
           }
         },
-        "c3": {
-          "type": "card",
+        "t4": {
+          "type": "item",
           "settings": {
-            "title": "FSSAI licence",
-            "detail": "20725022004138"
+            "icon": "india",
+            "title": "Made in India",
+            "text": "Proudly made in India"
           }
         }
       },
       "block_order": [
-        "c0",
-        "c1",
-        "c2",
-        "c3"
-      ]
-    },
-    "trial": {
-      "type": "crunch-guide",
-      "name": "First taste",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
       "settings": {
-        "layout": "trial",
-        "title": "Start with 7-in-1",
-        "eyebrow": "Try a smaller pack",
-        "copy": "<p>Five seeds, roasted soybeans and white sesame. Try the smaller pack before you stock up.</p>",
-        "second": "7-in-1-super-seeds-mix",
-        "label": "Shop the starter pack"
+        "bg_color": "#F8F4E9"
       }
     },
-    "quiz": {
-      "type": "crunch-guide",
-      "name": "Find your crunch",
-      "settings": {
-        "layout": "quiz",
-        "title": "What’s your crunch personality?",
-        "eyebrow": "Find your crunch",
-        "copy": "<p>Answer 3 quick questions. We’ll pick your mix.</p>",
-        "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-        "second": "7-in-1-super-seeds-mix",
-        "label": "Your match",
-        "note": "<p>Contains soy and sesame.</p>"
-      },
+    "categories": {
+      "type": "rv-categories",
       "blocks": {
-        "c0": {
-          "type": "card",
-          "settings": {
-            "title": "When do you reach for seeds?",
-            "detail": "Breakfast|Snack time|Evening",
-            "copy": "Sprinkle over oats just before serving.|Pack a handful for your afternoon break.|Fold it into homemade date bars."
-          }
-        },
         "c1": {
           "type": "card",
           "settings": {
-            "title": "Which flavour sounds good?",
-            "detail": "Light & nutty|Bold & hearty"
+            "image": "shopify://shop_images/rera-mix-5-1-1200.jpg",
+            "title": "5-in-1 Seeds Mix",
+            "text": "Five roasted seeds",
+            "link": "shopify://products/5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+            "bg_color": "#DDE5D9"
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "title": "Is soy okay for you?",
-            "detail": "Yes|No"
-          }
-        }
-      },
-      "block_order": [
-        "c0",
-        "c1",
-        "c2"
-      ]
-    },
-    "moments": {
-      "type": "crunch-guide",
-      "name": "A day with ReRa Vedic",
-      "settings": {
-        "layout": "moments",
-        "title": "One pack, four moments.",
-        "eyebrow": "A day with ReRa Vedic"
-      },
-      "blocks": {
-        "c0": {
-          "type": "card",
-          "settings": {
-            "title": "Morning",
-            "detail": "Sprinkle over oats, poha or curd."
-          }
-        },
-        "c1": {
-          "type": "card",
-          "settings": {
-            "title": "11 am desk break",
-            "detail": "Keep a small bowl of seeds by your desk."
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "title": "Chocolate seed bars",
-            "detail": "Press dates and seeds into bars, then dip the ends in dark chocolate."
+            "image": "shopify://shop_images/rera-mix-7-1-1200.jpg",
+            "title": "7-in-1 Seeds Mix",
+            "text": "Seven roasted seeds",
+            "link": "shopify://products/7-in-1-super-seeds-mix",
+            "bg_color": "#EFE3DA"
           }
         },
         "c3": {
           "type": "card",
           "settings": {
-            "title": "After a workout",
-            "detail": "Top a chilled berry smoothie with seeds."
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "title": "Salted Seeds",
+            "text": "A little salt, plenty of crunch",
+            "link": "shopify://collections/seeds",
+            "bg_color": "#E8DDC7"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-5-2-1200.jpg",
+            "title": "Unflavoured Seeds",
+            "text": "Simple and classic",
+            "link": "shopify://collections/seeds",
+            "bg_color": "#EEE9DA"
           }
         }
       },
       "block_order": [
-        "c0",
         "c1",
         "c2",
-        "c3"
-      ]
-    },
-    "swap": {
-      "type": "crunch-guide",
-      "name": "Snack swaps",
+        "c3",
+        "c4"
+      ],
       "settings": {
-        "layout": "swap",
-        "title": "Swap one snack. Keep the crunch.",
-        "eyebrow": "Snack swaps",
-        "copy": "<p>Next time you reach for something fried, try a handful of roasted seeds.</p>",
-        "label": "Usual snack",
-        "other": "ReRa Vedic swap"
-      },
-      "blocks": {
-        "c0": {
-          "type": "card",
-          "settings": {
-            "title": "Fried namkeen",
-            "detail": "Roasted seed mix"
-          }
-        },
-        "c1": {
-          "type": "card",
-          "settings": {
-            "title": "Biscuits with tea",
-            "detail": "7-in-1 with chai"
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "title": "Chips at your desk",
-            "detail": "A handful of 5-in-1"
-          }
-        }
-      },
-      "block_order": [
-        "c0",
-        "c1",
-        "c2"
-      ]
-    },
-    "process": {
-      "type": "crunch-guide",
-      "name": "From seed to pack",
-      "settings": {
-        "layout": "process",
-        "title": "How your crunch is made",
-        "eyebrow": "From seed to pack"
-      },
-      "blocks": {
-        "c0": {
-          "type": "card",
-          "settings": {
-            "title": "Select",
-            "detail": "Pumpkin, sunflower, watermelon, chia and flax form the base."
-          }
-        },
-        "c1": {
-          "type": "card",
-          "settings": {
-            "title": "Prepare",
-            "detail": "The ingredients are sorted and cleaned before roasting."
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "title": "Roast",
-            "detail": "Roasting brings out the nutty aroma and crisp texture."
-          }
-        },
-        "c3": {
-          "type": "card",
-          "settings": {
-            "title": "Seal",
-            "detail": "The mix is sealed in a pouch. Reseal after opening to keep it crunchy."
-          }
-        }
-      },
-      "block_order": [
-        "c0",
-        "c1",
-        "c2",
-        "c3"
-      ]
-    },
-    "gift": {
-      "type": "crunch-guide",
-      "name": "Seasonal gifting",
-      "settings": {
-        "layout": "gift",
-        "title": "Give a little crunch",
-        "eyebrow": "New Year & Uttarayan",
-        "copy": "<p>Planning gifts for family, friends or your team? Ask about pairing both blends, personal notes and bulk orders.</p>",
-        "phone": "919773247445",
-        "label": "Ask about gift packs",
-        "link": "/pages/contact"
+        "bg_color": "#F8F4E9",
+        "pad_top": 88
       }
     },
-    "challenge": {
-      "type": "crunch-guide",
-      "name": "30-day challenge",
+    "featured": {
+      "type": "rv-featured",
       "settings": {
-        "layout": "challenge",
-        "title": "Try the 30-Day Crunch Habit",
-        "eyebrow": "One spoon a day",
-        "copy": "<p>Try a new pairing each week. On days 29 and 30, repeat your two favourites.</p>",
-        "label": "Join the challenge",
-        "note": "<p>Sign up for challenge news and marketing emails. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
-      },
+        "products": [
+          "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+          "7-in-1-super-seeds-mix"
+        ],
+        "collection": "seeds",
+        "bg_color": "#FFFFFF",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "ingredients": {
+      "type": "rv-ingredients",
       "blocks": {
-        "c0": {
-          "type": "card",
+        "i1": {
+          "type": "ingredient",
           "settings": {
-            "title": "Week 1",
-            "detail": "Top a warm breakfast bowl."
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Pumpkin",
+            "text": "Flat green seeds with a mild, nutty flavour.",
+            "focal_x": 50,
+            "focal_y": 5,
+            "zoom": 300,
+            "tag": "In both mixes"
           }
         },
-        "c1": {
-          "type": "card",
+        "i2": {
+          "type": "ingredient",
           "settings": {
-            "title": "Week 2",
-            "detail": "Layer yogurt, fruit and seeds."
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Sunflower",
+            "text": "Slender kernels with a gentle, toasty taste.",
+            "focal_x": 92,
+            "focal_y": 59,
+            "zoom": 300,
+            "tag": "In both mixes"
           }
         },
-        "c2": {
-          "type": "card",
+        "i3": {
+          "type": "ingredient",
           "settings": {
-            "title": "Week 3",
-            "detail": "Add crunch to a fresh salad."
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Chia",
+            "text": "Tiny speckled seeds that add a light crunch.",
+            "focal_x": 28,
+            "focal_y": 83,
+            "zoom": 300,
+            "tag": "In both mixes"
           }
         },
-        "c3": {
-          "type": "card",
+        "i4": {
+          "type": "ingredient",
           "settings": {
-            "title": "Week 4",
-            "detail": "Press dates and seeds into bars."
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Flax",
+            "text": "Glossy brown seeds, also known as alsi.",
+            "focal_x": 83,
+            "focal_y": 22,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Watermelon",
+            "text": "Small creamy kernels with a delicate bite.",
+            "focal_x": 68,
+            "focal_y": 83,
+            "zoom": 300,
+            "tag": "In both mixes"
+          }
+        },
+        "i6": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "Soybean",
+            "text": "Round roasted beans with a hearty crunch.",
+            "focal_x": 8,
+            "focal_y": 56,
+            "zoom": 300,
+            "tag": "7-in-1 only"
+          }
+        },
+        "i7": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "name": "White Sesame",
+            "text": "Delicate seeds with a familiar toasted flavour.",
+            "focal_x": 16,
+            "focal_y": 20,
+            "zoom": 300,
+            "tag": "7-in-1 only"
           }
         }
       },
       "block_order": [
-        "c0",
-        "c1",
-        "c2",
-        "c3"
-      ]
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7"
+      ],
+      "settings": {}
     },
-    "founder": {
-      "type": "crunch-guide",
-      "name": "Our roots",
+    "compare": {
+      "type": "rv-compare",
+      "blocks": {
+        "m5": {
+          "type": "mix",
+          "settings": {
+            "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+            "label": "5 SEEDS",
+            "title": "5-in-1 Roasted Seeds Mix",
+            "text": "Our everyday five-seed blend.",
+            "included": "Pumpkin, Sunflower, Chia, Flax, Watermelon",
+            "flavours": "Salted, Unflavoured",
+            "allergen_label": "Allergen information:",
+            "allergen": "Made with pumpkin, sunflower, chia, flax and watermelon seeds. Please check the pack label for full allergen details.",
+            "button_label": "Shop Now"
+          }
+        },
+        "m7": {
+          "type": "mix",
+          "settings": {
+            "product": "7-in-1-super-seeds-mix",
+            "label": "7 SEEDS",
+            "title": "7-in-1 Roasted Seeds Mix",
+            "text": "The same five seeds, plus soybean and white sesame.",
+            "included": "Pumpkin, Sunflower, Chia, Flax, Watermelon, Soybean, White Sesame",
+            "flavours": "Salted, Unflavoured",
+            "allergen_label": "Contains soybean and sesame.",
+            "allergen": "Please check the pack label for full allergen details.",
+            "featured": true,
+            "button_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "m5",
+        "m7"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "rv-story",
       "settings": {
-        "layout": "founder",
-        "title": "The story behind ReRa Vedic",
-        "eyebrow": "Surat, Gujarat",
-        "copy": "<p>Founded by Dhruv Hirpara in Surat, ReRa Vedic began with two roasted blends. Our first collection brings the same ingredients from a quick breakfast to a shared snack at tea time.</p>"
+        "image": "shopify://shop_images/rera-mix-story-1-1200.jpg"
       }
     },
-    "chat": {
-      "type": "crunch-guide",
-      "name": "Order support",
+    "enjoy": {
+      "type": "rv-enjoy",
+      "blocks": {
+        "e1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rera-moments.jpg",
+            "focal_x": 0,
+            "focal_y": 100,
+            "zoom": 200,
+            "title": "Straight from the Pack",
+            "text": "Enjoy a handful any time of day, with chai or on its own."
+          }
+        },
+        "e2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rera-moments.jpg",
+            "focal_x": 0,
+            "focal_y": 0,
+            "zoom": 200,
+            "title": "Breakfast & Yoghurt Bowls",
+            "text": "Sprinkle 1–2 tablespoons over oats, curd, yoghurt or fruit."
+          }
+        },
+        "e3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-5-1200.jpg",
+            "focal_x": 50,
+            "focal_y": 50,
+            "zoom": 100,
+            "title": "Salads & Everyday Meals",
+            "text": "Add crunch to salads, soups, roti, sabzi or khichdi."
+          }
+        },
+        "e4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rera-moments.jpg",
+            "focal_x": 100,
+            "focal_y": 0,
+            "zoom": 200,
+            "title": "On-the-Go Snacking",
+            "text": "Keep a little close for office breaks, travel and workouts."
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "settings": {}
+    },
+    "flavours": {
+      "type": "rv-flavours",
+      "blocks": {
+        "f1": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-7-1-1200.jpg",
+            "eyebrow": "FLAVOUR",
+            "title": "Salted",
+            "text": "A light touch of salt that brings out the roasted flavour.",
+            "button_label": "Shop Salted",
+            "link": "shopify://collections/seeds",
+            "bg_color": "#234D35",
+            "text_color": "#F8F4E9",
+            "light_button": true,
+            "decor": "branch",
+            "decor_color": "#C9A45C"
+          }
+        },
+        "f2": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/rera-mix-5-1-1200.jpg",
+            "eyebrow": "FLAVOUR",
+            "title": "Unflavoured",
+            "text": "Simply roasted seeds for a clean, classic crunch.",
+            "button_label": "Shop Unflavoured",
+            "link": "shopify://collections/seeds",
+            "bg_color": "#E8DDC7",
+            "text_color": "#30291F",
+            "light_button": false,
+            "decor": "sprig",
+            "decor_color": "#234D35"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2"
+      ],
       "settings": {
-        "layout": "chat",
-        "title": "Questions? Chat with us.",
-        "eyebrow": "Order support",
-        "copy": "<p>Ask about ingredients, delivery to your country or a bulk order.</p>",
-        "phone": "919773247445",
-        "label": "Chat on WhatsApp",
-        "link": "/pages/contact"
+        "bg_color": "#FFFFFF"
+      }
+    },
+    "reviews": {
+      "type": "rv-reviews",
+      "settings": {}
+    },
+    "blog": {
+      "type": "rv-blog",
+      "settings": {
+        "blog": "news"
+      }
+    },
+    "faq": {
+      "type": "rv-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between the 5-in-1 and 7-in-1 mixes?",
+            "answer": "<p>The 5-in-1 mix has pumpkin, sunflower, watermelon, chia and flax seeds. The 7-in-1 mix has the same five seeds, plus soybean and white sesame.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How can I enjoy RERA VEDIC seeds?",
+            "answer": "<p>Enjoy a handful straight from the pack, or sprinkle 1–2 tablespoons over oats, yoghurt, curd, fruit, salads or soups for extra crunch.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store the seeds?",
+            "answer": "<p>Keep the pack in a cool, dry place and reseal the zip-lock after every use. Once opened, enjoy within 10–15 days for the best crunch.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Do the mixes contain allergens?",
+            "answer": "<p>The 7-in-1 mix contains soybean and sesame. Please check the pack label for full allergen information before eating.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Which pack sizes are available?",
+            "answer": "<p>Available pack sizes are shown on each product page. Choose your size before adding to your cart.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How can I get in touch?",
+            "answer": "<p>We are happy to help. Send us a message through our <a href=\"/pages/contact\">contact page</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "bg_color": "#F8F4E9"
+      }
+    },
+    "newsletter": {
+      "type": "rv-newsletter",
+      "settings": {
+        "bg_color": "#234D35",
+        "text_color": "#F8F4E9",
+        "decor_color": "#C9A45C",
+        "decor_opacity": 12
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
+    "hero",
     "trust",
-    "shop",
-    "trial",
-    "quiz",
-    "moments",
-    "swap",
-    "story",
-    "process",
-    "gift",
-    "challenge",
-    "founder",
-    "faq",
-    "newsletter",
-    "chat",
     "categories",
-    "product_list_fa6P9H",
-    "signature",
-    "bundles",
-    "guide",
-    "steps",
-    "promise",
-    "heritage",
-    "journal"
+    "featured",
+    "ingredients",
+    "compare",
+    "story",
+    "enjoy",
+    "flavours",
+    "reviews",
+    "blog",
+    "faq",
+    "newsletter"
   ]
 }

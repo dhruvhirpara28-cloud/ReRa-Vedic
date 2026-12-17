@@ -1,0 +1,394 @@
+{%- liquid
+  assign s = section.settings
+  assign vis = ''
+  if s.visibility == 'desktop'
+    assign vis = 'rv-hide-mobile'
+  elsif s.visibility == 'mobile'
+    assign vis = 'rv-hide-desktop'
+  endif
+-%}
+{% comment %}
+  Section contract.
+  Rich text block for SEO copy below products, policy-style text and about-page statements.
+  @example
+  <!-- Add "RERA rich text" under the collection grid for SEO content -->
+{% endcomment %}
+{%- if s.heading != blank or s.text != blank -%}
+<div id="rv-{{ section.id }}" class="rv-section rv-rte rv-rte--{{ s.align }} {{ vis }}" style="{% render 'rv-section-style', s: s %}" {% if s.heading != blank %}aria-labelledby="rv-h-{{ section.id }}"{% endif %}>
+  {% render 'rv-section-decor', s: s %}
+  <div class="rv-container">
+    <div class="rv-rte__inner" style="--rv-rte-max: {{ s.max_width }}px;">
+      {%- if s.eyebrow != blank -%}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="rv-h2" id="rv-h-{{ section.id }}">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rv-prose">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank and s.button_link != blank -%}
+        <div class="rv-btns"><a class="rv-btn{% if s.button_style == 'outline' %} rv-btn--outline{% endif %}" href="{{ s.button_link }}">{{ s.button_label | escape }}</a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "RERA rich text",
+  "tag": "section",
+  "class": "rv-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Text width",
+      "min": 560,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 860
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F8F4E9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#30291F"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Brand container (1440px)"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow (1200px)"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "all",
+          "label": "All devices"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop and tablet only"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile only"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "label": "Top padding, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "label": "Bottom padding, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "label": "Top padding, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "label": "Bottom padding, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Botanical SVG decoration"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor_show",
+      "label": "Show corner illustration",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "decor_name",
+      "label": "Illustration",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Leaf branch"
+        },
+        {
+          "value": "sprig",
+          "label": "Sprig"
+        },
+        {
+          "value": "plant",
+          "label": "Plant outline"
+        },
+        {
+          "value": "seeds",
+          "label": "Scattered seeds"
+        },
+        {
+          "value": "arch",
+          "label": "Organic arch"
+        },
+        {
+          "value": "ring",
+          "label": "Gold ring"
+        }
+      ],
+      "default": "branch"
+    },
+    {
+      "type": "select",
+      "id": "decor_position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "center-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "center-right",
+          "label": "Middle right"
+        }
+      ],
+      "default": "top-right"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor2_show",
+      "label": "Show second illustration",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "decor2_name",
+      "label": "Second illustration",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Leaf branch"
+        },
+        {
+          "value": "sprig",
+          "label": "Sprig"
+        },
+        {
+          "value": "plant",
+          "label": "Plant outline"
+        },
+        {
+          "value": "seeds",
+          "label": "Scattered seeds"
+        },
+        {
+          "value": "arch",
+          "label": "Organic arch"
+        },
+        {
+          "value": "ring",
+          "label": "Gold ring"
+        }
+      ],
+      "default": "seeds"
+    },
+    {
+      "type": "select",
+      "id": "decor2_position",
+      "label": "Second position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "center-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "center-right",
+          "label": "Middle right"
+        }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "color",
+      "id": "decor_color",
+      "label": "Illustration colour",
+      "default": "#C9A45C"
+    },
+    {
+      "type": "range",
+      "id": "decor_opacity",
+      "label": "Illustration opacity",
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "decor_size",
+      "label": "Illustration size",
+      "min": 120,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "checkbox",
+      "id": "pattern_show",
+      "label": "Show seed pattern background",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "pattern_opacity",
+      "label": "Seed pattern opacity",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "%",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "RERA rich text"
+    }
+  ]
+}
+{% endschema %}
