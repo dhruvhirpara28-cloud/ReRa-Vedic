@@ -14,10 +14,16 @@
       "settings": {
         "image": "shopify://shop_images/reara-seeds-1536.jpg",
         "image_mobile": "shopify://shop_images/rera-mix-5-1-1200.jpg",
-        "button_link": "shopify://collections/seeds",
+        "button_link": "shopify://collections/all",
         "button2_link": "/collections/all",
         "focal_x": 52,
-        "focal_y": 60
+        "focal_y": 60,
+        "heading": "A little crunch in every bite",
+        "text": "Sprinkle the light, nutty 5-in-1 over breakfast or grab a handful of the heartier 7-in-1 on the go.",
+        "eyebrow": "ReRa Vedic roasted seed mixes",
+        "button_label": "Shop all",
+        "button2_label": "",
+        "note": "Ready to eat, straight from the pack"
       }
     },
     "trust": {
@@ -44,7 +50,7 @@
           "settings": {
             "icon": "bowl",
             "title": "Everyday Snacking",
-            "text": "From the pack, bowls or meals"
+            "text": "Snack straight from the pack or top a meal"
           }
         },
         "t4": {
@@ -52,7 +58,7 @@
           "settings": {
             "icon": "pack",
             "title": "Two Roasted Blends",
-            "text": "Choose Mix 5-in-1 or Mix 7-in-1"
+            "text": "Choose a light or hearty crunch"
           }
         }
       },
@@ -73,7 +79,7 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/rera-mix-5-1-1200.jpg",
-            "title": "5-in-1 Seeds Mix",
+            "title": "5-in-1 Seed Mix",
             "text": "Five roasted seeds",
             "link": "shopify://products/5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
             "bg_color": "#DDE5D9"
@@ -83,8 +89,8 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/rera-mix-7-1-1200.jpg",
-            "title": "7-in-1 Seeds Mix",
-            "text": "Seven roasted seeds",
+            "title": "7-in-1 Seed Mix",
+            "text": "Five seeds plus soybeans and white sesame",
             "link": "shopify://products/7-in-1-super-seeds-mix",
             "bg_color": "#EFE3DA"
           }
@@ -95,7 +101,7 @@
             "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
             "title": "Salted Seeds",
             "text": "A little salt, plenty of crunch",
-            "link": "shopify://collections/seeds",
+            "link": "/collections/all?filter.v.option.flavour=Salted",
             "bg_color": "#E8DDC7"
           }
         },
@@ -105,7 +111,7 @@
             "image": "shopify://shop_images/rera-mix-5-2-1200.jpg",
             "title": "Unflavoured Seeds",
             "text": "Simple and classic",
-            "link": "shopify://collections/seeds",
+            "link": "/collections/all?filter.v.option.flavour=Unflavoured",
             "bg_color": "#EEE9DA"
           }
         }
@@ -118,7 +124,8 @@
       ],
       "settings": {
         "bg_color": "#F8F4E9",
-        "pad_top": 88
+        "pad_top": 88,
+        "heading": "Shop by blend or flavour"
       }
     },
     "featured": {
@@ -131,7 +138,8 @@
           "7-in-1-super-seeds-mix"
         ],
         "collection": "seeds",
-        "button_link": "shopify://collections/all"
+        "button_link": "shopify://collections/all",
+        "heading": "Pick your roasted seed mix"
       }
     },
     "ingredients": {
@@ -231,12 +239,18 @@
         "i6",
         "i7"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Meet the ingredients",
+        "text": "Both blends start with five seeds. The 7-in-1 adds roasted soybeans and white sesame."
+      }
     },
     "story": {
       "type": "rv-story",
       "settings": {
-        "image": "shopify://shop_images/rera-mix-story-1-1200.jpg"
+        "image": "shopify://shop_images/rera-mix-story-1-1200.jpg",
+        "heading": "Why we started with seeds",
+        "text": "<p>We wanted a snack that could do more than fill the gap between meals. Roasted seeds add texture to a soft breakfast bowl, a simple salad or a smooth soup.</p>",
+        "quote": ""
       }
     },
     "reviews": {
@@ -270,7 +284,7 @@
           "type": "question",
           "settings": {
             "question": "How should I store the seeds?",
-            "answer": "<p>Keep the pack in a cool, dry place and reseal the zip-lock after every use. Once opened, enjoy within 10–15 days for the best crunch.</p>"
+            "answer": "<p>Reseal the pouch after each use and store it in a cool, dry place. Follow the storage instructions and best-before date on your pack.</p>"
           }
         },
         "q4": {
@@ -304,7 +318,9 @@
         "q6"
       ],
       "settings": {
-        "bg_color": "#F8F4E9"
+        "bg_color": "#F8F4E9",
+        "heading": "Questions about our mixes",
+        "text": ""
       }
     },
     "newsletter": {
@@ -313,7 +329,9 @@
         "bg_color": "#234D35",
         "text_color": "#F8F4E9",
         "decor_color": "#C9A45C",
-        "decor_opacity": 12
+        "decor_opacity": 12,
+        "heading": "Fresh ideas for your next bowl",
+        "text": "Get serving ideas, new product announcements and occasional offers by email."
       }
     },
     "quiz": {

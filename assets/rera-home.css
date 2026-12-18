@@ -223,11 +223,7 @@
   border-radius: 0 0 0 clamp(70px, 20vw, 300px);
   opacity: 0.8;
 }
-.rv-hero__frame .rv-hero__img--mobile + .rv-hero__img--desktop { display: none; }
-@media (min-width: 750px) {
-  .rv-hero__frame .rv-hero__img--mobile { display: none; }
-  .rv-hero__frame .rv-hero__img--mobile + .rv-hero__img--desktop { display: block; }
-}
+.rv-hero__frame picture { display: block; height: 100%; }
 @media (min-width: 990px) {
   .rv-hero__grid { grid-template-columns: 45fr 55fr; min-height: var(--rv-hero-h, 680px); }
   .rv-hero__content {
@@ -360,7 +356,7 @@
 
 /* ---------- Enjoy cards ---------- */
 .rv-enjoy__card { display: flex; flex-direction: column; gap: 14px; }
-.rv-enjoy__media { aspect-ratio: 4 / 5; border-radius: var(--rv-card-radius); }
+.rv-enjoy__media { aspect-ratio: 1; border-radius: var(--rv-card-radius); }
 .rv-enjoy__card:hover .rv-crop img { transform: scale(calc(var(--rv-zoom, 1) * 1.04)); }
 .rv-enjoy__title { font-family: var(--font-heading--family); font-size: 18px; line-height: 1.25; margin: 0; }
 @media (min-width: 750px) { .rv-enjoy__title { font-size: 22px; } }

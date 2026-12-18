@@ -34,7 +34,8 @@
           <div class="rv-ing__circle">
             <div class="rv-media rv-crop" style="--rv-x: {{ b.focal_x }}%; --rv-y: {{ b.focal_y }}%; --rv-zoom: {{ b.zoom | divided_by: 100.0 }};">
               {%- if b.image != blank -%}
-                {{ b.image | image_url: width: 700 | image_tag: widths: '300, 500, 700', sizes: '(min-width: 1100px) 170px, 40vw', loading: 'lazy', alt: b.image.alt | default: b.name }}
+                {%- capture crop_sizes -%}{{ b.zoom | times: 1.68 | ceil }}px{%- endcapture -%}
+                {{ b.image | image_url: width: 1200 | image_tag: widths: '180, 360, 540, 720, 1080, 1200', sizes: crop_sizes, loading: 'lazy', alt: '' }}
               {%- else -%}
                 {{ 'image' | placeholder_svg_tag }}
               {%- endif -%}

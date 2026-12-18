@@ -150,7 +150,7 @@
                   "type": "custom-liquid",
                   "disabled": true,
                   "settings": {
-                    "custom_liquid": "{%- assign r = product.metafields.reviews.rating.value -%}{%- assign rc = product.metafields.reviews.rating_count.value | default: 0 -%}{%- if r != blank and rc > 0 -%}<a class=\"rv-pdp-rating\" href=\"#judgeme_product_reviews\"><span class=\"rv-stars\"><span class=\"rv-stars__bar\" style=\"--pct: {{ r.rating | divided_by: r.scale_max | times: 100 }}%;\" role=\"img\" aria-label=\"{{ r.rating }} / {{ r.scale_max }}\"></span></span>{{ r.rating | round: 1 }} ({{ rc }})</a>{%- endif -%}"
+                    "custom_liquid": "{%- assign r = product.metafields.reviews.rating.value -%}{%- assign rc = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}{%- if r != blank and rc > 0 -%}<a class=\"rv-pdp-rating\" href=\"#judgeme_product_reviews\"><span class=\"rv-stars\"><span class=\"rv-stars__bar\" style=\"--pct: {{ r.rating | times: 1.0 | divided_by: r.scale_max | times: 100 }}%;\" role=\"img\" aria-label=\"{{ r.rating }} / {{ r.scale_max }}\"></span></span>{{ r.rating | round: 1 }} ({{ rc }})</a>{%- endif -%}"
                   }
                 }
               },
@@ -713,8 +713,8 @@
       ],
       "settings": {
         "match_product": true,
-        "heading": "What's Inside This Mix.",
-        "text": "Every seed in this pack, roasted for flavour and crunch."
+        "heading": "Inside this blend",
+        "text": "Check the pack label for the full ingredient list and allergen information."
       }
     },
     "enjoy": {
@@ -727,8 +727,8 @@
             "focal_x": 0,
             "focal_y": 100,
             "zoom": 200,
-            "title": "Straight from the Pack",
-            "text": "Enjoy a handful any time of day, with chai or on its own."
+            "title": "With tea",
+            "text": "Pair a handful of roasted seeds with your afternoon tea."
           }
         },
         "e2": {
@@ -738,8 +738,8 @@
             "focal_x": 0,
             "focal_y": 0,
             "zoom": 200,
-            "title": "Breakfast & Yoghurt Bowls",
-            "text": "Sprinkle 1–2 tablespoons over oats, curd, yoghurt or fruit."
+            "title": "Breakfast bowls",
+            "text": "Scatter over oats, yoghurt and fresh fruit."
           }
         },
         "e3": {
@@ -749,8 +749,8 @@
             "focal_x": 50,
             "focal_y": 50,
             "zoom": 100,
-            "title": "Salads & Everyday Meals",
-            "text": "Add crunch to salads, soups, roti, sabzi or khichdi."
+            "title": "A finishing touch",
+            "text": "Top a bowl of soup just before serving."
           }
         },
         "e4": {
@@ -760,8 +760,8 @@
             "focal_x": 100,
             "focal_y": 0,
             "zoom": 200,
-            "title": "On-the-Go Snacking",
-            "text": "Keep a little close for office breaks, travel and workouts."
+            "title": "At your desk",
+            "text": "Keep a small bowl nearby for a mid-morning break."
           }
         }
       },
@@ -772,7 +772,8 @@
         "e4"
       ],
       "settings": {
-        "bg_color": "#FFFFFF"
+        "bg_color": "#FFFFFF",
+        "heading": "Four ways to enjoy your mix"
       }
     },
     "reviews": {

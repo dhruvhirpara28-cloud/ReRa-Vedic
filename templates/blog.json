@@ -107,8 +107,8 @@
       "type": "rv-page-hero",
       "settings": {
         "eyebrow": "JOURNAL",
-        "heading": "The RERA VEDIC Journal",
-        "text": "<p>Recipes, serving ideas and notes on everyday snacking.</p>",
+        "heading": "The ReRa Vedic Journal",
+        "text": "<p>Recipes, ingredient guides and simple ways to use roasted seeds.</p>",
         "align": "center",
         "show_image": false
       }

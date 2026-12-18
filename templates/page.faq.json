@@ -90,7 +90,7 @@
           "type": "question",
           "settings": {
             "question": "Which pack sizes can I buy?",
-            "answer": "<p>The 5-in-1 mix comes in 250 g and 500 g packs, and the 7-in-1 mix in 200 g and 250 g packs. Current sizes and prices are always shown on each product page.</p>"
+            "answer": "<p>Choose a flavour on the product page to see available sizes and current prices for that blend.</p>"
           }
         }
       },
@@ -118,7 +118,7 @@
           "type": "question",
           "settings": {
             "question": "How should I store the seeds?",
-            "answer": "<p>Keep the pack in a cool, dry place and reseal the zip-lock after every use. Once opened, enjoy within 10 to 15 days for the best crunch.</p>"
+            "answer": "<p>Reseal the pouch after each use and store it in a cool, dry place. Follow the storage instructions and best-before date on your pack.</p>"
           }
         },
         "q1": {
@@ -222,8 +222,8 @@
         "q0": {
           "type": "question",
           "settings": {
-            "question": "How much is delivery and how long does it take?",
-            "answer": "<p>Delivery options and charges are shown at checkout after you enter your address.</p>"
+            "question": "Do you deliver to my area?",
+            "answer": "<p>Enter your delivery address at checkout to see available shipping options and costs before you pay. If no options appear, contact us with your country and postal code.</p>"
           }
         },
         "q1": {

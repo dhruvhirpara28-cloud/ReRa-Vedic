@@ -41,13 +41,18 @@
     <div class="rv-hero__media" style="--rv-x: {{ s.focal_x }}%; --rv-y: {{ s.focal_y }}%; --rv-overlay: {{ s.overlay_color | color_modify: 'alpha', s.overlay_opacity | divided_by: 100.0 }};">
       {%- if s.show_arch -%}<span class="rv-hero__arch" aria-hidden="true"></span>{%- endif -%}
       <div class="rv-hero__frame">
-        {%- if s.image_mobile != blank -%}
-          {{ s.image_mobile | image_url: width: 1100 | image_tag: class: 'rv-hero__img--mobile', widths: '375, 550, 750, 1100', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: s.image_mobile.alt | default: s.heading }}
-        {%- endif -%}
-        {%- if s.image != blank -%}
-          {{ s.image | image_url: width: 2000 | image_tag: class: 'rv-hero__img--desktop', widths: '550, 750, 1000, 1400, 1800, 2000', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt | default: s.heading }}
+        {%- assign hero_image = s.image | default: s.image_mobile -%}
+        {%- if hero_image != blank -%}
+          <picture>
+            {%- if s.image_mobile != blank and s.image != blank -%}
+              <source media="(max-width: 749px)" sizes="100vw"
+                srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w">
+            {%- endif -%}
+            {%- assign hero_alt = hero_image.alt | default: s.heading -%}
+            {{ hero_image | image_url: width: 2000 | image_tag: widths: '550, 750, 1000, 1400, 1536, 1800, 2000', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt }}
+          </picture>
         {%- else -%}
-          {{ 'hero-apparel-1' | placeholder_svg_tag: 'rv-hero__img--desktop' }}
+          {{ 'hero-apparel-1' | placeholder_svg_tag }}
         {%- endif -%}
       </div>
       {%- if s.show_outline -%}<span class="rv-hero__outline" aria-hidden="true"></span>{%- endif -%}

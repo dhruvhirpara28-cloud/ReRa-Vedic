@@ -13,11 +13,11 @@
       "type": "rv-page-hero",
       "settings": {
         "eyebrow": "ABOUT RERA VEDIC",
-        "heading": "Rooted in Nature. Made for Every Day.",
-        "text": "<p>Thoughtfully blended roasted seeds, made to bring a little natural goodness and a lot of crunch to your everyday routine.</p>",
+        "heading": "Everyday food, starting with seeds",
+        "text": "<p>At ReRa Vedic, we make foods you can enjoy as they are or add to meals you already love.</p>",
         "image": "shopify://shop_images/reara-seeds-1536.jpg",
         "image_shape": "arch",
-        "button_label": "Shop Now",
+        "button_label": "Shop all",
         "button_link": "shopify://collections/all",
         "pad_top": 72,
         "pad_bottom": 72
@@ -29,9 +29,9 @@
         "anchor": "our-story",
         "image": "shopify://shop_images/rera-mix-story-1-1200.jpg",
         "eyebrow": "OUR STORY",
-        "heading": "Simple Seeds, Thoughtfully Blended.",
-        "text": "<p>RERA VEDIC began with a simple idea: everyday snacking should feel good and taste good. We bring together familiar seeds, roast them for flavour and crunch, and pack them so they are easy to enjoy any time of day.</p>",
-        "quote": "Grown to nourish. Blended to delight.",
+        "heading": "Why roasted seeds?",
+        "text": "<p>Our first collection brings together seeds of different shapes and sizes. Tiny chia seeds give a fine crunch, while broad pumpkin seeds add a richer, nuttier bite.</p>",
+        "quote": "",
         "button_label": "",
         "bg_color": "#E8DDC7"
       }
@@ -43,8 +43,8 @@
         "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
         "image_position": "right",
         "eyebrow": "OUR PHILOSOPHY",
-        "heading": "Let Nature Lead.",
-        "text": "<p>We keep our mixes simple. Every pack lists exactly what is inside, so you always know what you are eating. Fewer, familiar ingredients, roasted with care.</p>",
+        "heading": "Two blends, two textures",
+        "text": "<p>Pumpkin, sunflower, watermelon, chia and flax make up our lighter 5-in-1. For a firmer bite, our 7-in-1 adds roasted soybeans and white sesame.</p>",
         "quote": "",
         "button_label": "",
         "bg_color": "#E4EAE1",
@@ -151,8 +151,8 @@
       ],
       "settings": {
         "eyebrow": "INGREDIENTS",
-        "heading": "Carefully Selected Ingredients.",
-        "text": "The seeds that go into our 5-in-1 and 7-in-1 mixes.",
+        "heading": "Meet the ingredients",
+        "text": "See which ingredients the two blends share and what makes each one different.",
         "match_product": false
       }
     },
@@ -162,10 +162,10 @@
         "anchor": "our-approach",
         "image": "shopify://shop_images/rera-mix-7-5-1200.jpg",
         "eyebrow": "EVERYDAY SNACKING",
-        "heading": "Our Approach to Everyday Snacking.",
-        "text": "<p>Our mixes are made to fit into the way you already eat. Enjoy a handful on its own, or sprinkle 1 to 2 tablespoons over oats, curd, salads, soups or sabzi for extra crunch.</p>",
+        "heading": "Add the crunch last",
+        "text": "<p>Scatter a spoonful over hot soup just before serving. For lunch on the go, keep the seeds separate until you are ready to eat.</p>",
         "quote": "",
-        "button_label": "Shop Now",
+        "button_label": "Shop all",
         "button_link": "shopify://collections/all",
         "bg_color": "#F8F4E9",
         "decor_name": "sprig"
@@ -182,7 +182,7 @@
         "bg_color": "#FFFFFF",
         "button_link": "shopify://collections/all",
         "eyebrow": "DISCOVER",
-        "heading": "Discover Our Products."
+        "heading": "Choose your blend"
       }
     }
   },
