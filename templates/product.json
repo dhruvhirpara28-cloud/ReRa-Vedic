@@ -921,36 +921,6 @@
         "columns_mobile": "2"
       }
     },
-    "mix_comparison": {
-      "type": "rv-mix-comparison",
-      "settings": {
-        "heading": "Which crunch is for you?",
-        "text": "Both blends start with five roasted seeds. The 7-in-1 adds soybeans and white sesame for a heartier bite."
-      },
-      "blocks": {
-        "five": {
-          "type": "mix",
-          "settings": {
-            "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-            "title": "5-in-1",
-            "ingredients": "Pumpkin, sunflower, watermelon, chia and flax seeds.",
-            "texture": "Light and nutty, with a delicate crunch.",
-            "pairing": "Sprinkle over fruit, yoghurt or overnight oats."
-          }
-        },
-        "seven": {
-          "type": "mix",
-          "settings": {
-            "product": "7-in-1-super-seeds-mix",
-            "title": "7-in-1",
-            "ingredients": "The same five seeds plus roasted soybeans and white sesame. Contains soy and sesame.",
-            "texture": "A firmer bite with a toasted sesame finish.",
-            "pairing": "Toss through salads, poha or a warm grain bowl."
-          }
-        }
-      },
-      "block_order": ["five", "seven"]
-    },
     "reviews": {
       "type": "rv-reviews",
       "settings": {}
@@ -962,7 +932,6 @@
     "ingredients",
     "wellness",
     "enjoy",
-    "mix_comparison",
     "reviews",
     "product_recommendations_qggXJq",
     "pairs"
