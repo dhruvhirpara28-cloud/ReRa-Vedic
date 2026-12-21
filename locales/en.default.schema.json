@@ -9,6 +9,29 @@
  */
 {
   "vedic": {
+    "compare": {
+      "name": "Compare seed mixes",
+      "ingredients": "Ingredients",
+      "texture": "Taste and texture",
+      "pairing": "Serving ideas"
+    },
+    "portrait": {"label":"Default portrait","women":"Woman","men":"Man","child":"Child","none":"None"},
+    "wellness_icons": {
+      "skin": "Skin",
+      "hair": "Hair follicle",
+      "balance": "Balance",
+      "meal": "Bowl",
+      "energy": "Energy",
+      "shield": "Shield",
+      "muscle": "Muscle",
+      "male": "Male symbol",
+      "scale": "Weighing scale",
+      "pulse": "Heartbeat",
+      "growth": "Growth",
+      "bone": "Bone",
+      "brain": "Brain",
+      "stomach": "Stomach"
+    },
     "hero": "Hero",
     "promise": "Promises",
     "collections": "Collections",

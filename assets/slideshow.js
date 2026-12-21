@@ -322,7 +322,7 @@ export class Slideshow extends Component {
    */
   next(event, options) {
     event?.preventDefault();
-    this.select(this.nextIndex, event, options);
+    this.select(this.hasAttribute('data-single-step') ? this.current + 1 : this.nextIndex, event, options);
   }
 
   /**
@@ -333,7 +333,7 @@ export class Slideshow extends Component {
    */
   previous(event, options) {
     event?.preventDefault();
-    this.select(this.previousIndex, event, options);
+    this.select(this.hasAttribute('data-single-step') ? this.current - 1 : this.previousIndex, event, options);
   }
 
   /**

@@ -1,0 +1,60 @@
+{% doc %}
+  Displays shopping information below the product form.
+  @example
+  {% render 'rv-purchase-trust' %}
+{% enddoc %}
+<div class="rv-assurances">
+  <ul role="list">
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg><strong>Delivery</strong><span>{% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url }}">Rates at checkout</a>{% else %}Rates at checkout{% endif %}</span></li>
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'lock' %}</svg><strong>Secure checkout</strong><span>Choose how to pay</span></li>
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'return' %}</svg><strong>Returns</strong><span>{% if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}">View policy</a>{% else %}<a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">Contact us</a>{% endif %}</span></li>
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'check_box' %}</svg><strong>FSSAI licence</strong><span>20725022004138</span></li>
+  </ul>
+</div>
+
+{% stylesheet %}
+  .rv-assurances {
+    container: shopping-info / inline-size;
+    width: 100%;
+    min-width: 0;
+    color: var(--rv-green);
+    background: color-mix(in srgb, var(--rv-green) 6%, var(--rv-ivory));
+    border-radius: 6px;
+    padding-block: 14px;
+    margin-block: 8px;
+  }
+  .rv-assurances ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rv-assurances li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 3px;
+    min-width: 0;
+    padding-inline: 8px;
+    text-align: center;
+    font-size: .8125rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .rv-assurances li:nth-child(even) {
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .rv-assurances li svg { width: 26px; height: 26px; margin-block-end: 3px; }
+  .rv-assurances strong { font-size: .875rem; }
+  .rv-assurances a { color: inherit; text-underline-offset: 3px; }
+  @container shopping-info (min-width: 38rem) {
+    .rv-assurances ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rv-assurances li:nth-child(3) { border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+  }
+  @container shopping-info (max-width: 16rem) {
+    .rv-assurances ul { grid-template-columns: 1fr; }
+    .rv-assurances li:nth-child(even) { border: 0; }
+  }
+{% endstylesheet %}

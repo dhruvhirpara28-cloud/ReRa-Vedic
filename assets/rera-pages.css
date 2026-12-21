@@ -175,9 +175,27 @@
 /* ---------- PDP extras inside the native product information ---------- */
 .rv-pdp-crumbs .rv-crumbs { margin: 0; }
 .rv-pdp-rating { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--rv-brown-soft); text-decoration: none; }
-.rv-pdp-trust { list-style: none; margin: 4px 0 0; padding: 16px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid rgb(201 164 92 / 0.45); }
-.rv-pdp-trust li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--rv-brown); line-height: 1.35; }
-.rv-pdp-trust svg { width: 26px; height: 26px; flex: none; color: var(--rv-green); }
+.product-details:has(.rv-pdp-note) .price-item__group.price {
+  color: var(--rv-green);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.product-details:has(.rv-pdp-note) .variant-option--buttons {
+  --color-selected-variant-background: var(--rv-green);
+  --color-selected-variant-border: var(--rv-green);
+  --color-selected-variant-text: var(--rv-ivory);
+  --variant-option-label-color: var(--rv-green);
+}
+.product-details:has(.rv-pdp-note) .variant-option--buttons legend {
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.product-details:has(.rv-pdp-note) .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
+  min-height: 46px;
+  font-size: .9375rem;
+  padding-inline: 12px;
+  --options-border-radius: var(--rv-btn-radius);
+}
 .rv-pdp-note { margin: 0; font-size: 14px; color: var(--rv-brown-soft); }
 .rv-pdp-note a { color: var(--rv-green); }
 

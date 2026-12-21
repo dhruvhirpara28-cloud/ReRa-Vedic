@@ -9,6 +9,13 @@
  */
 {
   "vedic": {
+    "compare": {
+      "current": "Currently viewing",
+      "view": "View {{ mix }}",
+      "ingredients": "Ingredients",
+      "texture": "Taste & texture",
+      "pairing": "Try it with"
+    },
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
     "whatsapp": "Chat on WhatsApp"

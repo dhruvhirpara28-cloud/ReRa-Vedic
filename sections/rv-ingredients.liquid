@@ -1,5 +1,6 @@
 {%- liquid
   assign s = section.settings
+  assign ing_list = product.metafields.custom.ingredients.value | downcase
   assign vis = ''
   if s.visibility == 'desktop'
     assign vis = 'rv-hide-mobile'
@@ -14,23 +15,19 @@
   @example
   <!-- Add "RERA ingredient showcase" with one block per ingredient -->
 {% endcomment %}
-<div id="rv-{{ section.id }}" class="rv-section rv-ing {{ vis }}" style="{% render 'rv-section-style', s: s %}" aria-labelledby="rv-h-{{ section.id }}">
-  {% render 'rv-section-decor', s: s %}
-  <div class="rv-container">
-    <div class="rv-head rv-head--center">
-      {%- if s.eyebrow != blank -%}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
-      <h2 class="rv-h2" id="rv-h-{{ section.id }}">{{ s.heading | escape }}</h2>
-      {%- if s.text != blank -%}<p class="rv-lede">{{ s.text | escape }}</p>{%- endif -%}
-    </div>
-    <ul class="rv-ing__track" role="list" tabindex="0" aria-label="{{ s.heading | escape }}">
+{% unless s.match_product and product and ing_list == blank %}
+    {% assign count = 0 %}
+    {% capture items %}
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
-        {%- if s.match_product and product and product.metafields.custom.ingredients.value != blank -%}
-          {%- assign ing_list = product.metafields.custom.ingredients.value | downcase -%}
+        {%- if s.match_product and product -%}
           {%- assign ing_name = b.name | downcase -%}
           {%- unless ing_list contains ing_name -%}{%- continue -%}{%- endunless -%}
         {%- endif -%}
-        <li class="rv-ing__item" {{ block.shopify_attributes }}>
+        {% capture content %}
+          {% if s.match_product and product %}
+            <span class="rv-ing__index" aria-hidden="true">{{ count | plus: 1 }}</span>
+          {% endif %}
           <div class="rv-ing__circle">
             <div class="rv-media rv-crop" style="--rv-x: {{ b.focal_x }}%; --rv-y: {{ b.focal_y }}%; --rv-zoom: {{ b.zoom | divided_by: 100.0 }};">
               {%- if b.image != blank -%}
@@ -41,15 +38,223 @@
               {%- endif -%}
             </div>
           </div>
-          <h3 class="rv-ing__name">{{ b.name | escape }}</h3>
+          <h3 class="rv-ing__name">{{ b.display_name | default: b.name | escape }}</h3>
+          {% if s.match_product and product and b.nutrients != blank %}
+            {% assign nutrients = b.nutrients | split: ',' %}
+            <div class="rv-ing__facts">
+              {% if s.nutrient_title != blank %}
+                <h4 class="rv-ing__label">{{ s.nutrient_title | escape }}</h4>
+              {% endif %}
+              <ul class="rv-ing__nutrients" role="list">
+                {% for nutrient in nutrients %}
+                  {% assign nutrient_name = nutrient | strip %}
+                  {% if nutrient_name != blank %}<li>{{ nutrient_name | escape }}</li>{% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+            {% if b.benefits != blank %}
+              {% assign benefits = b.benefits | escape | newline_to_br | split: '<br />' %}
+              <div class="rv-ing__benefits">
+                {% if s.benefit_title != blank %}
+                  <h4 class="rv-ing__label">{{ s.benefit_title | escape }}</h4>
+                {% endif %}
+                <ul role="list">
+                  {% for benefit in benefits %}
+                    {% assign line = benefit | strip %}
+                    {% if line == blank %}{% continue %}{% endif %}
+                    <li>
+                      {% assign symbol = line | split: ' ' | first %}
+                      {% case symbol %}
+                        {% when '🛡️', '💪', '🩸', '✨', '⚡', '🦴', '🌿' %}
+                          <span aria-hidden="true">{{ symbol }}</span>
+                          {{ line | remove_first: symbol | strip }}
+                        {% else %}
+                          <span aria-hidden="true">✦</span>{{ line }}
+                      {% endcase %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% else %}
+          {%- if b.tag != blank -%}
+            <span class="rv-ing__tag">
+              {% if s.match_product and product %}
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'leaf' %}</svg>
+              {% endif %}
+              {{ b.tag | escape }}
+            </span>
+          {%- endif -%}
           {%- if b.text != blank -%}<p class="rv-ing__text">{{ b.text | escape }}</p>{%- endif -%}
-          {%- if b.tag != blank -%}<span class="rv-ing__tag">{{ b.tag | escape }}</span>{%- endif -%}
-        </li>
+          {% endif %}
+        {% endcapture %}
+        {% if s.match_product and product %}
+          {% capture card %}<div class="rv-ing__item" {{ block.shopify_attributes }}>{{ content }}</div>{% endcapture %}
+          {% render 'slideshow-slide', children: card, index: count %}
+        {% else %}
+          <li class="rv-ing__item" {{ block.shopify_attributes }}>{{ content }}</li>
+        {% endif %}
+        {% assign count = count | plus: 1 %}
       {%- endfor -%}
-    </ul>
-    {%- if s.swipe_hint != blank -%}<span class="rv-ing__hint" aria-hidden="true">{{ s.swipe_hint | escape }}</span>{%- endif -%}
+    {% endcapture %}
+{% if count > 0 %}
+<div id="rv-{{ section.id }}" class="rv-section rv-ing {% if s.match_product and product %}rv-ing--blend{% endif %} {{ vis }}" style="{% render 'rv-section-style', s: s %}" aria-labelledby="rv-h-{{ section.id }}">
+  {% render 'rv-section-decor', s: s %}
+  <div class="rv-container">
+    <div class="rv-head rv-head--center">
+      {%- if s.eyebrow != blank -%}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="rv-h2" id="rv-h-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="rv-lede">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    {% if s.match_product and product %}
+      {% render 'slideshow', class: 'rv-ing__slider', attributes: 'data-single-step', slides: items, slide_count: count, show_arrows: true, icon_style: 'chevron', infinite: false, auto_hide_controls: true %}
+    {% else %}
+      <ul class="rv-ing__track" role="list" tabindex="0" aria-label="{{ s.heading | escape }}">{{ items }}</ul>
+      {%- if s.swipe_hint != blank -%}<span class="rv-ing__hint" aria-hidden="true">{{ s.swipe_hint | escape }}</span>{%- endif -%}
+    {% endif %}
   </div>
 </div>
+{% endif %}
+{% endunless %}
+
+{% stylesheet %}
+  .rv-ing--blend .rv-container { container: ingredients / inline-size; }
+  .rv-ing__slider slideshow-container { position: relative; display: block; background: transparent; }
+  .rv-ing__slider slideshow-slides { width: calc(100% - 88px); margin-inline: auto; }
+  .rv-ing__slider slideshow-slide { scroll-snap-align: start; scroll-snap-stop: always; }
+  .rv-ing__slider slideshow-arrows[position="center"] { mix-blend-mode: normal; align-items: center; }
+  .rv-ing__slider slideshow-arrows .slideshow-control {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    opacity: 1;
+  }
+  .rv-ing__slider slideshow-arrows .slideshow-control:disabled { opacity: .5; }
+  .rv-ing__slider .slideshow-control .svg-wrapper {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rv-green);
+    color: var(--rv-ivory);
+  }
+  .rv-ing__slider .slideshow-control svg { width: 16px; height: 16px; }
+  @container ingredients (width >= 500px) {
+    .rv-ing__slider:has(slideshow-slide:nth-child(2)) { --slide-width: 50%; }
+  }
+  @container ingredients (width >= 740px) {
+    .rv-ing__slider:has(slideshow-slide:nth-child(3)) { --slide-width: calc(100% / 3); }
+  }
+  @media (min-width: 1440px) {
+    @container ingredients (width >= 980px) {
+      .rv-ing__slider:has(slideshow-slide:nth-child(4)) { --slide-width: 25%; }
+    }
+  }
+  .rv-ing--blend .rv-ing__item {
+    position: relative;
+    box-sizing: border-box;
+    margin-inline: 6px;
+    height: 100%;
+    min-width: 0;
+    padding: 22px 12px;
+    background: var(--rv-ivory);
+    border: 1px solid color-mix(in srgb, var(--rv-gold) 55%, transparent);
+    border-radius: var(--rv-card-radius);
+    color: var(--rv-green);
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  .rv-ing__index {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    display: grid;
+    place-items: center;
+    inline-size: 30px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--rv-ivory);
+    background: var(--rv-green);
+    font-variant-numeric: tabular-nums;
+  }
+  .rv-ing--blend .rv-ing__circle { max-width: min(128px, 65%); padding: 4px; }
+  .rv-ing--blend .rv-ing__name { color: inherit; font-size: 22px; }
+  .rv-ing--blend .rv-ing__text { max-width: 27ch; margin-block-start: 4px; }
+  .rv-ing--blend .rv-ing__tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: normal;
+    padding: 5px 10px;
+    background: var(--rv-sage-tint);
+    color: var(--rv-green-deep);
+  }
+  .rv-ing--blend .rv-ing__tag svg { flex: none; }
+  .rv-ing--blend .rv-ing__item:has(.rv-ing__facts) {
+    padding: 16px 12px 20px;
+    gap: 12px;
+    background: linear-gradient(var(--rv-sage-tint), var(--rv-ivory) 155px);
+  }
+  .rv-ing__item:has(.rv-ing__facts) .rv-ing__circle { max-width: min(104px, 55%); }
+  .rv-ing__item:has(.rv-ing__facts) .rv-ing__name { margin: 0; line-height: 1.2; }
+  .rv-ing__facts, .rv-ing__benefits {
+    inline-size: 100%;
+    box-sizing: border-box;
+    text-align: start;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .rv-ing__facts {
+    padding: 12px;
+    background: var(--rv-green);
+    color: var(--rv-ivory);
+    border-radius: var(--rv-card-radius);
+  }
+  .rv-ing__benefits { padding-inline: 6px; }
+  .rv-ing__label {
+    font: 600 12px/1.4 var(--font-body--family);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: inherit;
+    margin: 0 0 8px;
+    border-block-end: 1px solid var(--rv-gold);
+    padding-block-end: 6px;
+  }
+  .rv-ing__facts ul, .rv-ing__benefits ul { list-style: none; margin: 0; padding: 0; }
+  .rv-ing__nutrients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+    min-block-size: 5.1em;
+    align-content: start;
+  }
+  .rv-ing__nutrients li { display: flex; align-items: baseline; gap: 6px; }
+  .rv-ing__nutrients li::before {
+    content: '';
+    flex: none;
+    inline-size: 5px;
+    block-size: 8px;
+    border-radius: 80% 10%;
+    background: var(--rv-gold);
+  }
+  .rv-ing__benefits li { display: flex; gap: 9px; align-items: baseline; color: var(--rv-brown); }
+  .rv-ing__benefits li + li { margin-block-start: 8px; }
+  .rv-ing__benefits span { color: var(--rv-gold-ink); }
+  @container ingredients (width < 350px) {
+    .rv-ing__slider slideshow-slides { width: calc(100% - 60px); }
+    .rv-ing__nutrients { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 749px) {
+    .rv-ing--blend .rv-ing__item { margin-inline: 3px; }
+    .rv-ing--blend .rv-ing__circle { max-width: min(104px, 60%); }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -87,6 +292,18 @@
       "label": "On product pages, only show ingredients in the product",
       "default": true,
       "info": "Matches ingredient names against the product ingredients field."
+    },
+    {
+      "type": "text",
+      "id": "nutrient_title",
+      "label": "t:names.heading",
+      "default": "Vitamins & nutrients"
+    },
+    {
+      "type": "text",
+      "id": "benefit_title",
+      "label": "t:names.subheading",
+      "default": "Key health benefits"
     },
     {
       "type": "header",
@@ -427,6 +644,21 @@
           "id": "tag",
           "label": "Tag",
           "default": "In both mixes"
+        },
+        {
+          "type": "text",
+          "id": "display_name",
+          "label": "t:settings.title"
+        },
+        {
+          "type": "text",
+          "id": "nutrients",
+          "label": "t:names.details"
+        },
+        {
+          "type": "textarea",
+          "id": "benefits",
+          "label": "t:names.icons_with_text"
         }
       ]
     }
