@@ -22,6 +22,34 @@
         <use href="#pine-{{ section.id }}" transform="translate(1422 442) scale(1.32)"/>
       </g>
     </svg>
+    <svg class="rv-why__flower rv-why__flower--sunflower" viewBox="0 0 320 460" aria-hidden="true" focusable="false">
+      <path d="M95 470Q158 328 121 208M128 366Q146 290 278 253Q250 372 128 366L243 279M134 319Q50 339 4 228Q109 234 134 319L34 248"/>
+      <g transform="translate(112 138) rotate(-14)" stroke="var(--rv-gold)">
+        {% for petal in (0..19) %}
+          <path transform="rotate({{ petal | times: 18 }})" d="M-8-55Q-32-85 0-132Q29-91 8-55M0-58Q5-86 0-112"/>
+        {% endfor %}
+        <circle r="56"/>
+        <circle r="49" stroke-dasharray="1 5" stroke-width="5"/>
+        {% for seed in (0..12) %}
+          <path transform="rotate({{ seed | times: 27.69 }})" d="M0-44Q26-24 0 0" stroke-dasharray="2 4"/>
+        {% endfor %}
+      </g>
+    </svg>
+    <svg class="rv-why__flower rv-why__flower--flax" viewBox="0 0 320 460" aria-hidden="true" focusable="false">
+      <path d="M300 471Q148 310 204 97M197 303Q161 212 75 196M187 244Q207 192 278 161M228 371Q165 332 93 339M187 246Q147 219 151 146Q186 178 187 246M211 337Q210 272 284 223Q270 290 211 337M258 414Q161 397 121 423Q211 439 258 414M141 218Q98 218 64 252Q110 247 141 218"/>
+      <g stroke="var(--rv-gold)">
+        <defs><g id="flax-{{ section.id }}">
+          {% for petal in (0..4) %}
+            <path transform="rotate({{ petal | times: 72 }})" d="M0-8C-100-104 96-98 0-8ZM0-10L-11-47M1-11L10-53M0-10V-65"/>
+          {% endfor %}
+          <circle r="8"/>
+        </g></defs>
+        <use href="#flax-{{ section.id }}" transform="translate(204 97)"/>
+        <use href="#flax-{{ section.id }}" transform="translate(75 196) rotate(-24) scale(.72)"/>
+        <use href="#flax-{{ section.id }}" transform="translate(93 339) rotate(15) scale(.48)"/>
+        <path d="M278 161Q264 137 302 118Q307 155 278 161L296 128"/>
+      </g>
+    </svg>
     <div class="rv-container">
       <div class="rv-head rv-head--center">
         {% if s.eyebrow != blank %}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
@@ -91,10 +119,27 @@
     height: 100%;
     pointer-events: none;
     fill: var(--rv-brown-soft);
-    opacity: .095;
+    opacity: .055;
     mask-image: linear-gradient(90deg, black, #0002 42% 72%, #000a);
   }
   .rv-why .rv-why__links:empty { display: none; }
+  .rv-why__flower {
+    position: absolute;
+    width: min(20%, 360px);
+    height: auto;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--rv-green);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: .28;
+  }
+  .rv-why__flower--sunflower { left: -3%; bottom: -1%; }
+  .rv-why__flower--flax { right: -2%; top: 6%; }
+  @media (max-width: 1350px) {
+    .rv-why__flower { opacity: .16; width: 16%; }
+    .rv-why__flower--sunflower { top: 3%; bottom: auto; }
+  }
   @media (max-width: 750px) {
     .rv-why__fields { height: 55%; inset-block-start: auto; opacity: .06; }
   }

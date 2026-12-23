@@ -146,6 +146,7 @@
     "featured": {
       "type": "rv-featured",
       "settings": {
+        "decor2_show": false,
         "columns_mobile": "1",
         "bg_color": "#FBF9F1",
         "products": [
