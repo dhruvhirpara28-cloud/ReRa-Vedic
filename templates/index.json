@@ -72,6 +72,68 @@
         "bg_color": "#F8F4E9"
       }
     },
+    "why_choose": {
+      "type": "rv-why-choose",
+      "settings": {
+        "eyebrow": "THE RERA VEDIC DIFFERENCE",
+        "heading": "Why choose ReRa Vedic?",
+        "text": "Love the crunch of roasted seeds? We do the roasting and mixing, so you can go straight from pack to bowl.",
+        "other": "DIY from raw seeds",
+        "five": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
+        "seven": "7-in-1-super-seeds-mix",
+        "five_label": "Shop 5-in-1",
+        "seven_label": "Shop 7-in-1"
+      },
+      "blocks": {
+        "row0": {
+          "type": "point",
+          "settings": {
+            "title": "Ingredients",
+            "brand": "5-in-1 or 7-in-1",
+            "other": "Buy each separately"
+          }
+        },
+        "row1": {
+          "type": "point",
+          "settings": {
+            "title": "Roasting",
+            "brand": "Already roasted",
+            "other": "Roast in batches"
+          }
+        },
+        "row2": {
+          "type": "point",
+          "settings": {
+            "title": "Flavour",
+            "brand": "Salted or unflavoured",
+            "other": "Season to taste"
+          }
+        },
+        "row3": {
+          "type": "point",
+          "settings": {
+            "title": "Preparation",
+            "brand": "Open and sprinkle",
+            "other": "Measure and mix"
+          }
+        },
+        "row4": {
+          "type": "point",
+          "settings": {
+            "title": "Storage",
+            "brand": "One pack per blend",
+            "other": "Store each ingredient"
+          }
+        }
+      },
+      "block_order": [
+        "row0",
+        "row1",
+        "row2",
+        "row3",
+        "row4"
+      ]
+    },
     "featured": {
       "type": "rv-featured",
       "settings": {
@@ -433,6 +495,7 @@
     "hero",
     "trust",
     "featured",
+    "why_choose",
     "quiz",
     "ingredients",
     "story",

@@ -1,0 +1,239 @@
+{% comment %}
+  Section contract.
+  Compare ready-to-eat mixes with home preparation and link to both packs.
+  @example
+  <!-- Add after featured products on the homepage. -->
+{% endcomment %}
+{% assign s = section.settings %}
+{% if section.blocks.size > 0 %}
+  <section class="rv-section rv-why" style="{% render 'rv-section-style', s: s %}">
+    {% render 'rv-decor', name: 'branch', color: 'var(--rv-sage)', size: 390, opacity: 13, position: 'bottom-left' %}
+    {% render 'rv-decor', name: 'seeds', color: 'var(--rv-gold)', size: 300, opacity: 14, position: 'top-right' %}
+    <div class="rv-container">
+      <div class="rv-head rv-head--center">
+        {% if s.eyebrow != blank %}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
+        {% if s.heading != blank %}<h2 class="rv-h2" id="why-{{ section.id }}">{{ s.heading | escape }}</h2>{% endif %}
+        {% if s.text != blank %}<p class="rv-lede">{{ s.text | escape }}</p>{% endif %}
+      </div>
+      <table class="rv-why__table" {% if s.heading != blank %}aria-labelledby="why-{{ section.id }}"{% endif %}>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="rv-why__brand">
+              <div class="rv-why__packs">
+                {% render 'seed-mix-image', mix: '5', position: 1, sizes: '64px', alt: '' %}
+                {% render 'seed-mix-image', mix: '7', position: 1, sizes: '64px', alt: '' %}
+              </div>
+              {{ shop.name | escape }}
+            </th>
+            <th scope="col">
+              <svg class="rv-why__bowl" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 31h52c-2 16-13 23-26 23S8 47 6 31Zm16 23v4h20v-4M10 31Q30 7 54 31"/>
+                <path d="M31 19Q16 19 16 6q14 1 15 13ZM36 17Q37 5 49 5q-2 11-13 12Z"/>
+                <path d="m24 26 3-2m4 2 3 1m5-3 3 2M13 39h38"/>
+              </svg>
+              {{ s.other | escape }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for block in section.blocks %}
+            {% assign row = block.settings %}
+            {% if row.title == blank or row.brand == blank or row.other == blank %}{% continue %}{% endif %}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ row.title | escape }}</th>
+              <td class="rv-why__brand">
+                <span class="rv-why__value">
+                  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="var(--rv-gold)"/>
+                    <path d="m6 12 4 4 8-9" fill="none" stroke="var(--rv-green-deep)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  {{ row.brand | escape }}
+                </span>
+              </td>
+              <td>{{ row.other | escape }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="rv-why__links">
+        {% if s.five != blank and s.five_label != blank %}<a class="rv-btn" href="{{ s.five.url }}">{{ s.five_label | escape }}</a>{% endif %}
+        {% if s.seven != blank and s.seven_label != blank %}<a class="rv-btn" href="{{ s.seven.url }}">{{ s.seven_label | escape }}</a>{% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .rv-section.rv-why { padding-block: clamp(36px, 5vw, 76px); color: var(--rv-green-deep); }
+  .rv-why .rv-container { container: why / inline-size; }
+  .rv-why__table {
+    width: 100%;
+    max-width: 980px;
+    margin-inline: auto;
+    border-collapse: separate;
+    border-spacing: clamp(4px, 1vw, 14px) 0;
+    table-layout: fixed;
+    font-size: clamp(14px, 1.4vw, 17px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .rv-why__table :is(th, td) { padding: 18px 10px; text-align: center; vertical-align: middle; }
+  .rv-why__table thead th { border-radius: var(--rv-card-radius) var(--rv-card-radius) 0 0; }
+  .rv-why__table tbody th { text-align: start; }
+  .rv-why__table tbody :is(th,td) { border-block-start: 1px solid var(--rv-sand); }
+  .rv-why__table tr > :last-child { background: var(--rv-white); color: var(--rv-brown-soft); }
+  .rv-why__table tr:last-child td:not(:first-child) { border-radius: 0 0 var(--rv-card-radius) var(--rv-card-radius); }
+  .rv-why__table .rv-why__brand {
+    background: var(--rv-green-deep);
+    color: var(--rv-ivory);
+    font-weight: 600;
+    border-inline: 2px solid var(--rv-gold);
+    border-block-start: 1px solid color-mix(in srgb, var(--rv-gold) 40%, transparent);
+  }
+  .rv-why__table thead .rv-why__brand { border-block-start: 2px solid var(--rv-gold); }
+  .rv-why__table tbody tr:last-child .rv-why__brand { border-block-end: 2px solid var(--rv-gold); }
+  .rv-why__packs, .rv-why__value, .rv-why__links { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .rv-why__value svg { flex: none; }
+  .rv-why__packs, .rv-why__bowl { display: flex; margin: 0 auto 8px; }
+  .rv-why__packs img { width: min(44%, 64px); height: auto; border-radius: 8px; transform: rotate(-6deg); }
+  .rv-why__packs img + img { transform: rotate(6deg); margin-inline-start: -12px; }
+  .rv-why__links { margin-block-start: 30px; flex-wrap: wrap; }
+  .rv-why__links .rv-btn { min-height: 48px; padding-inline: clamp(14px, 3vw, 36px); }
+  @container why (width < 600px) {
+    .rv-why__table { font-size: 13px; border-spacing: 3px 0; }
+    .rv-why__table :is(th, td) { padding: 12px 4px; }
+    .rv-why__table tr > :first-child { width: 30%; padding-inline: 0; }
+    .rv-why__value { flex-direction: column; gap: 5px; }
+    .rv-why__bowl { width: 40px; height: 40px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:vedic.why.name",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:vedic.eyebrow",
+      "default": "THE RERA VEDIC DIFFERENCE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Why choose ReRa Vedic?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Love the crunch of roasted seeds? We do the roasting and mixing, so you can go straight from pack to bowl."
+    },
+    {
+      "type": "text",
+      "id": "other",
+      "label": "t:vedic.why.other",
+      "default": "DIY from raw seeds"
+    },
+    {
+      "type": "product",
+      "id": "five",
+      "label": "t:vedic.why.five"
+    },
+    {
+      "type": "product",
+      "id": "seven",
+      "label": "t:vedic.why.seven"
+    },
+    {
+      "type": "text",
+      "id": "five_label",
+      "label": "t:vedic.why.five_label",
+      "default": "Shop 5-in-1"
+    },
+    {
+      "type": "text",
+      "id": "seven_label",
+      "label": "t:vedic.why.seven_label",
+      "default": "Shop 7-in-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "t:vedic.why.point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.title"
+        },
+        {
+          "type": "text",
+          "id": "brand",
+          "label": "t:vedic.why.brand"
+        },
+        {
+          "type": "text",
+          "id": "other",
+          "label": "t:vedic.why.other"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:vedic.why.name",
+      "blocks": [
+        {
+          "type": "point",
+          "settings": {
+            "title": "Ingredients",
+            "brand": "5-in-1 or 7-in-1",
+            "other": "Buy each separately"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "title": "Roasting",
+            "brand": "Already roasted",
+            "other": "Roast in batches"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "title": "Flavour",
+            "brand": "Salted or unflavoured",
+            "other": "Season to taste"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "title": "Preparation",
+            "brand": "Open and sprinkle",
+            "other": "Measure and mix"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "title": "Storage",
+            "brand": "One pack per blend",
+            "other": "Store each ingredient"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
