@@ -8,16 +8,18 @@
 {% if section.blocks.size > 0 %}
   <section class="rv-section rv-why" style="{% render 'rv-section-style', s: s %}">
     <svg class="rv-why__fields" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="var(--rv-sage)" opacity=".15" d="M0 213 84 162 155 195 236 141 351 229 410 217 590 309 825 334 1060 240 1180 275 1350 145 1440 187V760H0Z"/>
-      <path fill="var(--rv-sage)" opacity=".19" d="M0 269Q99 201 207 287T540 371Q768 474 1040 329T1440 270V760H0Z"/>
-      <path fill="var(--rv-green)" opacity=".07" d="M0 327Q140 315 376 466T913 480Q1170 376 1440 391V760H0Z"/>
-      <path fill="var(--rv-gold)" opacity=".18" d="M0 510Q233 450 655 622T1440 454V760H0Z"/>
-      <path fill="var(--rv-green)" opacity=".13" d="M0 551Q280 562 504 760H0ZM1440 501Q1120 510 860 760H1440Z"/>
-      <g stroke="var(--rv-ivory)" stroke-width="3" fill="none" opacity=".85">
-        {% for i in (1..9) %}
-          <path d="M0 {{ i | times: 18 | plus: 551 }} Q{{ i | times: -28 | plus: 280 }} {{ i | times: 15 | plus: 607 }} {{ i | times: -51 | plus: 504 }} 760"/>
-          <path d="M1440 {{ i | times: 21 | plus: 501 }} Q{{ i | times: 25 | plus: 1190 }} {{ i | times: 18 | plus: 576 }} {{ i | times: 60 | plus: 860 }} 760"/>
-        {% endfor %}
+      <defs>
+        <path id="pine-{{ section.id }}" d="M0 0Q-5 32-22 53L-10 49Q-17 71-36 86L-17 80Q-26 108-49 121L-22 115Q-35 143-60 155L-29 150Q-44 181-72 192L-34 186Q-49 213-82 231L-39 222Q-62 258-95 270L-6 258V320H6V258L92 270Q58 251 40 222L80 231Q51 214 34 186L70 192Q42 176 29 150L58 155Q35 141 22 115L47 121Q24 102 17 80L34 86Q14 66 10 49L21 53Q6 30 0 0Z"/>
+      </defs>
+      <path opacity=".42" d="M0 112 88 165 169 151 225 117 288 68 352 123 375 132 441 192 504 218 602 303 679 331 845 456 1132 348 1289 256 1350 270 1440 198V760H0Z"/>
+      <path opacity=".34" d="M0 286 110 331 171 329 269 399 303 406 477 534 638 607 941 636 1220 496 1440 363V760H0Z"/>
+      <g opacity=".55">
+        <use href="#pine-{{ section.id }}" transform="translate(28 365) scale(1.55)"/>
+        <use href="#pine-{{ section.id }}" transform="translate(149 490) scale(1.1)"/>
+        <use href="#pine-{{ section.id }}" transform="translate(237 579) scale(.78)"/>
+        <use href="#pine-{{ section.id }}" transform="translate(315 643) scale(.53)"/>
+        <use href="#pine-{{ section.id }}" transform="translate(1325 566) scale(.82)"/>
+        <use href="#pine-{{ section.id }}" transform="translate(1422 442) scale(1.32)"/>
       </g>
     </svg>
     <div class="rv-container">
@@ -80,8 +82,7 @@
 {% stylesheet %}
   .rv-section.rv-why { padding-block: clamp(36px, 5vw, 76px); color: var(--rv-green-deep); }
   .rv-why {
-    background: radial-gradient(circle at 12% 21%, color-mix(in srgb, var(--rv-gold) 32%, var(--rv-ivory)) 0 4vw, transparent 4.1vw),
-      linear-gradient(var(--rv-ivory), var(--rv-white) 48%, var(--rv-sage-tint));
+    background: color-mix(in srgb, var(--rv-ivory) 46%, var(--rv-white));
   }
   .rv-why__fields {
     position: absolute;
@@ -89,11 +90,13 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    mask-image: linear-gradient(90deg, black, #0002 29% 71%, black);
+    fill: var(--rv-brown-soft);
+    opacity: .095;
+    mask-image: linear-gradient(90deg, black, #0002 42% 72%, #000a);
   }
   .rv-why .rv-why__links:empty { display: none; }
   @media (max-width: 750px) {
-    .rv-why__fields { height: 55%; inset-block-start: auto; opacity: .65; }
+    .rv-why__fields { height: 55%; inset-block-start: auto; opacity: .06; }
   }
   .rv-why .rv-container { container: why / inline-size; }
   .rv-why__table {
