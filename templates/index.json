@@ -72,62 +72,6 @@
         "bg_color": "#F8F4E9"
       }
     },
-    "categories": {
-      "type": "rv-categories",
-      "blocks": {
-        "c1": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-5-1-1200.jpg",
-            "title": "5-in-1 Seed Mix",
-            "text": "Five roasted seeds",
-            "link": "shopify://products/5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-            "bg_color": "#DDE5D9"
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-1-1200.jpg",
-            "title": "7-in-1 Seed Mix",
-            "text": "Five seeds plus soybeans and white sesame",
-            "link": "shopify://products/7-in-1-super-seeds-mix",
-            "bg_color": "#EFE3DA"
-          }
-        },
-        "c3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "title": "Salted Seeds",
-            "text": "A little salt, plenty of crunch",
-            "link": "/collections/all?filter.v.option.flavour=Salted",
-            "bg_color": "#E8DDC7"
-          }
-        },
-        "c4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-5-2-1200.jpg",
-            "title": "Unflavoured Seeds",
-            "text": "Simple and classic",
-            "link": "/collections/all?filter.v.option.flavour=Unflavoured",
-            "bg_color": "#EEE9DA"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
-      ],
-      "settings": {
-        "bg_color": "#F8F4E9",
-        "pad_top": 88,
-        "heading": "Shop by blend or flavour"
-      }
-    },
     "featured": {
       "type": "rv-featured",
       "settings": {
@@ -488,7 +432,6 @@
   "order": [
     "hero",
     "trust",
-    "categories",
     "featured",
     "quiz",
     "ingredients",
