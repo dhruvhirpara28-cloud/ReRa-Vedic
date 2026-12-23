@@ -81,8 +81,8 @@
         "other": "DIY from raw seeds",
         "five": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
         "seven": "7-in-1-super-seeds-mix",
-        "five_label": "Shop 5-in-1",
-        "seven_label": "Shop 7-in-1"
+        "five_label": "",
+        "seven_label": ""
       },
       "blocks": {
         "row0": {
@@ -104,9 +104,9 @@
         "row2": {
           "type": "point",
           "settings": {
-            "title": "Flavour",
-            "brand": "Salted or unflavoured",
-            "other": "Season to taste"
+            "title": "Crunch",
+            "brand": "Light or hearty",
+            "other": "Adjust the roast time"
           }
         },
         "row3": {
@@ -124,6 +124,14 @@
             "brand": "One pack per blend",
             "other": "Store each ingredient"
           }
+        },
+        "tools": {
+          "type": "point",
+          "settings": {
+            "title": "Kitchen tools",
+            "brand": "Ready straight from the pack",
+            "other": "Use a pan or oven"
+          }
         }
       },
       "block_order": [
@@ -131,6 +139,7 @@
         "row1",
         "row2",
         "row3",
+        "tools",
         "row4"
       ]
     },
