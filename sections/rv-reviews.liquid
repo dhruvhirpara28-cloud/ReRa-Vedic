@@ -8,135 +8,59 @@
   endif
 -%}
 {% comment %}
-  Section contract. Serving cards and submitted reviews remain separate.
+  Section contract.
+  Customer reviews. Shows only genuine reviews: add Review blocks with real customer quotes, or a reviews app block
+  (for example a Judge.me carousel). With no blocks the section renders nothing on the storefront.
   @example
-  <!-- Add Card blocks for serving ideas and Review blocks for customer quotes. -->
+  <!-- Add "RERA customer reviews", then add a Judge.me reviews app block -->
 {% endcomment %}
-{% assign cards = section.blocks | where: 'type', 'card' %}
-{% capture reviews %}
-  {% for block in section.blocks %}
-    {% assign b = block.settings %}
-    {% if block.type == 'review' and b.quote != blank %}
-      <figure class="rv-rev__card" {{ block.shopify_attributes }}>
-        {% if b.image %}
-          {{ b.image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '310px', loading: 'lazy', class: 'rv-feedback__photo' }}
-        {% endif %}
-        {% if b.rating > 0 %}
-          <span class="rv-stars__bar" style="--pct: {{ b.rating | times: 20 }}%;" role="img" aria-label="{{ b.rating }} / 5"></span>
-        {% endif %}
-        <blockquote class="rv-rev__quote">{{ b.quote | escape }}</blockquote>
-        <figcaption class="rv-rev__who">
-          {% if b.name != blank %}<span class="rv-rev__name">{{ b.name | escape }}</span>{% endif %}
-          {% if b.detail != blank %}<span class="rv-rev__detail">{{ b.detail | escape }}</span>{% endif %}
-          {% if b.product != blank %}
-            <a class="rv-feedback__product" href="{{ b.product.url }}">
-              {% if b.product.featured_image %}{{ b.product.featured_image | image_url: width: 80 | image_tag: widths: '40,80', sizes: '40px', loading: 'lazy', alt: '' }}{% endif %}
-              {{ b.product.title | escape }}
-            </a>
-          {% endif %}
-        </figcaption>
-      </figure>
-    {% endif %}
-  {% endfor %}
-{% endcapture %}
-{% assign apps = section.blocks | where: 'type', '@app' %}
-{% if cards.size > 0 or reviews != blank or apps.size > 0 or s.feedback_url != blank %}
-  <div id="rv-{{ section.id }}" class="rv-section rv-rev {{ vis }}" style="{% render 'rv-section-style', s: s %}">
-    {% render 'rv-section-decor', s: s %}
-    <div class="rv-container rv-feedback">
-      {% if cards.size > 0 %}
-        <div class="rv-head rv-head--center">
-          {% if s.kicker != blank %}<p class="rv-eyebrow">{{ s.kicker | escape }}</p>{% endif %}
-          {% if s.card_title != blank %}<h2 class="rv-h2">{{ s.card_title | escape }}</h2>{% endif %}
-        </div>
-        <div class="rv-feedback__grid">
-          {% for block in cards %}
-            {% assign b = block.settings %}
-            <article {{ block.shopify_attributes }}>
-              {% if b.image %}
-                {{ b.image | image_url: width: 960 | image_tag: widths: '320, 480, 720, 960', sizes: '(max-width: 749px) 85vw, 350px', loading: 'lazy', class: 'rv-feedback__photo' }}
-              {% endif %}
-              <h3>{{ b.title | escape }}</h3>
-              <p>{{ b.text | escape }}</p>
-            </article>
-          {% endfor %}
-        </div>
-      {% endif %}
-      <div class="rv-feedback__row">
-        <div>
-          {% if s.eyebrow != blank %}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
-          {% if s.heading != blank %}<h2 class="rv-h2" id="rv-h-{{ section.id }}">{{ s.heading | escape }}</h2>{% endif %}
-          {% if s.text != blank %}<p class="rv-lede">{{ s.text | escape }}</p>{% endif %}
-        </div>
-        {% if reviews != blank %}
-          <div class="rv-feedback__rail" tabindex="0" role="region" {% if s.heading != blank %}aria-labelledby="rv-h-{{ section.id }}"{% endif %}>{{ reviews }}</div>
-        {% endif %}
-        {% if s.feedback_url != blank and s.feedback_label != blank %}
-          <a class="rv-btn" href="{{ s.feedback_url | escape }}">{{ s.feedback_label | escape }}</a>
-        {% endif %}
-      </div>
-      {% for block in apps %}<div class="rv-rev__app" {{ block.shopify_attributes }}>{% render block %}</div>{% endfor %}
+{%- if section.blocks.size > 0 -%}
+<div id="rv-{{ section.id }}" class="rv-section rv-rev {{ vis }}" style="{% render 'rv-section-style', s: s %}" aria-labelledby="rv-h-{{ section.id }}">
+  {% render 'rv-section-decor', s: s %}
+  <div class="rv-container">
+    <div class="rv-head rv-head--center">
+      {%- if s.eyebrow != blank -%}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="rv-h2" id="rv-h-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="rv-lede">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="rv-rev__grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div class="rv-rev__app" {{ block.shopify_attributes }}>{% render block %}</div>
+          {%- when 'review' -%}
+            {%- assign b = block.settings -%}
+            {%- if b.quote != blank -%}
+              <figure class="rv-rev__card" {{ block.shopify_attributes }}>
+                {%- if b.rating > 0 -%}
+                  {%- assign pct = b.rating | times: 20 -%}
+                  <span class="rv-stars"><span class="rv-stars__bar" style="--pct: {{ pct }}%;" role="img" aria-label="{{ b.rating }} / 5"></span></span>
+                {%- endif -%}
+                <blockquote class="rv-rev__quote">{{ b.quote | escape }}</blockquote>
+                <figcaption class="rv-rev__who">
+                  <span class="rv-rev__name">{{ b.name | escape }}</span>
+                  {%- if b.detail != blank -%}<span class="rv-rev__detail">{{ b.detail | escape }}</span>{%- endif -%}
+                </figcaption>
+              </figure>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
     </div>
   </div>
-{% elsif request.design_mode %}
-  <p class="rv-lede">{{ s.empty_note | escape }}</p>
-{% endif %}
+</div>
+{%- elsif request.design_mode -%}
+<div class="rv-section" style="padding: 24px;"><div class="rv-container"><p class="rv-lede" style="text-align:center;margin-inline:auto;">{{ s.empty_note | escape }}</p></div></div>
+{%- endif -%}
 
-{% stylesheet %}
-  .rv-section .rv-feedback { max-width: min(1190px, var(--rv-section-max)); container-type: inline-size; }
-  .rv-feedback__grid, .rv-feedback__rail {
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-block: 4px 18px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--rv-green) transparent;
-  }
-  .rv-feedback__grid article, .rv-feedback__rail .rv-rev__card {
-    flex: 1 0 min(82%, 300px);
-    min-width: 0;
-    scroll-snap-align: start;
-    overflow-wrap: anywhere;
-    text-align: center;
-    background: var(--rv-white);
-    border-radius: var(--rv-card-radius);
-    box-shadow: 0 4px 12px rgb(48 41 31 / .08);
-    overflow: hidden;
-  }
-  .rv-feedback__photo { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; display: block; }
-  .rv-feedback__grid h3 { margin: 20px 16px 8px; font: 24px/1.2 var(--font-heading--family); color: var(--rv-green-deep); }
-  .rv-feedback__grid article p { margin: 0 22px 24px; font-size: 15px; }
-  .rv-feedback__row { display: grid; align-items: center; gap: 24px; margin-block-start: 24px; }
-  .rv-feedback__row .rv-btn { justify-self: start; }
-  .rv-feedback__rail .rv-rev__card { background: var(--rv-sage-tint); align-items: center; justify-content: center; }
-  .rv-feedback__rail .rv-rev__card:nth-child(even) { background: var(--rv-white); }
-  .rv-feedback__rail .rv-rev__who { width: 100%; }
-  .rv-feedback__product { display: flex; align-items: center; gap: 10px; font-size: 13px; text-align: start; }
-  .rv-feedback__product img { width: 40px; height: 40px; }
-  .rv-feedback__rail::scroll-button(*) { background: var(--rv-green); color: var(--rv-white); border: none; border-radius: 50%; width: 44px; height: 44px; margin-inline-end: 8px; cursor: pointer; }
-  .rv-feedback__rail::scroll-button(left) { content: '←'; }
-  .rv-feedback__rail::scroll-button(right) { content: '→'; }
-  .rv-feedback__rail::scroll-button(*):disabled { opacity: .45; }
-  @container (min-width: 740px) {
-    .rv-feedback__row { grid-template-columns: 1fr auto; }
-    .rv-feedback__row:has(.rv-feedback__rail) { grid-template-columns: 32% minmax(0, 1fr); }
-    .rv-feedback__rail { grid-column: 2; grid-row: 1 / span 2; }
-  }
-{% endstylesheet %}
 {% schema %}
 {
   "name": "RERA customer reviews",
   "tag": "section",
   "class": "rv-shopify-section",
   "settings": [
-    { "type": "text", "id": "kicker", "label": "t:settings.title" },
-    { "type": "text", "id": "card_title", "label": "t:settings.heading" },
-    { "type": "url", "id": "feedback_url", "label": "t:settings.link" },
-    { "type": "text", "id": "feedback_label", "label": "t:settings.label" },
     {
       "type": "paragraph",
-      "content": "Only add real reviews from your customers. Use cards for brand copy and reviews for customer quotes."
+      "content": "Only add real reviews from your customers. With no blocks, this section stays hidden."
     },
     {
       "type": "text",
@@ -446,23 +370,12 @@
   ],
   "blocks": [
     {
-      "type": "card",
-      "name": "t:names.card",
-      "settings": [
-        { "type": "image_picker", "id": "image", "label": "t:settings.image" },
-        { "type": "text", "id": "title", "label": "t:settings.title" },
-        { "type": "textarea", "id": "text", "label": "t:settings.text" }
-      ]
-    },
-    {
       "type": "@app"
     },
     {
       "type": "review",
       "name": "Review",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "t:settings.image" },
-        { "type": "product", "id": "product", "label": "t:settings.product" },
         {
           "type": "range",
           "id": "rating",
@@ -470,7 +383,7 @@
           "min": 0,
           "max": 5,
           "step": 1,
-          "default": 0,
+          "default": 5,
           "info": "Use the customer's real rating. 0 hides stars."
         },
         {
@@ -491,7 +404,7 @@
       ]
     }
   ],
-  "max_blocks": 16,
+  "max_blocks": 6,
   "presets": [
     {
       "name": "RERA customer reviews"

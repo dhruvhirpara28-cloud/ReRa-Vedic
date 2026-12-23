@@ -271,47 +271,7 @@
     },
     "reviews": {
       "type": "rv-reviews",
-      "settings": {
-        "kicker": "From the ReRa Vedic kitchen",
-        "card_title": "Three ways to add crunch",
-        "eyebrow": "Customer reviews",
-        "heading": "How do you enjoy your mix?",
-        "text": "Tell us which blend you tried, what you paired it with and what you’d change. We’d love to hear from you.",
-        "feedback_url": "shopify://pages/contact",
-        "feedback_label": "Share your experience",
-        "decor_show": false
-      },
-      "blocks": {
-        "fruit": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-5-1-1200.jpg",
-            "title": "Fruit chaat",
-            "text": "Toss apple and guava with lime. Add the 5-in-1 mix just before serving for a light crunch."
-          }
-        },
-        "raita": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "title": "Cucumber raita",
-            "text": "Stir grated cucumber and roasted cumin into curd. Finish with a spoonful of roasted seeds."
-          }
-        },
-        "soup": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-1-1200.jpg",
-            "title": "Tomato soup",
-            "text": "Scatter the 7-in-1 mix over a hot bowl. The roasted soybeans and sesame give each spoonful a nutty bite."
-          }
-        }
-      },
-      "block_order": [
-        "fruit",
-        "raita",
-        "soup"
-      ]
+      "settings": {}
     },
     "blog": {
       "type": "rv-blog",
