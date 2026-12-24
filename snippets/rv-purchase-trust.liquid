@@ -4,7 +4,23 @@
   {% render 'rv-purchase-trust' %}
 {% enddoc %}
 {% capture blend %}{% render 'seed-mix-key', item: product %}{% endcapture %}
-{% if blend != blank %}{% render 'rv-pack-info', blend: blend %}{% endif %}
+{% if blend != blank %}
+  <aside class="rv-pack-care">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path fill="#edc556" d="M32 1 39 6 48 5 52 13 60 17 59 26 64 32 59 39 60 47 52 51 48 59 39 58 32 63 25 58 16 59 12 51 4 47 5 39 0 32 5 26 4 17 12 13 16 5 25 6Z"/>
+      <g stroke="currentColor" fill="none">
+        <circle cx="32" cy="32" r="23"/>
+        <circle cx="32" cy="32" r="20" stroke-dasharray="1 3"/>
+        <path stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M32 45V32Q32 19 45 19Q45 32 32 32M32 39Q19 39 19 26Q32 26 32 39Z"/>
+      </g>
+    </svg>
+    <div>
+      <strong>ReRa Vedic pack care</strong>
+      <p>Received a damaged or incorrect pack? <a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">Contact us</a> with your order number so we can help.</p>
+    </div>
+  </aside>
+  {% render 'rv-pack-info', blend: blend %}
+{% endif %}
 <div class="rv-assurances">
   <ul role="list">
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg><strong>Free shipping</strong><span>All over India</span></li>
@@ -15,6 +31,23 @@
 </div>
 
 {% stylesheet %}
+  .rv-pack-care {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 12px;
+    padding: 12px 16px;
+    background: color-mix(in srgb, #edc556 10%, var(--rv-ivory));
+    border: 1px solid color-mix(in srgb, #edc556 45%, transparent);
+    border-radius: var(--rv-card-radius);
+    color: var(--rv-green-deep);
+    font-size: .9375rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .rv-pack-care svg { flex: none; width: clamp(42px, 12vw, 58px); height: auto; }
+  .rv-pack-care p { margin: 3px 0 0; font-size: .84375rem; color: inherit; }
+  .rv-pack-care a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
   .rv-assurances {
     container: shopping-info / inline-size;
     width: 100%;
