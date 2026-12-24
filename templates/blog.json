@@ -34,7 +34,8 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         },
         "static-blog-post-card": {
           "type": "_blog-post-card",
@@ -100,7 +101,7 @@
       "settings": {
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
-        "padding-block-end": 48
+        "padding-block-end": 0
       }
     },
     "hero": {
@@ -108,24 +109,83 @@
       "settings": {
         "eyebrow": "JOURNAL",
         "heading": "The ReRa Vedic Journal",
-        "text": "<p>Recipes, ingredient guides and simple ways to use roasted seeds.</p>",
+        "text": "<p>Make a chocolate seed bar, top a smoothie or add a little crunch to breakfast.</p>",
         "align": "center",
-        "show_image": false
+        "show_image": false,
+        "is_h1": true,
+        "button_label": "Shop seed mixes",
+        "button_link": "shopify://collections/all"
       }
     },
     "newsletter": {
       "type": "rv-newsletter",
       "settings": {
+        "pad_bottom": 0,
+        "pad_bottom_m": 0,
+        "decor_show": false,
+        "decor2_show": false,
+        "pattern_show": false,
         "bg_color": "#234D35",
         "text_color": "#F8F4E9",
         "decor_color": "#C9A45C",
-        "decor_opacity": 12
+        "decor_opacity": 12,
+        "pad_top": 32,
+        "pad_top_m": 24,
+        "note": "",
+        "heading": "Fresh ideas by email",
+        "text": "Get snack ideas, new flavours and occasional offers."
       }
+    },
+    "ideas": {
+      "type": "crunch-guide",
+      "name": "A day with ReRa Vedic",
+      "settings": {
+        "layout": "moments",
+        "title": "One pack, four moments.",
+        "eyebrow": "A day with ReRa Vedic"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Morning",
+            "detail": "Sprinkle over oats, poha or curd."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "11 am desk break",
+            "detail": "Keep a small bowl of seeds by your desk."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Chocolate seed bars",
+            "detail": "Press dates and seeds into bars, then dip the ends in dark chocolate."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "After a workout",
+            "detail": "Top a chilled berry smoothie with seeds."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
     }
   },
   "order": [
     "hero",
     "main",
+    "ideas",
     "newsletter"
   ]
 }

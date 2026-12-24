@@ -1,0 +1,145 @@
+{% comment %}
+  Section contract. Illustrated serving ideas with a shared shopping link.
+  @example
+  <!-- Place below reviews on the home page. -->
+{% endcomment %}
+{% assign s = section.settings %}
+{% if section.blocks.size > 0 %}
+  <section class="rv-section rv-seed-guide">
+    <div class="rv-container">
+      {% if s.heading != blank %}<h2 class="rv-h2">{{ s.heading | escape }}</h2>{% endif %}
+      <div class="rv-seed-guide__items">
+        {% for block in section.blocks %}
+          <div {{ block.shopify_attributes }}>
+            <svg width="84" height="84" viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+              {% case block.settings.icon %}
+                {% when 'apple' %}
+                  <path fill="#ef8061" d="M44 28C7 9 14 79 36 76Q44 72 52 76C74 79 81 9 44 28Z"/>
+                  <path d="M44 32Q45 18 38 10M35 31Q44 35 52 31"/>
+                  <path fill="#91ba71" d="M44 22Q45 6 65 10Q60 24 44 22Z"/>
+                  <path stroke="#fff1ce" stroke-width="4" d="M26 49Q24 39 31 36"/>
+                {% when 'leaf' %}
+                  <path fill="#98be78" d="M43 47Q13 48 13 15Q43 14 43 47ZM44 39Q44 8 76 9Q74 39 44 39Z"/>
+                  <path d="M24 25L44 48V55M44 40L65 19"/>
+                  <path fill="#edbd59" d="M10 51H78Q74 76 44 76T10 51Z"/>
+                  <path d="M14 60H74M33 79H55"/>
+                {% else %}
+                  <circle cx="44" cy="44" r="34" stroke="var(--rv-gold)" stroke-dasharray="2 6"/>
+                  <path fill="#ef8061" d="M44 68C-6 34 32 11 44 34C56 11 94 34 44 68Z"/>
+                  <path fill="#fff1ce" d="M44 55Q33 53 44 40Q55 53 44 55Z"/>
+              {% endcase %}
+            </svg>
+            {% if block.settings.title != blank %}<h3>{{ block.settings.title | escape }}</h3>{% endif %}
+            {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      {% if s.link != blank and s.label != blank %}<a href="{{ s.link | escape }}">{{ s.label | escape }}</a>{% endif %}
+    </div>
+  </section>
+{% endif %}
+{% stylesheet %}
+  .rv-section.rv-seed-guide { padding-block: clamp(40px, 5vw, 76px); background: var(--rv-white); color: var(--rv-green-deep); text-align: center; overflow-wrap: anywhere; }
+  .rv-seed-guide__items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 32px; margin-block: 32px; }
+  .rv-seed-guide__items svg { display: block; margin-inline: auto; }
+  .rv-seed-guide__items h3 { margin: 12px 0 6px; font: 700 19px/1.35 var(--font-body--family); color: inherit; }
+  .rv-seed-guide__items p { max-width: 36ch; margin: auto; color: var(--rv-brown-soft); text-wrap: pretty; }
+  .rv-seed-guide a { display: inline-block; padding-block: 12px; color: var(--rv-green); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "t:names.multicolumn",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:settings.link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "t:names.column",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:settings.icon",
+          "options": [
+            {
+              "value": "apple",
+              "label": "t:options.apple"
+            },
+            {
+              "value": "leaf",
+              "label": "t:options.leaf"
+            },
+            {
+              "value": "heart",
+              "label": "t:options.heart"
+            }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:settings.text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.multicolumn",
+      "settings": {
+        "heading": "A little crunch for every plate",
+        "label": "Shop our roasted seed mixes",
+        "link": "shopify://collections/all"
+      },
+      "blocks": [
+        {
+          "type": "point",
+          "settings": {
+            "icon": "apple",
+            "title": "Start with fruit",
+            "text": "Pair sliced apples and thick yoghurt with a spoonful of the 5-in-1 mix."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "title": "Finish a fresh salad",
+            "text": "Toss cucumber and tomato with lime, then add the 7-in-1 mix for a toasted sesame finish."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "icon": "heart",
+            "title": "Share a sweet bite",
+            "text": "Roll soft dates in crushed roasted seeds and share a plate with your evening chai."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

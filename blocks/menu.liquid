@@ -79,6 +79,14 @@
                 </a>
               </li>
             {% endfor %}
+            {% if section.location == 'footer' and menu.handle == 'rera-footer-support' and shop.terms_of_service != blank %}
+              {% assign existing_urls = menu.links | map: 'url' %}
+              {% unless existing_urls contains shop.terms_of_service.url %}
+                <li class="menu__item {{ block_settings.link_preset }}">
+                  <a href="{{ shop.terms_of_service.url | escape }}">{{ shop.terms_of_service.title | escape }}</a>
+                </li>
+              {% endunless %}
+            {% endif %}
           </ul>
         {% endif %}
       </nav>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<title>Blend breakdown</title>
+<rect width="1200" height="1200" fill="#fcf8ef"/>
+<rect x="20" y="20" width="1160" height="1160" rx="50" fill="none" stroke="#cbac70" stroke-width="2"/>
+<g font-family="Arial,sans-serif" fill="#702335">
+<g transform="translate(305 221) rotate(-90)" fill="none" stroke-width="54">
+<circle r="143" pathLength="100" stroke="#68833c" stroke-dasharray="18.779999999999998 81.22" stroke-dashoffset="0"/>
+<circle r="143" pathLength="100" stroke="#a95331" stroke-dasharray="12.45 87.55" stroke-dashoffset="-19.33"/>
+<circle r="143" pathLength="100" stroke="#d7a437" stroke-dasharray="18.779999999999998 81.22" stroke-dashoffset="-32.33"/>
+<circle r="143" pathLength="100" stroke="#327e78" stroke-dasharray="18.779999999999998 81.22" stroke-dashoffset="-51.66"/>
+<circle r="143" pathLength="100" stroke="#474253" stroke-dasharray="8.45 91.55" stroke-dashoffset="-70.99"/>
+<circle r="143" pathLength="100" stroke="#c79272" stroke-dasharray="9.45 90.55" stroke-dashoffset="-79.99"/>
+<circle r="143" pathLength="100" stroke="#894c75" stroke-dasharray="9.45 90.55" stroke-dashoffset="-89.99"/>
+</g>
+<text x="305" y="237" text-anchor="middle" font-weight="bold" font-size="58">250 g</text>
+<text x="535" y="195" font-size="85" font-family="Georgia,serif">The 7-in-1</text>
+<text x="535" y="282" font-size="85" font-family="Georgia,serif" font-style="italic">blend</text>
+<path stroke="#bc9855" stroke-width="3" d="M540 326H988"/>
+<g transform="translate(0 420)">
+<rect x="144" width="912" height="62" fill="#702335" rx="18"/>
+<g fill="white" font-size="36" font-weight="bold"><text x="240" y="44" text-anchor="start">Ingredient</text><text x="790" y="44" text-anchor="end">Weight</text><text x="1016" y="44" text-anchor="end">Share</text></g>
+<g transform="translate(0 65)" font-size="43">
+<rect x="151" width="898" height="88" fill="#fffefa"/>
+<circle cx="198" cy="44.5" r="14" fill="#68833c"/>
+<text x="240" y="59.5" text-anchor="start">Pumpkin</text><text x="790" y="59.5" text-anchor="end">48.33 g</text><text x="1016" y="59.5" text-anchor="end">19.33%</text>
+</g>
+<g transform="translate(0 154)" font-size="43">
+<rect x="151" width="898" height="88" fill="#f3ecdd"/>
+<circle cx="198" cy="44.5" r="14" fill="#a95331"/>
+<text x="240" y="59.5" text-anchor="start">Flax</text><text x="790" y="59.5" text-anchor="end">32.5 g</text><text x="1016" y="59.5" text-anchor="end">13%</text>
+</g>
+<g transform="translate(0 243)" font-size="43">
+<rect x="151" width="898" height="88" fill="#fffefa"/>
+<circle cx="198" cy="44.5" r="14" fill="#d7a437"/>
+<text x="240" y="59.5" text-anchor="start">Sunflower</text><text x="790" y="59.5" text-anchor="end">48.33 g</text><text x="1016" y="59.5" text-anchor="end">19.33%</text>
+</g>
+<g transform="translate(0 332)" font-size="43">
+<rect x="151" width="898" height="88" fill="#f3ecdd"/>
+<circle cx="198" cy="44.5" r="14" fill="#327e78"/>
+<text x="240" y="59.5" text-anchor="start">Watermelon</text><text x="790" y="59.5" text-anchor="end">48.33 g</text><text x="1016" y="59.5" text-anchor="end">19.33%</text>
+</g>
+<g transform="translate(0 421)" font-size="43">
+<rect x="151" width="898" height="88" fill="#fffefa"/>
+<circle cx="198" cy="44.5" r="14" fill="#474253"/>
+<text x="240" y="59.5" text-anchor="start">Chia</text><text x="790" y="59.5" text-anchor="end">22.5 g</text><text x="1016" y="59.5" text-anchor="end">9%</text>
+</g>
+<g transform="translate(0 510)" font-size="43">
+<rect x="151" width="898" height="88" fill="#f3ecdd"/>
+<circle cx="198" cy="44.5" r="14" fill="#c79272"/>
+<text x="240" y="59.5" text-anchor="start">White sesame</text><text x="790" y="59.5" text-anchor="end">25 g</text><text x="1016" y="59.5" text-anchor="end">10%</text>
+</g>
+<g transform="translate(0 599)" font-size="43">
+<rect x="151" width="898" height="88" fill="#fffefa"/>
+<circle cx="198" cy="44.5" r="14" fill="#894c75"/>
+<text x="240" y="59.5" text-anchor="start">Soybeans</text><text x="790" y="59.5" text-anchor="end">25 g</text><text x="1016" y="59.5" text-anchor="end">10%</text>
+</g>
+</g>
+<text x="600" y="1158" text-anchor="middle" font-size="29">Approximate amounts by weight. Figures are rounded.</text>
+</g></svg>

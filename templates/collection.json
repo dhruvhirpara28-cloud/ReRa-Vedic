@@ -51,7 +51,7 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "portrait",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -121,7 +121,7 @@
         "product_card_size": "medium",
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
-        "full_width_on_mobile": true,
+        "full_width_on_mobile": false,
         "columns_gap_horizontal": 16,
         "columns_gap_vertical": 24,
         "padding-inline-start": 0,
@@ -137,7 +137,13 @@
         "eyebrow": "SHOP",
         "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
         "show_count": true,
-        "image_shape": "arch"
+        "image_shape": "arch",
+        "show_image": false,
+        "pad_top": 32,
+        "pad_bottom": 24,
+        "pad_top_m": 20,
+        "pad_bottom_m": 16,
+        "text": "<p>Go light and nutty with the 5-in-1 or choose the 7-in-1 for a heartier bite.</p>"
       }
     },
     "nav": {

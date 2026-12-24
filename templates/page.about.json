@@ -13,14 +13,16 @@
       "type": "rv-page-hero",
       "settings": {
         "eyebrow": "ABOUT RERA VEDIC",
-        "heading": "Everyday food, starting with seeds",
-        "text": "<p>At ReRa Vedic, we make foods you can enjoy as they are or add to meals you already love.</p>",
+        "heading": "Our story starts with seeds",
+        "text": "<p>At ReRa Vedic in Surat, Gujarat, we like to keep snacking simple. The same handful of roasted seeds can finish a breakfast bowl or become a snack on a busy afternoon.</p>",
         "image": "shopify://shop_images/reara-seeds-1536.jpg",
         "image_shape": "arch",
-        "button_label": "Shop all",
+        "button_label": "Shop seed mixes",
         "button_link": "shopify://collections/all",
-        "pad_top": 72,
-        "pad_bottom": 72
+        "pad_top": 48,
+        "pad_bottom": 48,
+        "pad_top_m": 28,
+        "pad_bottom_m": 28
       }
     },
     "story": {
@@ -58,84 +60,84 @@
         "i1": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "Pumpkin",
             "text": "Flat green seeds with a mild, nutty flavour.",
-            "focal_x": 50,
-            "focal_y": 5,
-            "zoom": 300,
+            "focal_x": 3,
+            "focal_y": 3,
+            "zoom": 340,
             "tag": "In both mixes"
           }
         },
         "i2": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "Sunflower",
             "text": "Slender kernels with a gentle, toasty taste.",
-            "focal_x": 92,
-            "focal_y": 59,
-            "zoom": 300,
+            "focal_x": 50,
+            "focal_y": 3,
+            "zoom": 340,
             "tag": "In both mixes"
           }
         },
         "i3": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "Chia",
             "text": "Tiny speckled seeds that add a light crunch.",
-            "focal_x": 28,
-            "focal_y": 83,
-            "zoom": 300,
+            "focal_x": 97,
+            "focal_y": 3,
+            "zoom": 340,
             "tag": "In both mixes"
           }
         },
         "i4": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "Flax",
             "text": "Glossy brown seeds, also known as alsi.",
-            "focal_x": 83,
-            "focal_y": 22,
-            "zoom": 300,
+            "focal_x": 3,
+            "focal_y": 50,
+            "zoom": 340,
             "tag": "In both mixes"
           }
         },
         "i5": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "Watermelon",
             "text": "Small creamy kernels with a delicate bite.",
-            "focal_x": 68,
-            "focal_y": 83,
-            "zoom": 300,
+            "focal_x": 50,
+            "focal_y": 50,
+            "zoom": 340,
             "tag": "In both mixes"
           }
         },
         "i6": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "Soybean",
             "text": "Round roasted beans with a hearty crunch.",
-            "focal_x": 8,
-            "focal_y": 56,
-            "zoom": 300,
+            "focal_x": 97,
+            "focal_y": 50,
+            "zoom": 340,
             "tag": "7-in-1 only"
           }
         },
         "i7": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
+            "image": "shopify://shop_images/rera-seed-portraits.png",
             "name": "White Sesame",
             "text": "Delicate seeds with a familiar toasted flavour.",
-            "focal_x": 16,
-            "focal_y": 20,
-            "zoom": 300,
+            "focal_x": 3,
+            "focal_y": 97,
+            "zoom": 340,
             "tag": "7-in-1 only"
           }
         }
@@ -153,7 +155,13 @@
         "eyebrow": "INGREDIENTS",
         "heading": "Meet the ingredients",
         "text": "See which ingredients the two blends share and what makes each one different.",
-        "match_product": false
+        "match_product": false,
+        "pad_top": 48,
+        "pad_bottom": 48,
+        "pad_top_m": 28,
+        "pad_bottom_m": 28,
+        "decor_show": false,
+        "pattern_show": false
       }
     },
     "approach": {

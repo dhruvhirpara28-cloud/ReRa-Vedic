@@ -3,6 +3,8 @@
   @example
   {% render 'rv-purchase-trust' %}
 {% enddoc %}
+{% capture blend %}{% render 'seed-mix-key', item: product %}{% endcapture %}
+{% if blend != blank %}{% render 'rv-pack-info', blend: blend %}{% endif %}
 <div class="rv-assurances">
   <ul role="list">
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg><strong>Delivery</strong><span>{% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url }}">Rates at checkout</a>{% else %}Rates at checkout{% endif %}</span></li>

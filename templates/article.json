@@ -111,10 +111,20 @@
     "newsletter": {
       "type": "rv-newsletter",
       "settings": {
+        "pad_bottom": 0,
+        "pad_bottom_m": 0,
+        "decor_show": false,
+        "decor2_show": false,
+        "pattern_show": false,
         "bg_color": "#234D35",
         "text_color": "#F8F4E9",
         "decor_color": "#C9A45C",
-        "decor_opacity": 12
+        "decor_opacity": 12,
+        "pad_top": 32,
+        "pad_top_m": 24,
+        "note": "",
+        "heading": "Fresh ideas by email",
+        "text": "Get snack ideas, new flavours and occasional offers."
       }
     }
   },

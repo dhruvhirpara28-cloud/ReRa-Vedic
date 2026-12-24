@@ -11,13 +11,14 @@
     {% endstyle %}
   {% endif %}
   {% liquid
-    assign social_links = 'facebook_url,instagram_url,youtube_url,tiktok_url,twitter_url,threads_url,linkedin_url,bluesky_url,snapchat_url,pinterest_url,tumblr_url,vimeo_url,custom_url' | split: ','
+    assign social_links = 'instagram_url,facebook_url,linkedin_url,twitter_url,youtube_url,tiktok_url,threads_url,bluesky_url,snapchat_url,pinterest_url,tumblr_url,vimeo_url,custom_url' | split: ','
   %}
 
   {% for link_key in social_links %}
     {% liquid
       assign link_url = block.settings[link_key]
       assign render_icon = true
+      assign has_profile = false
 
       if link_url != blank
         # Map setting names to platform names for display and icon purposes
@@ -77,7 +78,16 @@
       1. In editor mode (always show, but may be disabled)
       2. On storefront AND has a valid profile link
     {% endcomment %}
-    {% if link_url != blank %}
+    {% if request.design_mode and section.location == 'footer' and link_url == blank and forloop.index <= 4 %}
+      {% assign network = link_key | remove: '_url' %}
+      <div class="social-icons__icon-wrapper" aria-hidden="true">
+        <span class="footer-social-preview">
+          <svg class="social-icons__icon" viewBox="0 0 20 20" focusable="false">
+            {% render 'icon', icon: network %}
+          </svg>
+        </span>
+      </div>
+    {% elsif link_url != blank %}
       {% if request.design_mode or has_profile %}
         <div
           class="social-icons__icon-wrapper{% unless has_profile %} social-icons__icon-wrapper--disabled{% endunless %}"

@@ -13,17 +13,18 @@
       "type": "rv-hero",
       "settings": {
         "image": "shopify://shop_images/reara-seeds-1536.jpg",
-        "image_mobile": "shopify://shop_images/rera-mix-5-1-1200.jpg",
         "button_link": "shopify://collections/all",
         "button2_link": "/collections/all",
         "focal_x": 52,
         "focal_y": 60,
-        "heading": "A little crunch in every bite",
-        "text": "Sprinkle the light, nutty 5-in-1 over breakfast or grab a handful of the heartier 7-in-1 on the go.",
-        "eyebrow": "ReRa Vedic roasted seed mixes",
-        "button_label": "Shop all",
+        "heading": "Roasted seeds, ready to enjoy",
+        "text": "Try the light, nutty 5-in-1 or choose the 7-in-1 for a heartier bite with roasted soybeans and white sesame.",
+        "eyebrow": "ReRa Vedic seed mixes",
+        "button_label": "Shop both mixes",
         "button2_label": "",
-        "note": "Ready to eat, straight from the pack"
+        "note": "Sprinkle over poha or snack straight from the pack.",
+        "bg_color": "#F8F4E9",
+        "text_color": "#173F2B"
       }
     },
     "trust": {
@@ -33,32 +34,32 @@
           "type": "item",
           "settings": {
             "icon": "leaf",
-            "title": "Carefully Selected Ingredients",
-            "text": "Familiar seeds, thoughtfully blended"
+            "title": "Five seeds in every mix",
+            "text": "Pumpkin, sunflower, watermelon, chia and flax"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
             "icon": "roast",
-            "title": "Delicious Roasted Crunch",
-            "text": "Every seed in the mix is roasted"
+            "title": "Roasted for crunch",
+            "text": "Ready to eat straight from the pack"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
             "icon": "bowl",
-            "title": "Everyday Snacking",
-            "text": "Snack straight from the pack or top a meal"
+            "title": "Easy to sprinkle",
+            "text": "Add a spoonful to curd or salads"
           }
         },
         "t4": {
           "type": "item",
           "settings": {
             "icon": "pack",
-            "title": "Two Roasted Blends",
-            "text": "Choose a light or hearty crunch"
+            "title": "Two blends",
+            "text": "Choose 5-in-1 or 7-in-1"
           }
         }
       },
@@ -69,16 +70,23 @@
         "t4"
       ],
       "settings": {
-        "bg_color": "#F8F4E9"
+        "bg_color": "#F8F4E9",
+        "text_color": "#234D35",
+        "decor_show": false,
+        "pad_top": 16,
+        "pad_bottom": 16,
+        "heading": "What makes our mixes different",
+        "pad_top_m": 12,
+        "pad_bottom_m": 12
       }
     },
     "why_choose": {
       "type": "rv-why-choose",
       "settings": {
-        "eyebrow": "THE RERA VEDIC DIFFERENCE",
+        "eyebrow": "From pack to bowl",
         "heading": "Why choose ReRa Vedic?",
-        "text": "Love the crunch of roasted seeds? We do the roasting and mixing, so you can go straight from pack to bowl.",
-        "other": "DIY from raw seeds",
+        "text": "We roast and mix the ingredients so you can skip the measuring, roasting and clean-up.",
+        "other": "Mixing your own",
         "five": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
         "seven": "7-in-1-super-seeds-mix",
         "five_label": "",
@@ -89,8 +97,8 @@
           "type": "point",
           "settings": {
             "title": "Ingredients",
-            "brand": "5-in-1 or 7-in-1",
-            "other": "Buy each separately"
+            "brand": "One ready-made blend",
+            "other": "Buy ingredients separately"
           }
         },
         "row1": {
@@ -129,8 +137,8 @@
           "type": "point",
           "settings": {
             "title": "Kitchen tools",
-            "brand": "Ready straight from the pack",
-            "other": "Use a pan or oven"
+            "brand": "No equipment needed",
+            "other": "Pan or oven"
           }
         }
       },
@@ -148,116 +156,20 @@
       "settings": {
         "decor2_show": false,
         "columns_mobile": "1",
-        "bg_color": "#FBF9F1",
+        "bg_color": "#FFFEFA",
         "products": [
           "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
           "7-in-1-super-seeds-mix"
         ],
         "collection": "seeds",
         "button_link": "shopify://collections/all",
-        "heading": "Pick your roasted seed mix"
-      }
-    },
-    "ingredients": {
-      "type": "rv-ingredients",
-      "blocks": {
-        "i1": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "Pumpkin",
-            "text": "Flat green seeds with a mild, nutty flavour.",
-            "focal_x": 50,
-            "focal_y": 5,
-            "zoom": 300,
-            "tag": "In both mixes"
-          }
-        },
-        "i2": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "Sunflower",
-            "text": "Slender kernels with a gentle, toasty taste.",
-            "focal_x": 92,
-            "focal_y": 59,
-            "zoom": 300,
-            "tag": "In both mixes"
-          }
-        },
-        "i3": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "Chia",
-            "text": "Tiny speckled seeds that add a light crunch.",
-            "focal_x": 28,
-            "focal_y": 83,
-            "zoom": 300,
-            "tag": "In both mixes"
-          }
-        },
-        "i4": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "Flax",
-            "text": "Glossy brown seeds, also known as alsi.",
-            "focal_x": 83,
-            "focal_y": 22,
-            "zoom": 300,
-            "tag": "In both mixes"
-          }
-        },
-        "i5": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "Watermelon",
-            "text": "Small creamy kernels with a delicate bite.",
-            "focal_x": 68,
-            "focal_y": 83,
-            "zoom": 300,
-            "tag": "In both mixes"
-          }
-        },
-        "i6": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "Soybean",
-            "text": "Round roasted beans with a hearty crunch.",
-            "focal_x": 8,
-            "focal_y": 56,
-            "zoom": 300,
-            "tag": "7-in-1 only"
-          }
-        },
-        "i7": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-            "name": "White Sesame",
-            "text": "Delicate seeds with a familiar toasted flavour.",
-            "focal_x": 16,
-            "focal_y": 20,
-            "zoom": 300,
-            "tag": "7-in-1 only"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4",
-        "i5",
-        "i6",
-        "i7"
-      ],
-      "settings": {
-        "heading": "Meet the ingredients",
-        "text": "Both blends start with five seeds. The 7-in-1 adds roasted soybeans and white sesame."
+        "heading": "Which blend is for you?",
+        "eyebrow": "ReRa Vedic roasted seed mixes",
+        "text_color": "#173F2B",
+        "pad_top": 48,
+        "pad_top_m": 32,
+        "blend_5_copy": "",
+        "blend_7_copy": ""
       }
     },
     "story": {
@@ -265,7 +177,7 @@
       "settings": {
         "image": "shopify://shop_images/rera-mix-story-1-1200.jpg",
         "heading": "Why we started with seeds",
-        "text": "<p>We wanted a snack that could do more than fill the gap between meals. Roasted seeds add texture to a soft breakfast bowl, a simple salad or a smooth soup.</p>",
+        "text": "<p>We wanted one snack that worked at the breakfast table and on the go. That’s why both ReRa Vedic blends start with five roasted seeds. For a bigger bite, we add soybeans and white sesame to our 7-in-1.</p>",
         "quote": ""
       }
     },
@@ -285,15 +197,15 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "What is the difference between the 5-in-1 and 7-in-1 mixes?",
-            "answer": "<p>The 5-in-1 mix has pumpkin, sunflower, watermelon, chia and flax seeds. The 7-in-1 mix has the same five seeds, plus soybean and white sesame.</p>"
+            "question": "How do the two mixes differ?",
+            "answer": "<p>Both contain pumpkin, sunflower, watermelon, chia and flax seeds. The 7-in-1 also includes roasted soybeans and white sesame.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "How can I enjoy RERA VEDIC seeds?",
-            "answer": "<p>Enjoy a handful straight from the pack, or sprinkle 1–2 tablespoons over oats, yoghurt, curd, fruit, salads or soups for extra crunch.</p>"
+            "question": "How do I use ReRa Vedic seed mixes?",
+            "answer": "<p>Both mixes are ready to eat. Enjoy a handful on its own or sprinkle over oats, curd or salad just before serving.</p>"
           }
         },
         "q3": {
@@ -307,14 +219,14 @@
           "type": "question",
           "settings": {
             "question": "Do the mixes contain allergens?",
-            "answer": "<p>The 7-in-1 mix contains soybean and sesame. Please check the pack label for full allergen information before eating.</p>"
+            "answer": "<p>The 7-in-1 contains soy and sesame. Check the label on your pack for the full ingredient list and allergen information.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "Which pack sizes are available?",
-            "answer": "<p>Available pack sizes are shown on each product page. Choose your size before adding to your cart.</p>"
+            "answer": "<p>The 5-in-1 comes in 250 g and 500 g packs. The 7-in-1 comes in 200 g and 250 g packs. Check the product page for available sizes and flavours.</p>"
           }
         },
         "q6": {
@@ -342,12 +254,20 @@
     "newsletter": {
       "type": "rv-newsletter",
       "settings": {
+        "pad_bottom": 0,
+        "pad_bottom_m": 0,
+        "decor_show": false,
+        "decor2_show": false,
+        "pattern_show": false,
         "bg_color": "#234D35",
         "text_color": "#F8F4E9",
         "decor_color": "#C9A45C",
         "decor_opacity": 12,
-        "heading": "Fresh ideas for your next bowl",
-        "text": "Get serving ideas, new product announcements and occasional offers by email."
+        "pad_top": 32,
+        "pad_top_m": 24,
+        "note": "",
+        "heading": "From the ReRa Vedic kitchen",
+        "text": "Get recipes, new blend announcements and occasional offers by email."
       }
     },
     "quiz": {
@@ -355,20 +275,18 @@
       "name": "Find your crunch",
       "settings": {
         "layout": "quiz",
-        "title": "What’s your crunch personality?",
-        "eyebrow": "Find your crunch",
-        "copy": "<p>Answer five quick questions to find your roasted seed mix.</p>",
+        "title": "Find your seed mix",
+        "eyebrow": "Take the quiz",
+        "copy": "<p>Answer five quick questions to see which blend fits your snacking habits.</p>",
         "product": "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
-        "second": "7-in-1-super-seeds-mix",
-        "label": "Your match",
-        "note": "<p>Contains soy and sesame.</p>"
+        "second": "7-in-1-super-seeds-mix"
       },
       "blocks": {
         "c0": {
           "type": "card",
           "settings": {
-            "title": "When do you reach for seeds?",
-            "detail": "Breakfast|Snack time|Evening",
+            "title": "When do you usually snack?",
+            "detail": "At breakfast|Between meals|In the evening",
             "copy": "Sprinkle over oats just before serving.|Pack a handful for your afternoon break.|Fold it into homemade date bars."
           }
         },
@@ -376,7 +294,7 @@
           "type": "card",
           "settings": {
             "title": "Which flavour sounds good?",
-            "detail": "Light & nutty|Bold & hearty"
+            "detail": "Mellow and toasty|Rich and savoury"
           }
         },
         "c2": {
@@ -390,14 +308,14 @@
           "type": "card",
           "settings": {
             "title": "What kind of crunch do you prefer?",
-            "detail": "Small, delicate seeds|A mix of seeds and chunky bites"
+            "detail": "A light, even crunch|A chunkier bite"
           }
         },
         "c4": {
           "type": "card",
           "settings": {
-            "title": "Are both soy and sesame okay for you?",
-            "detail": "Yes|No or unsure"
+            "title": "What would you pack for a day out?",
+            "detail": "A fruit and yoghurt pot|A roasted trail mix"
           }
         }
       },
@@ -414,7 +332,7 @@
       "name": "A day with ReRa Vedic",
       "settings": {
         "layout": "moments",
-        "title": "One pack, four moments.",
+        "title": "Four ways to enjoy your mix",
         "eyebrow": "A day with ReRa Vedic"
       },
       "blocks": {
@@ -428,8 +346,8 @@
         "c1": {
           "type": "card",
           "settings": {
-            "title": "11 am desk break",
-            "detail": "Keep a small bowl of seeds by your desk."
+            "title": "Desk break",
+            "detail": "Pack a handful with a few chopped dates."
           }
         },
         "c2": {
@@ -459,8 +377,8 @@
       "name": "30-day challenge",
       "settings": {
         "layout": "challenge",
-        "title": "Try the 30-Day Crunch Habit",
-        "eyebrow": "One spoon a day",
+        "title": "30 days of seed pairings",
+        "eyebrow": "One spoonful a day",
         "copy": "<p>Try a new pairing each week. On days 29 and 30, repeat your two favourites.</p>"
       },
       "blocks": {
@@ -468,28 +386,28 @@
           "type": "card",
           "settings": {
             "title": "Week 1",
-            "detail": "Top a warm breakfast bowl."
+            "detail": "Sprinkle the mix over warm poha."
           }
         },
         "c1": {
           "type": "card",
           "settings": {
             "title": "Week 2",
-            "detail": "Layer yogurt, fruit and seeds."
+            "detail": "Layer yoghurt, sliced banana and seeds."
           }
         },
         "c2": {
           "type": "card",
           "settings": {
             "title": "Week 3",
-            "detail": "Add crunch to a fresh salad."
+            "detail": "Toss seeds with cucumber, tomato and lime."
           }
         },
         "c3": {
           "type": "card",
           "settings": {
             "title": "Week 4",
-            "detail": "Press dates and seeds into bars."
+            "detail": "Finish a bowl of tomato soup with roasted seeds."
           }
         }
       },
@@ -507,7 +425,6 @@
     "featured",
     "why_choose",
     "quiz",
-    "ingredients",
     "story",
     "moments",
     "challenge",

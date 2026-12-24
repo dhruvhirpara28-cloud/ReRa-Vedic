@@ -7,7 +7,15 @@ class CrunchQuiz extends Component {
   answer(event) {
     const button = event.target instanceof Element && event.target.closest('button[data-index]');
     if (!button || button.closest('[data-step]')?.hidden) return;
-    this.#answers.push(Number(button.dataset.index));
+    const choice = Number(button.dataset.index);
+    if (this.#answers.length === 4) {
+      // Each preference gets one vote. Keep the last step intact on browser Back.
+      const [moment, taste, serving, texture] = this.#answers;
+      const score = Number(moment > 0) + taste + serving + texture + choice;
+      window.location.assign(score >= 3 ? this.dataset.seven : this.dataset.five);
+      return;
+    }
+    this.#answers.push(choice);
     this.#showStep();
   }
 
@@ -19,24 +27,11 @@ class CrunchQuiz extends Component {
   #showStep() {
     const index = this.#answers.length;
     const steps = this.querySelectorAll('[data-step]');
-    const result = this.querySelector('.cr__result');
     this.querySelector('.cr__back').hidden = !index;
-    this.querySelector('progress').value = Math.min(index + 1, steps.length);
+    this.querySelector('progress').value = index + 1;
     steps.forEach((step, i) => { step.hidden = i !== index; });
-    result.hidden = index < steps.length;
-    if (result.hidden) {
-      steps[index].querySelector('legend').focus();
-      return;
-    }
 
-    // The first choice sets the serving tip. Soy and sesame require an explicit yes.
-    const [moment, taste, serving, texture, soyAndSesame] = this.#answers;
-    const match = soyAndSesame === 0 && taste + serving + texture >= 2 ? 1 : 0;
-    result.querySelectorAll('.cr__match').forEach((card, i) => {
-      card.hidden = i !== match;
-      card.querySelectorAll('.cr__tip').forEach((tip, j) => { tip.hidden = j !== moment; });
-      if (!card.hidden) card.focus();
-    });
+    steps[index].querySelector('legend').focus({ preventScroll: true });
   }
 }
 

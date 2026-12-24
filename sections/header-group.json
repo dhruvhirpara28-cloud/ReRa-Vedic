@@ -90,7 +90,7 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
-            "menu": "rera-main-menu",
+            "menu": "rera-vedic-header",
             "shop_products": [
               "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
               "7-in-1-super-seeds-mix"

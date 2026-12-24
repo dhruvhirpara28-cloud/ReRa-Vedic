@@ -129,6 +129,15 @@
   endcapture
   if mix != blank
     assign sorted_media = sorted_media | slice: 0, 7
+    if sorted_media.size >= 2
+      # Keep gallery, thumbnails and zoom aligned with the two theme graphics.
+      assign lead = sorted_media | slice: 0, 2
+      assign tail = sorted_media | slice: 2, 5
+      assign slot = sorted_media | slice: 0, 1
+      assign sorted_media = lead | concat: slot | concat: slot | concat: tail
+      assign mix = mix | append: '-gallery'
+      assign animate_arrows = false
+    endif
   endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
@@ -352,6 +361,7 @@
   </div>
 {% else %}
   <media-gallery
+    {% if mix != blank %}data-rv-blend="{{ mix }}"{% endif %}
     class="
       spacing-style
       sticky-content
@@ -449,7 +459,11 @@
 
     {% if render_slideshow_arrows %}
       {% capture slideshow_arrows %}
-        {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: block_settings.icons_style %}
+        {% if mix != blank %}
+          {% render 'slideshow-arrows', icon_style: 'chevron', icon_shape: 'circle' %}
+        {% else %}
+          {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: block_settings.icons_style %}
+        {% endif %}
       {% endcapture %}
     {% endif %}
 
@@ -1081,5 +1095,32 @@
 
   slideshow-slide.product-media-container--tallest {
     content-visibility: visible;
+  }
+  media-gallery[data-rv-blend] slideshow-arrows[position="center"] {
+    display: flex;
+    mix-blend-mode: normal;
+    padding-inline: 6px;
+  }
+  media-gallery[data-rv-blend] slideshow-arrows .slideshow-control {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+    background: transparent;
+    color: var(--rv-green-deep);
+  }
+  media-gallery[data-rv-blend] slideshow-arrows .svg-wrapper {
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+    background: var(--rv-white);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px #0002;
+  }
+  media-gallery[data-rv-blend] slideshow-arrows button:hover .svg-wrapper {
+    background: var(--rv-green);
+    color: var(--rv-ivory);
   }
 {% endstylesheet %}

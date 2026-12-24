@@ -15,10 +15,11 @@
 {% enddoc %}
 {%- liquid
   assign add_key = 'rera.add_to_cart'
+  capture photo_mix
+    render 'seed-mix-key', item: product
+  endcapture
   if request.page_type == 'index'
-    capture mix
-      render 'seed-mix-key', item: product
-    endcapture
+    assign mix = photo_mix
   endif
   if mix != blank
     assign prefix = 'blend_' | append: mix
@@ -49,12 +50,17 @@
     {%- if mix != blank -%}
       {% render 'seed-mix-image', mix: mix, position: 1, alt: '', sizes: '(max-width: 749px) 90vw, (max-width: 1100px) 44vw, 470px' %}
       {% render 'seed-mix-image', mix: mix, position: 2, alt: '', sizes: '100px', class: 'rv-blend__detail' %}
+    {%- elsif photo_mix != blank -%}
+      {% render 'seed-mix-image', mix: photo_mix, position: 1, alt: '', sizes: img_sizes %}
+      {% if show_secondary %}
+        {% render 'seed-mix-image', mix: photo_mix, position: 2, alt: '', sizes: img_sizes, class: 'rv-pcard__img2' %}
+      {% endif %}
     {%- elsif product.featured_media -%}
       {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
-    {%- if mix == blank and show_secondary and product.media.size > 1 -%}
+    {%- if photo_mix == blank and show_secondary and product.media.size > 1 -%}
       {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
     {%- endif -%}
     <span class="rv-pcard__badges">

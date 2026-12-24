@@ -49,7 +49,7 @@
                 srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w">
             {%- endif -%}
             {%- assign hero_alt = hero_image.alt | default: s.heading -%}
-            {{ hero_image | image_url: width: 2000 | image_tag: widths: '550, 750, 1000, 1400, 1536, 1800, 2000', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt }}
+            {{ hero_image | image_url: width: 2000 | image_tag: widths: '640, 960, 1200, 1536, 1800, 2000', sizes: '(min-width: 990px) max(1200px, 66vw), 120vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt }}
           </picture>
         {%- else -%}
           {{ 'hero-apparel-1' | placeholder_svg_tag }}

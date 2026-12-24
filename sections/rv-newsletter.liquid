@@ -17,9 +17,12 @@
   {% render 'rv-section-decor', s: s %}
   <div class="rv-container">
     <div class="rv-news__inner">
+      <div class="rv-news__copy">
       {%- if s.eyebrow != blank -%}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
       <h2 class="rv-h2" id="rv-h-{{ section.id }}">{{ s.heading | escape }}</h2>
       {%- if s.text != blank -%}<p class="rv-lede">{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+      <div class="rv-news__signup">
       {%- form 'customer', id: 'rv-news-form', class: 'rv-news__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         {%- if form.posted_successfully? -%}
@@ -36,9 +39,35 @@
         {%- endif -%}
       {%- endform -%}
       {%- if s.note != blank -%}<p class="rv-news__fine">{{ s.note | escape }}</p>{%- endif -%}
+      </div>
     </div>
   </div>
 </div>
+
+{% stylesheet %}
+  .rv-news .rv-news__inner {
+    max-width: 1240px;
+    padding-block-end: clamp(24px, 3vw, 32px);
+    border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  }
+  .rv-news__copy { display: grid; gap: 6px; }
+  .rv-news__copy :is(.rv-lede, .rv-eyebrow) { color: var(--rv-fg); }
+  .rv-news__signup .rv-news__form { margin: 0; }
+  .rv-news__signup .rv-news__field button { background: var(--rv-gold); color: var(--rv-brown); }
+  .rv-news__signup { width: 100%; max-width: 540px; min-width: 0; }
+  .rv-news__signup .rv-news__input { min-width: 0; }
+  .rv-news__signup .rv-news__fine { margin-block-start: 12px; opacity: .95; }
+  @media (min-width: 990px) {
+    .rv-news .rv-news__inner {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, .95fr);
+      gap: 5%;
+      text-align: start;
+    }
+    .rv-news__signup { justify-self: end; }
+    .rv-news__signup .rv-news__fine { text-align: center; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

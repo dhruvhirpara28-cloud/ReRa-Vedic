@@ -5,6 +5,15 @@
 {%- liquid
   assign block_settings = block.settings
   assign product_resource = closest.product
+  assign show_unit_price = true
+  if request.page_type == 'product' and product_resource.id == product.id
+    capture blend
+      render 'seed-mix-key', item: product_resource
+    endcapture
+    if blend != blank
+      assign show_unit_price = false
+    endif
+  endif
   assign selected_variant = product_resource.selected_or_first_available_variant
 -%}
 
@@ -54,7 +63,7 @@
   {{ block.shopify_attributes }}
 >
   {% render 'price',
-    show_unit_price: true,
+    show_unit_price: show_unit_price,
     product_resource: product_resource,
     show_sale_price_first: block_settings.show_sale_price_first
   %}
