@@ -14,6 +14,35 @@
   @example
   <!-- Add "RERA hero" at the top of the home page and pick a desktop image -->
 {% endcomment %}
+{%- assign hero_image = s.image | default: s.image_mobile -%}
+{%- if hero_image != blank -%}
+  {%- if s.image_mobile != blank and s.image != blank -%}
+    <link
+      rel="preload"
+      as="image"
+      media="(max-width: 749px)"
+      fetchpriority="high"
+      imagesrcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w"
+      imagesizes="100vw"
+    >
+    <link
+      rel="preload"
+      as="image"
+      media="(min-width: 750px)"
+      fetchpriority="high"
+      imagesrcset="{{ s.image | image_url: width: 360 }} 360w, {{ s.image | image_url: width: 480 }} 480w, {{ s.image | image_url: width: 640 }} 640w, {{ s.image | image_url: width: 828 }} 828w, {{ s.image | image_url: width: 1080 }} 1080w, {{ s.image | image_url: width: 1440 }} 1440w"
+      imagesizes="(min-width: 990px) 60vw, 100vw"
+    >
+  {%- else -%}
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      imagesrcset="{{ hero_image | image_url: width: 360 }} 360w, {{ hero_image | image_url: width: 480 }} 480w, {{ hero_image | image_url: width: 640 }} 640w, {{ hero_image | image_url: width: 828 }} 828w, {{ hero_image | image_url: width: 1080 }} 1080w, {{ hero_image | image_url: width: 1440 }} 1440w"
+      imagesizes="(min-width: 990px) 60vw, 100vw"
+    >
+  {%- endif -%}
+{%- endif -%}
 <div
   id="rv-{{ section.id }}"
   class="rv-section rv-hero {% if s.text_position == 'right' %}rv-hero--reverse{% endif %} {{ vis }}"
@@ -49,7 +78,7 @@
                 srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w">
             {%- endif -%}
             {%- assign hero_alt = hero_image.alt | default: s.heading -%}
-            {{ hero_image | image_url: width: 2000 | image_tag: widths: '640, 960, 1200, 1536, 1800, 2000', sizes: '(min-width: 990px) max(1200px, 66vw), 120vw', loading: 'eager', fetchpriority: 'high', alt: hero_alt }}
+            {{ hero_image | image_url: width: 1440 | image_tag: widths: '360, 480, 640, 828, 1080, 1440', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high', decoding: 'sync', alt: hero_alt }}
           </picture>
         {%- else -%}
           {{ 'hero-apparel-1' | placeholder_svg_tag }}

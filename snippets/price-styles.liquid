@@ -62,14 +62,17 @@
   }
 
   .rv-price-saving {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-inline-start: 6px;
-    padding: 5px 8px;
-    border-radius: 5px;
-    background: #ffdf46;
-    color: var(--rv-green-deep);
-    font: 700 .8125rem/1.2 var(--font-body--family);
-    letter-spacing: .02em;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: var(--rv-btn-radius, 6px);
+    background: var(--rv-gold, #c9a45c);
+    color: #231d15;
+    font: 700 0.75rem/1 var(--font-body--family);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     vertical-align: middle;
     white-space: nowrap;

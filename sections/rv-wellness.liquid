@@ -26,7 +26,7 @@
               <div class="rv-wellness__portrait">
               {% if b.image == blank %}
                 {% assign portrait = 'rv-breakfast-' | append: b.portrait | append: '.jpg' %}
-                <img src="{{ portrait | asset_url }}" width="1086" height="1448" loading="lazy" alt="">
+                <img src="{{ portrait | asset_url }}" width="720" height="960" loading="lazy" decoding="async" alt="">
               {% else %}
               {% liquid
                 # Only the two supplied posters need their embedded copy cropped out.

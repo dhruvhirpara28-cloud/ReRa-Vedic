@@ -110,7 +110,7 @@
             "links": {
               "type": "text",
               "settings": {
-                "text": "<p>Surat, Gujarat, India</p><p><a href=\"tel:+919373247445\">+91 9373247445</a></p><p><a href=\"mailto:wecare@reravedic.com\">wecare@reravedic.com</a></p>"
+                "text": "<p>D-28, Ganesh Row House, Nana Varachha, Surat, Gujarat</p><p><a href=\"tel:+919373247445\">+91 9373247445</a></p><p><a href=\"mailto:wecare@reravedic.com\">wecare@reravedic.com</a></p>"
               }
             },
             "payments": {
@@ -120,7 +120,7 @@
             "hours": {
               "type": "text",
               "settings": {
-                "text": "<p>Monday to Saturday<br>9 AM to 7 PM (IST)</p>"
+                "text": "<p>Monday to Saturday<br>10 AM to 6 PM (IST)</p>"
               }
             }
           },
@@ -141,10 +141,10 @@
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
-        "gap": 28,
+        "gap": 36,
         "background_color": "#234D35",
-        "padding-block-start": 32,
-        "padding-block-end": 32
+        "padding-block-start": 36,
+        "padding-block-end": 44
       }
     },
     "footer_utilities_jLGE8U": {
@@ -176,7 +176,7 @@
         "gap": 16,
         "background_color": "#234D35",
         "divider_thickness": 1,
-        "divider_color": "#4E6F5A",
+        "divider_color": "",
         "padding-block-start": 20,
         "padding-block-end": 24
       }

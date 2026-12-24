@@ -21,7 +21,7 @@
     {% case mode %}
       {% when 'quiz' %}
         {% if section.blocks.size == 5 and five != blank and seven != blank %}
-          <script type="module" src="{{ 'crunch-quiz.js' | asset_url }}"></script>
+          <script type="module" src="{{ 'crunch-quiz.js' | asset_url }}" fetchpriority="low"></script>
           <crunch-quiz class="cr__quiz" data-five="{{ five.url | escape }}" data-seven="{{ seven.url | escape }}">
             <progress max="5" value="1" aria-label="{{ s.title | escape }}"></progress>
             {% for block in section.blocks %}

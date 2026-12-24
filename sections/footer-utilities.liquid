@@ -1,20 +1,26 @@
 
 
 {% liquid
+  assign utilities_is_dark = false
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+    assign utilities_lightness = section.settings.background_color | color_brightness
+    if utilities_lightness < 128
+      assign utilities_is_dark = true
+    endif
   endif
 %}
 
 <div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  class="section-background rv-footer-utilities-bg{% if utilities_is_dark %} rv-footer-utilities-bg--dark{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  aria-hidden="true"
 ></div>
 <div
   class="section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
   {{ section.shopify_attributes }}
 >
   <div
-    class="utilities utilities--blocks-{{ section.blocks.size }} spacing-style"
+    class="utilities utilities--blocks-{{ section.blocks.size }}{% if utilities_is_dark %} utilities--dark{% endif %} spacing-style"
     style="{% render 'spacing-style', settings: section.settings %} --border-width: {{ section.settings.divider_thickness }}px;{% if section.settings.divider_color != blank %} --divider-color: {{ section.settings.divider_color }};{% endif %} --gap: {{ section.settings.gap }}px;"
     data-testid="footer-utilities"
   >
@@ -23,10 +29,15 @@
 </div>
 
 {% stylesheet %}
+  .rv-footer-utilities-bg--dark {
+    background-color: #163122;
+    background-image: linear-gradient(180deg, #163122 0%, #112519 100%);
+  }
+
   .utilities > .text-block p {
     margin: 0;
-    font-size: .8125rem;
-    color: var(--color-foreground);
+    font-size: 0.8125rem;
+    color: rgb(var(--color-foreground-rgb) / 0.82);
     text-wrap: wrap;
   }
 
@@ -50,9 +61,32 @@
     }
   }
 
+  .utilities--dark {
+    border-top-color: var(--divider-color, rgb(201 164 92 / 0.24));
+    color: rgb(var(--color-foreground-rgb) / 0.78);
+  }
+
   .utilities a,
   .utilities button {
     color: var(--color-utilities, var(--color-foreground-muted));
+    transition: color 180ms ease;
+  }
+
+  .utilities--dark a:is(:hover, :focus-visible),
+  .utilities--dark button:is(:hover, :focus-visible) {
+    color: var(--rv-gold, #c9a45c);
+  }
+
+  .utilities--dark :is(a, button):focus-visible {
+    outline: 2px solid var(--rv-gold, #c9a45c);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .utilities a,
+    .utilities button {
+      transition: none;
+    }
   }
 
   .utilities > * {
@@ -61,6 +95,44 @@
     @media screen and (min-width: 750px) {
       text-align: left;
       justify-self: start;
+    }
+  }
+
+  /* Keep 2-item utility bar on one line on mobile whenever it fits */
+  @media screen and (max-width: 749px) {
+    .utilities--blocks-2 {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 6px;
+    }
+
+    .utilities--blocks-2 > * {
+      width: auto;
+      text-align: start;
+    }
+
+    .utilities--blocks-2 > *:nth-child(2) {
+      text-align: end;
+    }
+
+    .utilities--blocks-2 > .text-block p {
+      font-size: 0.75rem;
+      text-wrap: nowrap;
+    }
+  }
+
+  @media screen and (max-width: 319px) {
+    .utilities--blocks-2 {
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .utilities--blocks-2 > *,
+    .utilities--blocks-2 > *:nth-child(2) {
+      text-align: center;
     }
   }
 

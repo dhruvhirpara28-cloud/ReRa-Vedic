@@ -49,8 +49,45 @@
   if s.show_image and img != blank
     assign has_media = true
   endif
+  assign has_bg_media = false
+  assign bg_asset_name = ''
+  if s.bg_image != blank or s.bg_preset == 'collection'
+    assign has_bg_media = true
+    if s.bg_image == blank and s.bg_preset == 'collection'
+      assign bg_asset_name = 'rv-collection-hero.jpg'
+    endif
+  endif
 -%}
-<div id="rv-{{ section.id }}" class="rv-section rv-phero rv-phero--{{ s.align }} {% if has_media %}rv-phero--has-media{% endif %} {{ vis }}" style="{% render 'rv-section-style', s: s %}">
+<div id="rv-{{ section.id }}" class="rv-section rv-phero rv-phero--{{ s.align }}{% if has_media %} rv-phero--has-media{% endif %}{% if has_bg_media %} rv-phero--has-bg rv-on-dark{% endif %} {{ vis }}" style="{% render 'rv-section-style', s: s %}">
+  {%- if has_bg_media -%}
+    <div class="rv-phero__bg" aria-hidden="true">
+      {%- if s.bg_image != blank -%}
+        {{
+          s.bg_image
+          | image_url: width: 2200
+          | image_tag:
+            widths: '750, 1100, 1500, 1920, 2200',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            class: 'rv-phero__bg-img',
+            alt: ''
+        }}
+      {%- elsif bg_asset_name != blank -%}
+        <img
+          src="{{ bg_asset_name | asset_url }}"
+          alt=""
+          class="rv-phero__bg-img"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+          width="1344"
+          height="756"
+        >
+      {%- endif -%}
+      <span class="rv-phero__scrim"></span>
+    </div>
+  {%- endif -%}
   {% render 'rv-section-decor', s: s %}
   <div class="rv-container">
     <div class="rv-phero__grid">
@@ -211,6 +248,27 @@
       "step": 1,
       "unit": "%",
       "default": 50
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "select",
+      "id": "bg_preset",
+      "label": "Built-in background image",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "collection",
+          "label": "Collection studio banner"
+        }
+      ],
+      "default": "none"
     },
     {
       "type": "header",

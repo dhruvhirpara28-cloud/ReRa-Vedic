@@ -61,19 +61,49 @@
           <tr>
             <td></td>
             <th scope="col" class="rv-why__brand">
-              <div class="rv-why__packs">
-                {% render 'seed-mix-image', mix: '5', position: 1, sizes: '64px', alt: '' %}
-                {% render 'seed-mix-image', mix: '7', position: 1, sizes: '64px', alt: '' %}
-              </div>
-              {{ shop.name | escape }}
+              {% if settings.logo != blank %}
+                <span class="rv-why__head-inner rv-why__head-inner--logo">
+                  {{
+                    settings.logo
+                    | image_url: width: 320
+                    | image_tag:
+                      widths: '160, 240, 320',
+                      sizes: '(max-width: 600px) 110px, 160px',
+                      class: 'rv-why__logo',
+                      loading: 'lazy',
+                      alt: shop.name
+                  }}
+                </span>
+              {% else %}
+                <span class="rv-why__head-inner">
+                  {{ shop.name | escape }}
+                </span>
+              {% endif %}
             </th>
             <th scope="col">
-              <svg class="rv-why__bowl" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 31h52c-2 16-13 23-26 23S8 47 6 31Zm16 23v4h20v-4M10 31Q30 7 54 31"/>
-                <path d="M31 19Q16 19 16 6q14 1 15 13ZM36 17Q37 5 49 5q-2 11-13 12Z"/>
-                <path d="m24 26 3-2m4 2 3 1m5-3 3 2M13 39h38"/>
-              </svg>
-              {{ s.other | escape }}
+              <span class="rv-why__head-inner">
+                {% if s.other_logo != blank %}
+                  {{
+                    s.other_logo
+                    | image_url: width: 240
+                    | image_tag:
+                      widths: '120, 180, 240',
+                      sizes: '(max-width: 600px) 84px, 120px',
+                      class: 'rv-why__other-logo',
+                      loading: 'lazy',
+                      alt: ''
+                  }}
+                {% else %}
+                  <span class="rv-why__other-badge" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M9 10h14l2 16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2l2-16Z"/>
+                      <path d="M12 10V8a4 4 0 0 1 8 0v2"/>
+                      <path d="M12 19h8"/>
+                    </svg>
+                  </span>
+                {% endif %}
+                <span>{{ s.other | escape }}</span>
+              </span>
             </th>
           </tr>
         </thead>
@@ -170,11 +200,42 @@
   }
   .rv-why__table thead .rv-why__brand { border-block-start: 2px solid var(--rv-gold); }
   .rv-why__table tbody tr:last-child .rv-why__brand { border-block-end: 2px solid var(--rv-gold); }
-  .rv-why__packs, .rv-why__value, .rv-why__links { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .rv-why__value, .rv-why__links { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .rv-why__value svg { flex: none; }
-  .rv-why__packs, .rv-why__bowl { display: flex; margin: 0 auto 8px; }
-  .rv-why__packs img { width: min(44%, 64px); height: auto; border-radius: 8px; transform: rotate(-6deg); }
-  .rv-why__packs img + img { transform: rotate(6deg); margin-inline-start: -12px; }
+  .rv-why__head-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 76px;
+  }
+  .rv-why__logo {
+    display: block;
+    width: min(148px, 86%);
+    height: auto;
+    max-height: 62px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+  .rv-why__other-logo {
+    display: block;
+    width: min(116px, 78%);
+    height: auto;
+    max-height: 44px;
+    object-fit: contain;
+  }
+  .rv-why__other-badge {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--rv-sand);
+    background: color-mix(in srgb, var(--rv-ivory) 55%, var(--rv-white));
+    color: var(--rv-brown-soft);
+  }
+  .rv-why__other-badge svg { width: 26px; height: 26px; }
   .rv-why__links { margin-block-start: 30px; flex-wrap: wrap; }
   .rv-why__links .rv-btn { min-height: 48px; padding-inline: clamp(14px, 3vw, 36px); }
   @container why (width < 600px) {
@@ -182,7 +243,11 @@
     .rv-why__table :is(th, td) { padding: 12px 4px; }
     .rv-why__table tr > :first-child { width: 30%; padding-inline: 0; }
     .rv-why__value { flex-direction: column; gap: 5px; }
-    .rv-why__bowl { width: 40px; height: 40px; }
+    .rv-why__head-inner { min-height: 60px; gap: 6px; }
+    .rv-why__logo { width: min(100px, 88%); max-height: 44px; }
+    .rv-why__other-logo { width: min(82px, 84%); max-height: 34px; }
+    .rv-why__other-badge { width: 38px; height: 38px; }
+    .rv-why__other-badge svg { width: 22px; height: 22px; }
   }
 {% endstylesheet %}
 
@@ -218,6 +283,11 @@
       "id": "other",
       "label": "t:vedic.why.other",
       "default": "DIY from raw seeds"
+    },
+    {
+      "type": "image_picker",
+      "id": "other_logo",
+      "label": "t:vedic.why.other_logo"
     },
     {
       "type": "product",

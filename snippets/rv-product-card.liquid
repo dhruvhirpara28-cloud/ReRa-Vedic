@@ -18,7 +18,7 @@
   capture photo_mix
     render 'seed-mix-key', item: product
   endcapture
-  if request.page_type == 'index'
+  if request.page_type == 'index' or template.suffix == 'about'
     assign mix = photo_mix
   endif
   if mix != blank
@@ -56,12 +56,12 @@
         {% render 'seed-mix-image', mix: photo_mix, position: 2, alt: '', sizes: img_sizes, class: 'rv-pcard__img2' %}
       {% endif %}
     {%- elsif product.featured_media -%}
-      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: '' }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
     {%- if photo_mix == blank and show_secondary and product.media.size > 1 -%}
-      {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', alt: '' }}
+      {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: '' }}
     {%- endif -%}
     <span class="rv-pcard__badges">
       <span class="rv-badge" data-rv-sale {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ 'rera.sale' | t }}</span>
@@ -95,7 +95,7 @@
       <span class="rv-price__now" data-rv-price>{% if mix != blank %}{{ current.price | money_with_currency }}{% else %}{{ current.price | money }}{% endif %}</span>
       <s class="rv-price__was" data-rv-compare>{% if current.compare_at_price > current.price %}{{ current.compare_at_price | money }}{% endif %}</s>
       {% if mix != blank %}
-        <span data-rv-discount>{% if current.compare_at_price > current.price %}−{{ current.compare_at_price | minus: current.price | times: 100.0 | divided_by: current.compare_at_price | round }}%{% endif %}</span>
+        <span data-rv-discount>{% if current.compare_at_price > current.price %}{{ current.compare_at_price | minus: current.price | times: 100.0 | divided_by: current.compare_at_price | round }}% OFF{% endif %}</span>
       {% endif %}
     </p>
     {% if mix != blank %}
@@ -180,13 +180,13 @@
     color: var(--rv-green-deep);
     padding: clamp(12px, 1.5vw, 20px);
     border: 0;
-    border-radius: 1.75rem;
+    border-radius: var(--rv-card-radius, 12px);
     text-align: center;
     container-type: inline-size;
   }
   .rv-blend.rv-blend--7 { --blend-bg: #f8e9db; }
   .rv-blend .rv-pcard__media { aspect-ratio: 1; overflow: visible; flex: none; background: transparent; }
-  .rv-blend .rv-pcard__media img { border-radius: 1rem; transform: none; }
+  .rv-blend .rv-pcard__media img { border-radius: var(--rv-card-radius, 12px); transform: none; }
   .rv-blend .rv-pcard__media .rv-blend__detail {
     inset: auto;
     inset-inline-end: 3%;
@@ -202,9 +202,49 @@
   .rv-blend__tag::before, .rv-blend__tag::after { content: ''; width: 1.75rem; border-block-start: 1px solid var(--rv-sage); }
   .rv-blend .rv-pcard__title { font-size: clamp(1.5rem, 7.6cqi, 2.35rem); line-height: 1.12; color: inherit; }
   .rv-blend .rv-blend__copy { margin: 0 auto .6rem; max-width: 42ch; line-height: 1.5; font-size: 1rem; text-wrap: pretty; }
-  .rv-blend .rv-price { align-items: center; justify-content: center; margin-block-start: auto; }
-  .rv-blend .rv-price__now { font-size: 1.35rem; font-weight: 700; }
-  .rv-blend [data-rv-discount]:not(:empty) { background: var(--rv-ivory); padding: .3rem .6rem; border-radius: 2rem; font-size: .8rem; font-weight: 700; }
+  .rv-blend .rv-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    margin-block: auto 4px;
+    padding-block: 6px 4px;
+  }
+  .rv-blend .rv-price__now {
+    font-family: var(--font-body--family);
+    font-size: clamp(1.35rem, 5cqi, 1.55rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--rv-green-deep);
+  }
+  .rv-blend .rv-price__was {
+    font-family: var(--font-body--family);
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--rv-brown);
+    opacity: 0.6;
+    text-decoration-thickness: 1.25px;
+    text-decoration-color: color-mix(in srgb, var(--rv-brown) 65%, transparent);
+  }
+  .rv-blend [data-rv-discount]:not(:empty) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: var(--rv-gold);
+    color: #231d15;
+    font: 700 0.75rem/1 var(--font-body--family);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
   .rv-blend__actions { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: .65rem; margin-block-start: .35rem; }
   .rv-blend__actions :is(product-form-component, form, add-to-cart-component) { display: grid; min-width: 0; margin: 0; }
   .rv-blend__actions :is(.rv-blend__add, .rv-blend__view) {
@@ -216,12 +256,13 @@
     gap: .45rem;
     min-height: 48px;
     padding: .65rem .4rem;
-    border-radius: .6rem;
+    border-radius: var(--rv-btn-radius, 6px);
     border: 1px solid var(--rv-green);
     background: transparent;
     color: var(--rv-green);
     font: 600 .95rem/1.25 var(--font-body--family);
-    text-transform: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     text-decoration: none;
     letter-spacing: normal;
   }

@@ -575,15 +575,6 @@
             "key": "custom.nutrition_facts"
           }
         },
-        "d5": {
-          "type": "tab",
-          "settings": {
-            "title": "Allergen Information",
-            "icon": "info",
-            "source": "metafield",
-            "key": "custom.allergen_information"
-          }
-        },
         "d6": {
           "type": "tab",
           "settings": {
@@ -599,7 +590,7 @@
             "title": "Shipping & Returns",
             "icon": "truck",
             "source": "text",
-            "content": "<p>Questions about delivery, returns or your order? <a href=\"/pages/contact\">Contact us</a> and we will be happy to help.</p>"
+            "content": "<ul><li><strong>Free shipping:</strong> Available on all orders across India.</li><li><strong>Cash on Delivery (COD):</strong> Available — pay when your order arrives.</li><li><strong>Order tracking:</strong> Tracking details are sent by email once your order ships.</li><li><strong>30-day money back &amp; returns:</strong> Received a wrong, damaged or stale/spoiled pack? Contact us within 30 days with your order number and we will help make it right.</li></ul><p>Questions about delivery or your order? <a href=\"/pages/contact\">Contact us</a> (Mon–Sat, 10 AM to 6 PM IST) or email <a href=\"mailto:wecare@reravedic.com\">wecare@reravedic.com</a>.</p>"
           }
         }
       },
@@ -608,7 +599,6 @@
         "d2",
         "d3",
         "d4",
-        "d5",
         "d6",
         "d7"
       ],
@@ -620,7 +610,7 @@
         "pad_top_m": 28,
         "pad_bottom_m": 28,
         "heading": "Before you order",
-        "text": "Explore the blend and check the pack label for full allergen and storage information."
+        "text": "Explore the blend, storage care and delivery details before you order."
       }
     },
     "ingredients": {
