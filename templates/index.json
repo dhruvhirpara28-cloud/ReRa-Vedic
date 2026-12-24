@@ -24,7 +24,8 @@
         "button2_label": "",
         "note": "Sprinkle over poha, stir into yoghurt or snack by the handful.",
         "bg_color": "#F8F4E9",
-        "text_color": "#173F2B"
+        "text_color": "#173F2B",
+        "decor2_show": false
       }
     },
     "trust": {
@@ -178,7 +179,8 @@
         "image": "shopify://shop_images/rera-mix-story-1-1200.jpg",
         "heading": "Why we started with seeds",
         "text": "<p>We wanted one snack that worked at the breakfast table and on the go. That’s why both ReRa Vedic blends start with five roasted seeds. For a bigger bite, we add soybeans and white sesame to our 7-in-1.</p>",
-        "quote": ""
+        "quote": "",
+        "decor_show": false
       }
     },
     "reviews": {
@@ -265,9 +267,10 @@
         "decor_opacity": 12,
         "pad_top": 32,
         "pad_top_m": 24,
+        "eyebrow": "STAY IN TOUCH",
         "note": "",
-        "heading": "From the ReRa Vedic kitchen",
-        "text": "Get recipes, new blend announcements and occasional offers by email."
+        "heading": "Fresh blends & kitchen updates",
+        "text": "Share your email for new seed mix launches, simple snack ideas and occasional offers from ReRa Vedic."
       }
     },
     "quiz": {

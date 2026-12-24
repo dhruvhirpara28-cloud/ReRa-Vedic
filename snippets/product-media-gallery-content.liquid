@@ -1123,4 +1123,14 @@
     background: var(--rv-green);
     color: var(--rv-ivory);
   }
+  @media screen and (max-width: 749px) {
+    media-gallery[data-rv-blend] .slideshow-controls__thumbnails {
+      gap: 10px;
+      padding-block: 10px 6px;
+    }
+    media-gallery[data-rv-blend] .slideshow-controls__thumbnail {
+      width: clamp(62px, 16vw, 76px);
+      border-radius: var(--rv-btn-radius, 6px);
+    }
+  }
 {% endstylesheet %}

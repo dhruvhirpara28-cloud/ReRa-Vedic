@@ -49,7 +49,7 @@
       if (was) was.textContent = variant.compare || '';
       if (weight && variant.weight) weight.textContent = variant.weight;
       const discount = this.querySelector('[data-rv-discount]');
-      if (discount) discount.textContent = variant.discount ? '−' + variant.discount + '%' : '';
+      if (discount) discount.textContent = variant.discount ? variant.discount + '% OFF' : '';
       const sale = this.querySelector('[data-rv-sale]');
       if (sale) sale.hidden = !variant.compare;
       const sold = this.querySelector('[data-rv-soldout]');

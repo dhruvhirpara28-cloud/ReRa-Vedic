@@ -13,7 +13,7 @@
   @example
   <!-- Add "RERA FAQ" with one question block per answer -->
 {% endcomment %}
-<div id="{{ s.anchor | default: section.id | handleize }}" class="rv-section rv-faq {{ vis }}" style="{% render 'rv-section-style', s: s %} scroll-margin-top: 120px;" aria-labelledby="rv-h-{{ section.id }}">
+<div id="{{ s.anchor | default: section.id | handleize }}" class="rv-section rv-faq{% if template.suffix == 'faq' %} rv-faq--page{% endif %} {{ vis }}" style="{% render 'rv-section-style', s: s %} scroll-margin-top: {% if template.suffix == 'faq' %}calc(var(--header-height, 64px) + 76px){% else %}120px{% endif %};" aria-labelledby="rv-h-{{ section.id }}">
   {% render 'rv-section-decor', s: s %}
   <div class="rv-container">
     <div class="rv-faq__wrap">
@@ -39,6 +39,151 @@
     </div>
   </div>
 </div>
+
+{% stylesheet %}
+  /* Elevated FAQ page layout (scoped to /pages/faq) */
+  .rv-faq--page .rv-container {
+    max-width: calc(var(--page-content-width, 90rem) + var(--page-margin, 40px) * 2);
+    padding-inline: var(--page-margin, clamp(16px, 4vw, 40px));
+  }
+
+  .rv-faq--page .rv-faq__wrap {
+    gap: clamp(20px, 4vw, 56px);
+  }
+
+  .rv-faq--page .rv-faq__intro {
+    position: relative;
+    gap: 10px;
+    padding-inline-start: 22px;
+  }
+
+  @media (min-width: 990px) {
+    .rv-faq--page .rv-faq__intro {
+      position: sticky;
+      top: calc(var(--header-height, 78px) + 84px);
+    }
+  }
+
+  .rv-faq--page .rv-faq__intro::before {
+    content: '';
+    position: absolute;
+    inset-block: 2px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--rv-gold, #c9a45c) 0%, var(--rv-green, #234d35) 100%);
+  }
+
+  .rv-faq--page .rv-faq__intro .rv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--rv-gold-ink, #7a5c1f);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .rv-faq--page .rv-faq__intro .rv-eyebrow::after {
+    content: '';
+    width: 34px;
+    height: 1.5px;
+    background: var(--rv-gold, #c9a45c);
+    border-radius: 999px;
+  }
+
+  .rv-faq--page .rv-faq__intro .rv-h2 {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--rv-green-deep, #173f2b);
+    text-wrap: balance;
+  }
+
+  .rv-faq--page .rv-faq__intro .rv-btns {
+    margin-block-start: 8px;
+  }
+
+  .rv-faq--page .rv-faq__intro .rv-btn--outline {
+    border: 1.5px solid var(--rv-green, #234d35);
+    border-radius: var(--rv-btn-radius, 6px);
+    padding: 11px 20px;
+    color: var(--rv-green-deep, #173f2b);
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .rv-faq--page .rv-faq__intro .rv-btn--outline:is(:hover, :focus-visible) {
+    background: var(--rv-green, #234d35);
+    border-color: var(--rv-green, #234d35);
+    color: var(--rv-ivory, #f8f4e9);
+  }
+
+  .rv-faq--page .rv-faq__list {
+    border: 1px solid rgb(201 164 92 / 0.3);
+    border-radius: var(--rv-card-radius, 12px);
+    background: #fffefa;
+    padding-inline: clamp(16px, 2.4vw, 28px);
+    box-shadow: 0 14px 32px -26px rgb(23 63 43 / 0.28);
+  }
+
+  .rv-faq--page .rv-faq__item:last-child {
+    border-bottom: 0;
+  }
+
+  .rv-faq--page .rv-faq__item summary {
+    padding-block: 20px;
+    color: var(--rv-green-deep, #173f2b);
+    font-size: clamp(17px, 1.35vw, 19.5px);
+    font-weight: 500;
+  }
+
+  .rv-faq--page .rv-faq__answer {
+    padding-inline-end: clamp(16px, 3vw, 48px);
+    line-height: 1.65;
+  }
+
+  .rv-faq--page .rv-faq__answer a {
+    color: var(--rv-green, #234d35);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 749px) {
+    .rv-faq--page .rv-faq__intro {
+      gap: 8px;
+      padding-inline-start: 16px;
+    }
+
+    .rv-faq--page .rv-faq__list {
+      border-radius: 12px;
+      padding-inline: 16px;
+    }
+
+    .rv-faq--page .rv-faq__item summary {
+      padding-block: 16px;
+      gap: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv-faq--page .rv-faq__intro .rv-btn--outline {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

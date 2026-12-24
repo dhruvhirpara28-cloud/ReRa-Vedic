@@ -6,6 +6,13 @@
   elsif s.visibility == 'mobile'
     assign vis = 'rv-hide-desktop'
   endif
+  assign news_is_dark = false
+  if s.bg_color != blank
+    assign news_brightness = s.bg_color | color_brightness
+    if news_brightness < 128
+      assign news_is_dark = true
+    endif
+  endif
 -%}
 {% comment %}
   Section contract.
@@ -13,7 +20,7 @@
   @example
   <!-- Add "RERA newsletter" near the bottom of the page -->
 {% endcomment %}
-<div id="rv-{{ section.id }}" class="rv-section rv-news {{ vis }}" style="{% render 'rv-section-style', s: s %}" aria-labelledby="rv-h-{{ section.id }}">
+<div id="rv-{{ section.id }}" class="rv-section rv-news{% if news_is_dark %} rv-news--dark rv-on-dark{% endif %} {{ vis }}" style="{% render 'rv-section-style', s: s %}"{% if s.heading != blank %} aria-labelledby="rv-h-{{ section.id }}"{% endif %}>
   {% render 'rv-section-decor', s: s %}
   <div class="rv-container">
     <div class="rv-news__inner">
@@ -45,27 +52,73 @@
 </div>
 
 {% stylesheet %}
-  .rv-news .rv-news__inner {
-    max-width: 1240px;
-    padding-block-end: clamp(24px, 3vw, 32px);
-    border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  .rv-news--dark {
+    border-block-start: 1px solid rgb(201 164 92 / 0.35);
+    background:
+      radial-gradient(ellipse 46% 95% at 88% 12%, rgb(201 164 92 / 0.14), transparent 68%),
+      radial-gradient(ellipse 36% 75% at 10% 30%, rgb(143 166 140 / 0.08), transparent 68%),
+      linear-gradient(180deg, color-mix(in srgb, var(--rv-bg) 90%, #2f6848) 0%, var(--rv-bg) 100%);
   }
-  .rv-news__copy { display: grid; gap: 6px; }
-  .rv-news__copy :is(.rv-lede, .rv-eyebrow) { color: var(--rv-fg); }
+  .rv-news--dark .rv-container {
+    max-width: calc(var(--page-content-width, 90rem) + var(--page-margin, 40px) * 2);
+    padding-inline: var(--page-margin, clamp(16px, 4vw, 40px));
+  }
+  .rv-news .rv-news__inner {
+    max-width: none;
+    padding-block-end: clamp(26px, 3vw, 36px);
+    border-block-end: 1px solid rgb(201 164 92 / 0.24);
+  }
+  .rv-news:not(.rv-news--dark) .rv-news__inner {
+    border-block-end-color: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .rv-news__copy { display: grid; gap: 8px; }
+  .rv-news--dark .rv-news__copy .rv-eyebrow { color: var(--rv-gold); letter-spacing: 0.2em; font-size: 12px; font-weight: 600; }
+  .rv-news__copy .rv-lede { color: var(--rv-fg); opacity: 0.86; }
+  .rv-news:not(.rv-news--dark) .rv-news__copy :is(.rv-lede, .rv-eyebrow) { color: var(--rv-fg); }
+  .rv-news__signup { width: 100%; max-width: 540px; min-width: 0; align-self: center; }
   .rv-news__signup .rv-news__form { margin: 0; }
-  .rv-news__signup .rv-news__field button { background: var(--rv-gold); color: var(--rv-brown); }
-  .rv-news__signup { width: 100%; max-width: 540px; min-width: 0; }
-  .rv-news__signup .rv-news__input { min-width: 0; }
-  .rv-news__signup .rv-news__fine { margin-block-start: 12px; opacity: .95; }
+  .rv-news--dark .rv-news__field {
+    border-color: rgb(201 164 92 / 0.36);
+    background: rgb(248 244 233 / 0.07);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .rv-news--dark .rv-news__field:focus-within {
+    border-color: var(--rv-gold);
+    box-shadow: 0 0 0 3px rgb(201 164 92 / 0.2);
+  }
+  .rv-news__signup .rv-news__input {
+    min-width: 0;
+    background: rgb(248 244 233 / 0.96);
+    color: var(--rv-brown);
+  }
+  .rv-news__signup .rv-news__input:focus-visible { outline: none; }
+  .rv-news__signup .rv-news__field button {
+    background: var(--rv-gold);
+    color: #231d15;
+    border-color: var(--rv-gold);
+    font-weight: 600;
+    padding-inline: 26px;
+    white-space: nowrap;
+  }
+  .rv-news__signup .rv-news__field button:is(:hover, :focus-visible) {
+    background: #d8b46c;
+    border-color: #d8b46c;
+    color: #1c1710;
+  }
+  .rv-news__signup .rv-news__fine { margin-block-start: 10px; opacity: 0.92; font-size: 13px; }
   @media (min-width: 990px) {
     .rv-news .rv-news__inner {
       display: grid;
-      grid-template-columns: 1fr minmax(0, .95fr);
-      gap: 5%;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: clamp(32px, 4vw, 64px);
       text-align: start;
     }
     .rv-news__signup { justify-self: end; }
-    .rv-news__signup .rv-news__fine { text-align: center; }
+    .rv-news__signup .rv-news__fine { text-align: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv-news--dark .rv-news__field { transition: none; }
   }
 {% endstylesheet %}
 

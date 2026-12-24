@@ -10,6 +10,9 @@
 
 {% capture children %}
   {% content_for 'blocks', closest.product: product %}
+  {% if product_view_context == 'collection' and product != blank %}
+    {% render 'quick-add', product: product, section_id: section.id, featured_actions: true, block: block %}
+  {% endif %}
 {% endcapture %}
 
 {% render 'product-card', children: children, product: product, product_view_context: product_view_context %}

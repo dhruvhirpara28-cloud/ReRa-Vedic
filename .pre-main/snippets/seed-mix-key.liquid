@@ -1,0 +1,10 @@
+{%- doc -%}
+  Selects the original blends only. Copies retain their own catalogue media.
+  @param {product} item - Product being rendered
+  @example
+  {% render 'seed-mix-key', item: product %}
+{%- enddoc -%}
+{%- case item.id -%}
+  {%- when 7256029233232 -%}5
+  {%- when 7193168085072 -%}7
+{%- endcase -%}

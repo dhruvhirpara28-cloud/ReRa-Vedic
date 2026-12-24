@@ -331,13 +331,21 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
+    "url": {{ request.origin | json }},
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-9373247445",
+      "email": "wecare@reravedic.com",
+      "contactType": "customer service",
+      "areaServed": "IN",
+      "availableLanguage": ["en", "gu", "hi"]
+    }
   }
 </script>
 
@@ -883,7 +891,7 @@
     }
 
     @media screen and (max-width: 749px) {
-      --header-template-columns: var(--header-mobile-bookend) var(--header-mobile-bookend) 1fr
+      --header-template-columns: 32px 36px 1fr
         var(--header-mobile-bookend) var(--header-mobile-bookend);
 
       grid-template-areas: 'leftA leftB center rightA rightB';

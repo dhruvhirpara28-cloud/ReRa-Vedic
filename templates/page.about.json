@@ -50,118 +50,10 @@
         "quote": "",
         "button_label": "",
         "bg_color": "#E4EAE1",
+        "image_preset": "two-blends",
+        "decor_show": false,
         "decor_name": "branch",
         "decor2_show": false
-      }
-    },
-    "ingredients": {
-      "type": "rv-ingredients",
-      "blocks": {
-        "i1": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "Pumpkin",
-            "text": "Flat green seeds with a mild, nutty flavour.",
-            "focal_x": 3,
-            "focal_y": 3,
-            "zoom": 340,
-            "tag": "In both mixes"
-          }
-        },
-        "i2": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "Sunflower",
-            "text": "Slender kernels with a gentle, toasty taste.",
-            "focal_x": 50,
-            "focal_y": 3,
-            "zoom": 340,
-            "tag": "In both mixes"
-          }
-        },
-        "i3": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "Chia",
-            "text": "Tiny speckled seeds that add a light crunch.",
-            "focal_x": 97,
-            "focal_y": 3,
-            "zoom": 340,
-            "tag": "In both mixes"
-          }
-        },
-        "i4": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "Flax",
-            "text": "Glossy brown seeds, also known as alsi.",
-            "focal_x": 3,
-            "focal_y": 50,
-            "zoom": 340,
-            "tag": "In both mixes"
-          }
-        },
-        "i5": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "Watermelon",
-            "text": "Small creamy kernels with a delicate bite.",
-            "focal_x": 50,
-            "focal_y": 50,
-            "zoom": 340,
-            "tag": "In both mixes"
-          }
-        },
-        "i6": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "Soybean",
-            "text": "Round roasted beans with a hearty crunch.",
-            "focal_x": 97,
-            "focal_y": 50,
-            "zoom": 340,
-            "tag": "7-in-1 only"
-          }
-        },
-        "i7": {
-          "type": "ingredient",
-          "settings": {
-            "image": "shopify://shop_images/rera-seed-portraits.png",
-            "name": "White Sesame",
-            "text": "Delicate seeds with a familiar toasted flavour.",
-            "focal_x": 3,
-            "focal_y": 97,
-            "zoom": 340,
-            "tag": "7-in-1 only"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4",
-        "i5",
-        "i6",
-        "i7"
-      ],
-      "settings": {
-        "eyebrow": "INGREDIENTS",
-        "heading": "Meet the ingredients",
-        "text": "See which ingredients the two blends share and what makes each one different.",
-        "match_product": false,
-        "pad_top": 48,
-        "pad_bottom": 48,
-        "pad_top_m": 28,
-        "pad_bottom_m": 28,
-        "decor_show": false,
-        "pattern_show": false
       }
     },
     "approach": {
@@ -182,12 +74,15 @@
     "products": {
       "type": "rv-featured",
       "settings": {
+        "columns_mobile": "1",
         "products": [
           "5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack",
           "7-in-1-super-seeds-mix"
         ],
         "collection": "seeds",
-        "bg_color": "#FFFFFF",
+        "bg_color": "#FFFEFA",
+        "decor_show": false,
+        "decor2_show": false,
         "button_link": "shopify://collections/all",
         "eyebrow": "DISCOVER",
         "heading": "Choose your blend"
@@ -198,7 +93,6 @@
     "hero",
     "story",
     "philosophy",
-    "ingredients",
     "approach",
     "products"
   ]

@@ -46,3 +46,57 @@
     <li><span aria-current="page">{{ last | escape }}</span></li>
   </ol>
 </nav>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": {{ 'templates.rv.home' | t | json }},
+        "item": {{ request.origin | append: routes.root_url | json }}
+      }
+      {%- assign crumb_pos = 2 -%}
+      {%- if template.name == 'product' and collection -%},
+        {
+          "@type": "ListItem",
+          "position": {{ crumb_pos }},
+          "name": {{ collection.title | json }},
+          "item": {{ request.origin | append: collection.url | json }}
+        }
+        {%- assign crumb_pos = 3 -%}
+      {%- elsif template.name == 'product' -%},
+        {
+          "@type": "ListItem",
+          "position": {{ crumb_pos }},
+          "name": {{ 'templates.rv.shop_all' | t | json }},
+          "item": {{ request.origin | append: routes.all_products_collection_url | json }}
+        }
+        {%- assign crumb_pos = 3 -%}
+      {%- elsif template.name == 'collection' -%},
+        {
+          "@type": "ListItem",
+          "position": {{ crumb_pos }},
+          "name": {{ 'templates.rv.collections' | t | json }},
+          "item": {{ request.origin | append: routes.collections_url | json }}
+        }
+        {%- assign crumb_pos = 3 -%}
+      {%- elsif template.name == 'article' -%},
+        {
+          "@type": "ListItem",
+          "position": {{ crumb_pos }},
+          "name": {{ blog.title | json }},
+          "item": {{ request.origin | append: blog.url | json }}
+        }
+        {%- assign crumb_pos = 3 -%}
+      {%- endif -%},
+      {
+        "@type": "ListItem",
+        "position": {{ crumb_pos }},
+        "name": {{ last | json }},
+        "item": {{ canonical_url | default: request.origin | json }}
+      }
+    ]
+  }
+</script>

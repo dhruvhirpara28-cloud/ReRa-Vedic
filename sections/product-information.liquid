@@ -191,6 +191,12 @@
 %}
 
 {% stylesheet %}
+  @media screen and (max-width: 749px) {
+    .product-information.spacing-style {
+      padding-block-start: 0;
+    }
+  }
+
   .sticky-add-to-cart__bar {
     position: fixed;
     bottom: max(20px, var(--safe-area-inset-bottom));

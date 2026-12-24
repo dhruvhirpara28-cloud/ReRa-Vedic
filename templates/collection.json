@@ -37,15 +37,15 @@
           "type": "_product-card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 10,
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "border_radius": 20,
+            "padding-block-start": 16,
+            "padding-block-end": 22,
+            "padding-inline-start": 16,
+            "padding-inline-end": 16
           },
           "blocks": {
             "card-gallery": {
@@ -55,7 +55,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 12,
+                "border_radius": 14,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -69,18 +69,18 @@
               "settings": {
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "type_preset": "rte",
                 "font": "var(--font-heading--family)",
-                "font_size": "1.125rem",
-                "line_height": "normal",
+                "font_size": "1.25rem",
+                "line_height": "tight",
                 "letter_spacing": "normal",
                 "case": "none",
-                "wrap": "pretty",
+                "wrap": "balance",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
-                "padding-block-start": 8,
+                "padding-block-start": 10,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -95,13 +95,13 @@
                 "show_tax_info": false,
                 "type_preset": "h6",
                 "width": "100%",
-                "alignment": "left",
+                "alignment": "center",
                 "font": "var(--font-body--family)",
-                "font_size": "0.9375rem",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
-                "padding-block-start": 0,
+                "padding-block-start": 2,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -118,17 +118,17 @@
       },
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "medium",
+        "product_card_size": "large",
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
         "full_width_on_mobile": false,
-        "columns_gap_horizontal": 16,
-        "columns_gap_vertical": 24,
+        "columns_gap_horizontal": 32,
+        "columns_gap_vertical": 32,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 0,
-        "padding-block-end": 64
+        "padding-block-start": 28,
+        "padding-block-end": 72
       }
     },
     "hero": {
@@ -136,63 +136,19 @@
       "settings": {
         "eyebrow": "SHOP",
         "image": "shopify://shop_images/rera-mix-7-2-1200.jpg",
-        "show_count": true,
+        "bg_preset": "collection",
+        "align": "left",
+        "show_count": false,
         "image_shape": "arch",
         "show_image": false,
-        "pad_top": 32,
-        "pad_bottom": 24,
-        "pad_top_m": 20,
-        "pad_bottom_m": 16,
-        "text": "<p>Go light and nutty with the 5-in-1 or choose the 7-in-1 for a heartier bite.</p>"
+        "decor_show": false,
+        "decor2_show": false,
+        "pad_top": 56,
+        "pad_bottom": 56,
+        "pad_top_m": 36,
+        "pad_bottom_m": 36,
+        "text": "<p>Light &amp; nutty 5-in-1 or bold &amp; hearty 7-in-1 — roasted and ready to crunch.</p>"
       }
-    },
-    "nav": {
-      "type": "rv-collection-nav",
-      "blocks": {
-        "n1": {
-          "type": "link",
-          "settings": {
-            "title": "All Products",
-            "link": "shopify://collections/all"
-          }
-        },
-        "n2": {
-          "type": "link",
-          "settings": {
-            "title": "5-in-1",
-            "link": "shopify://products/5-in-1-roasted-super-seed-mix-pumpkin-sunflower-watermelon-chia-flax-high-protein-fibre-omega-3-healthy-snack"
-          }
-        },
-        "n3": {
-          "type": "link",
-          "settings": {
-            "title": "7-in-1",
-            "link": "shopify://products/7-in-1-super-seeds-mix"
-          }
-        },
-        "n4": {
-          "type": "link",
-          "settings": {
-            "title": "Salted",
-            "link": "/collections/all?filter.v.option.flavour=Salted"
-          }
-        },
-        "n5": {
-          "type": "link",
-          "settings": {
-            "title": "Unflavoured",
-            "link": "/collections/all?filter.v.option.flavour=Unflavoured"
-          }
-        }
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
-      ],
-      "settings": {}
     },
     "seo": {
       "type": "rv-rich-text",
@@ -205,7 +161,6 @@
   },
   "order": [
     "hero",
-    "nav",
     "main",
     "seo"
   ]

@@ -81,16 +81,25 @@
         {% endif %}
       "
     >
-      <button
-        class="button close-button menu-drawer__close-button focus-inset"
-        type="button"
-        aria-label="{{ 'actions.close' | t }}"
-        on:click="/close"
-      >
-        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-close-menu.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      <div class="rv-mdrawer__head">
+        <a class="rv-mdrawer__brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+          {%- if settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '120px', class: 'rv-mdrawer__logo', loading: 'lazy', alt: shop.name }}
+          {%- else -%}
+            <span>{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        <button
+          class="button close-button menu-drawer__close-button focus-inset"
+          type="button"
+          aria-label="{{ 'actions.close' | t }}"
+          on:click="/close"
+        >
+          <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+            {{- 'icon-close-menu.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
       <nav
         class="menu-drawer__navigation"
         style="
@@ -727,6 +736,41 @@
         {%- endif -%}
       </div>
 
+      {% if data_header_drawer_type == 'mobile-drawer' %}
+        <div class="rv-mdrawer__foot menu-drawer__animated-element" style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 2 }};">
+          <a class="rv-mdrawer__cta" href="{{ routes.all_products_collection_url }}">
+            <span>Shop Seed Mixes</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </a>
+          <ul class="rv-mdrawer__trust" role="list">
+            <li>
+              <span class="rv-mdrawer__trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor" focusable="false">{% render 'icon', icon: 'truck' %}</svg>
+              </span>
+              <strong>Free Shipping</strong>
+            </li>
+            <li>
+              <span class="rv-mdrawer__trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor" focusable="false">{% render 'icon', icon: 'box' %}</svg>
+              </span>
+              <strong>Cash on Delivery</strong>
+            </li>
+            <li>
+              <span class="rv-mdrawer__trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor" focusable="false">{% render 'icon', icon: 'return' %}</svg>
+              </span>
+              <strong>30-Day Help</strong>
+            </li>
+          </ul>
+          <div class="rv-mdrawer__contact">
+            <a href="tel:+919373247445">+91 9373247445</a>
+            <span aria-hidden="true">|</span>
+            <a href="mailto:wecare@reravedic.com">wecare@reravedic.com</a>
+          </div>
+          <p class="rv-mdrawer__hours">Mon–Sat · 10 AM to 6 PM (IST)</p>
+        </div>
+      {% endif %}
+
       {% liquid
         if block_settings.menu_style == 'featured_collections'
           assign top_level_featured_collections = linklist.links | where: 'type', 'collection_link'
@@ -805,13 +849,15 @@
   .menu-drawer-container .header__icon--summary {
     color: var(--color-foreground);
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: var(--padding-lg);
+    padding-block: var(--padding-lg);
+    padding-inline: 0;
   }
 
   .header__icon--summary .header-drawer-icon {
-    margin: auto;
+    margin-block: auto;
+    margin-inline: 0;
     width: var(--icon-size-xs);
     height: var(--icon-size-xs);
   }
@@ -1493,5 +1539,267 @@
 
   .drawer-localization .language-selector .svg-wrapper.icon-caret svg {
     transform: none;
+  }
+
+  /* ---------- ReRa Vedic Mobile Menu Drawer ---------- */
+  .menu-drawer {
+    background-color: var(--rv-ivory, #f8f4e9);
+    border-inline-end: 1px solid rgb(201 164 92 / 0.35);
+  }
+
+  .rv-mdrawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 15px;
+    background: linear-gradient(135deg, #173f2b 0%, #234d35 100%);
+    border-block-end: 2px solid rgb(201 164 92 / 0.55);
+    flex-shrink: 0;
+  }
+
+  .rv-mdrawer__brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--rv-ivory, #f8f4e9);
+    font-family: var(--font-heading--family);
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+
+  .rv-mdrawer__logo {
+    display: block;
+    width: auto;
+    height: 36px;
+    max-width: 132px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .rv-mdrawer__head .menu-drawer__close-button {
+    position: static;
+    margin: 0;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: var(--rv-btn-radius, 6px);
+    border: 1px solid rgb(201 164 92 / 0.45);
+    background: rgb(255 255 255 / 0.08);
+    color: var(--rv-ivory, #f8f4e9);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .rv-mdrawer__head .menu-drawer__close-button:is(:hover, :focus-visible) {
+    background: var(--rv-gold, #c9a45c);
+    color: #231d15;
+  }
+
+  .menu-drawer__navigation {
+    padding: 12px 0;
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu {
+    padding-inline: 15px;
+  }
+
+  .menu-drawer__menu--childlist {
+    padding-inline: 8px 0;
+  }
+
+  .menu-drawer__list-item--divider {
+    border-block-end: 1px solid rgb(201 164 92 / 0.22);
+    padding-block: 4px;
+  }
+
+  .menu-drawer__list-item--divider:last-child {
+    border-block-end: 0;
+  }
+
+  .menu-drawer__menu-item--mainlist {
+    color: var(--rv-green-deep, #173f2b);
+    font-family: var(--font-heading--family);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    min-height: 48px;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: var(--rv-btn-radius, 6px);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .menu-drawer__list-item--divider .menu-drawer__menu-item--mainlist > .svg-wrapper.icon-plus,
+  .menu-drawer__menu-item--mainlist > .svg-wrapper.icon-plus {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: var(--rv-green-deep, #173f2b);
+  }
+
+  .menu-drawer__list-item--divider .menu-drawer__menu-item--mainlist > .svg-wrapper.icon-plus svg,
+  .menu-drawer__menu-item--mainlist > .svg-wrapper.icon-plus svg {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    display: block;
+    overflow: visible;
+    transition: transform 200ms ease;
+  }
+
+  .menu-drawer__list-item--deep details[open] > .menu-drawer__menu-item--mainlist .icon-plus svg {
+    transform: none;
+  }
+
+  .menu-drawer__menu-item--mainlist:hover,
+  .menu-drawer__menu-item--mainlist:focus-visible {
+    color: var(--rv-green, #234d35);
+    background: transparent;
+  }
+
+  .menu-drawer__menu-item--mainlist[aria-current='page'] {
+    color: var(--rv-green, #234d35);
+    font-weight: 700;
+    background: transparent;
+  }
+
+  .menu-drawer__menu-item--mainlist[aria-current='page'] .menu-drawer__menu-item-text {
+    text-decoration: underline;
+    text-decoration-color: var(--rv-gold, #c9a45c);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  /* High-converting bottom action dock */
+  .rv-mdrawer__foot {
+    margin-block-start: auto;
+    padding: 18px 15px 20px;
+    background: linear-gradient(180deg, #f3ecdd 0%, #ebe2ce 100%);
+    border-block-start: 1px solid rgb(201 164 92 / 0.42);
+    display: grid;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .rv-mdrawer__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: var(--rv-btn-radius, 6px);
+    background: linear-gradient(135deg, #173f2b 0%, #234d35 100%);
+    border: 1px solid rgb(201 164 92 / 0.55);
+    color: var(--rv-ivory, #f8f4e9);
+    font-family: var(--font-body--family);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: 0 10px 22px -14px rgb(23 63 43 / 0.65);
+    transition: filter 160ms ease, transform 160ms ease;
+  }
+
+  .rv-mdrawer__cta:hover,
+  .rv-mdrawer__cta:focus-visible {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .rv-mdrawer__trust {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 2px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rv-mdrawer__trust li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 6px;
+    padding-inline: 2px;
+    line-height: 1.25;
+  }
+
+  .rv-mdrawer__trust-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.85);
+    border: 1px solid rgb(201 164 92 / 0.5);
+    color: var(--rv-green-deep, #173f2b);
+  }
+
+  .rv-mdrawer__trust-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .rv-mdrawer__trust strong {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rv-green-deep, #173f2b);
+    text-wrap: balance;
+  }
+
+  .rv-mdrawer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: rgb(201 164 92 / 0.85);
+    padding-block-start: 2px;
+  }
+
+  .rv-mdrawer__contact a {
+    color: var(--rv-green-deep, #173f2b);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .rv-mdrawer__contact a:hover,
+  .rv-mdrawer__contact a:focus-visible {
+    text-decoration: underline;
+    color: var(--rv-green, #234d35);
+  }
+
+  .rv-mdrawer__hours {
+    margin: -8px 0 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--rv-brown-soft, #4b4237);
+    opacity: 0.92;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv-mdrawer__head .menu-drawer__close-button,
+    .menu-drawer__menu-item--mainlist,
+    .rv-mdrawer__cta {
+      transition: none;
+    }
+    .rv-mdrawer__cta:is(:hover, :focus-visible) {
+      transform: none;
+    }
   }
 {% endstylesheet %}

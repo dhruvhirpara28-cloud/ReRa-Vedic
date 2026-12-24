@@ -14,11 +14,41 @@
       "settings": {
         "eyebrow": "HELP CENTRE",
         "heading": "Frequently Asked Questions",
-        "text": "<p>Explore answers about our seed mixes, orders and delivery. Have another question? We’re happy to help.</p>",
-        "align": "center",
+        "text": "<p>Quick answers about our roasted seed mixes, individual seeds, mukhwas, Cash on Delivery, free shipping and returns.</p>",
+        "align": "left",
+        "bg_preset": "collection",
         "show_image": false,
-        "button_label": "Contact Support",
+        "decor_show": false,
+        "decor2_show": false,
+        "pad_top": 52,
+        "pad_bottom": 52,
+        "pad_top_m": 32,
+        "pad_bottom_m": 32,
+        "button_label": "",
         "button_link": "/pages/contact"
+      }
+    },
+    "nav": {
+      "type": "rv-collection-nav",
+      "blocks": {
+        "n1": { "type": "link", "settings": { "title": "Products", "link": "#products-ingredients" } },
+        "n2": { "type": "link", "settings": { "title": "Flavours & Sizes", "link": "#flavours-pack-sizes" } },
+        "n3": { "type": "link", "settings": { "title": "Storage", "link": "#storage-usage" } },
+        "n5": { "type": "link", "settings": { "title": "Payments", "link": "#orders-payments" } },
+        "n6": { "type": "link", "settings": { "title": "Shipping", "link": "#shipping-delivery" } },
+        "n7": { "type": "link", "settings": { "title": "Returns", "link": "#returns-refunds" } }
+      },
+      "block_order": ["n1", "n2", "n3", "n5", "n6", "n7"],
+      "settings": {
+        "label": "FAQ topics",
+        "align": "center",
+        "bg_color": "#F8F4E9",
+        "decor_show": false,
+        "decor2_show": false,
+        "pad_top": 24,
+        "pad_bottom": 8,
+        "pad_top_m": 16,
+        "pad_bottom_m": 4
       }
     },
     "f1": {
@@ -41,29 +71,37 @@
         "q0": {
           "type": "question",
           "settings": {
-            "question": "What is the difference between the 5-in-1 and 7-in-1 mixes?",
-            "answer": "<p>The 5-in-1 mix has pumpkin, sunflower, watermelon, chia and flax seeds. The 7-in-1 mix has the same five seeds, plus soybean and white sesame.</p>"
+            "question": "What types of products does ReRa Vedic offer?",
+            "answer": "<p>ReRa Vedic offers roasted seed mixes (including our 5-in-1 and 7-in-1 blends), individual roasted seeds and mukhwas. Browse our store to see currently available varieties and packs.</p>"
           }
         },
         "q1": {
           "type": "question",
           "settings": {
-            "question": "Are the seeds roasted?",
-            "answer": "<p>Yes. Both mixes are roasted seed mixes, ready to eat straight from the pack.</p>"
+            "question": "What is the difference between the 5-in-1 and 7-in-1 mixes?",
+            "answer": "<p>The 5-in-1 mix has pumpkin, sunflower, watermelon, chia and flax seeds. The 7-in-1 mix has the same five seeds, plus soybean and white sesame.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
+            "question": "Are the seeds roasted?",
+            "answer": "<p>Yes. Our roasted seed mixes are roasted and ready to eat straight from the pack. For individual seeds and mukhwas, check the preparation details on each product page.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
             "question": "Where can I see the full ingredient list?",
-            "answer": "<p>Each product page lists its ingredients, and the full list is printed on every pack.</p>"
+            "answer": "<p>Every product page lists its ingredients — whether it is a seed mix, individual seed or mukhwas — and the full list is also printed on each pack.</p>"
           }
         }
       },
       "block_order": [
         "q0",
         "q1",
-        "q2"
+        "q2",
+        "q3"
       ]
     },
     "f2": {
@@ -87,14 +125,14 @@
           "type": "question",
           "settings": {
             "question": "Which flavours are available?",
-            "answer": "<p>Both mixes come in Salted and Unflavoured. Choose your flavour on the product page.</p>"
+            "answer": "<p>Our 5-in-1 and 7-in-1 seed mixes come in Salted and Unflavoured. For individual seeds and mukhwas, available flavours and styles are shown on each product page.</p>"
           }
         },
         "q1": {
           "type": "question",
           "settings": {
             "question": "Which pack sizes can I buy?",
-            "answer": "<p>The 5-in-1 comes in 250 g and 500 g packs. Choose 200 g or 250 g for the 7-in-1. Availability varies by flavour.</p>"
+            "answer": "<p>The 5-in-1 mix comes in 250 g and 500 g packs, and the 7-in-1 comes in 200 g and 250 g packs. Pack sizes for individual seeds and mukhwas vary by product — select your option on the product page.</p>"
           }
         }
       },
@@ -124,51 +162,14 @@
           "type": "question",
           "settings": {
             "question": "How should I store the seeds?",
-            "answer": "<p>Reseal the pouch after each use and store it in a cool, dry place. Follow the storage instructions and best-before date on your pack.</p>"
+            "answer": "<p>Reseal the pouch after each use and store it in a cool, dry place to keep roasted seeds and mukhwas crisp. Follow the storage instructions and best-before date on your pack.</p>"
           }
         },
         "q1": {
           "type": "question",
           "settings": {
             "question": "How can I enjoy them?",
-            "answer": "<p>Enjoy a handful on its own, or sprinkle 1 to 2 tablespoons over oats, yoghurt, curd, fruit, salads, soups, roti, sabzi or khichdi.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q0",
-        "q1"
-      ]
-    },
-    "f4": {
-      "type": "rv-faq",
-      "settings": {
-        "anchor": "allergen-information",
-        "eyebrow": "04",
-        "heading": "Allergen Information",
-        "text": "",
-        "button_label": "",
-        "open_first": false,
-        "bg_color": "#FFFFFF",
-        "pad_top": 36,
-        "pad_bottom": 36,
-        "decor_show": false,
-        "pad_top_m": 24,
-        "pad_bottom_m": 24
-      },
-      "blocks": {
-        "q0": {
-          "type": "question",
-          "settings": {
-            "question": "Do the mixes contain allergens?",
-            "answer": "<p>The 7-in-1 mix contains soybean and sesame. Please always check the pack label for full allergen information before eating.</p>"
-          }
-        },
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "What is in the 5-in-1 mix?",
-            "answer": "<p>Pumpkin, sunflower, watermelon, chia and flax seeds. Please check the pack label for full allergen information.</p>"
+            "answer": "<p>Enjoy a handful of roasted seeds on its own, or sprinkle 1 to 2 tablespoons over oats, yoghurt, curd, fruit, salads, soups, roti, sabzi or khichdi. Mukhwas can be enjoyed after meals as a refreshing bite.</p>"
           }
         }
       },
@@ -181,12 +182,12 @@
       "type": "rv-faq",
       "settings": {
         "anchor": "orders-payments",
-        "eyebrow": "05",
+        "eyebrow": "04",
         "heading": "Orders & Payments",
         "text": "",
         "button_label": "",
         "open_first": false,
-        "bg_color": "#F8F4E9",
+        "bg_color": "#FFFFFF",
         "pad_top": 36,
         "pad_bottom": 36,
         "decor_show": false,
@@ -205,7 +206,7 @@
           "type": "question",
           "settings": {
             "question": "Which payment methods can I use?",
-            "answer": "<p>All available payment methods are shown at checkout. Payments are processed securely.</p>"
+            "answer": "<p>Cash on Delivery (COD) is available on all orders across India. All other available payment methods are shown securely at checkout.</p>"
           }
         }
       },
@@ -218,12 +219,12 @@
       "type": "rv-faq",
       "settings": {
         "anchor": "shipping-delivery",
-        "eyebrow": "06",
+        "eyebrow": "05",
         "heading": "Shipping & Delivery",
         "text": "",
         "button_label": "",
         "open_first": false,
-        "bg_color": "#FFFFFF",
+        "bg_color": "#F8F4E9",
         "pad_top": 36,
         "pad_bottom": 36,
         "decor_show": false,
@@ -235,7 +236,7 @@
           "type": "question",
           "settings": {
             "question": "Do you deliver to my area?",
-            "answer": "<p>Enter your delivery address at checkout to see available shipping options and costs before you pay. If no options appear, contact us with your country and postal code.</p>"
+            "answer": "<p>Yes — we offer <strong>Free Shipping across India</strong> on all orders. Enter your delivery address and postal code at checkout to confirm serviceability before you pay.</p>"
           }
         },
         "q1": {
@@ -255,12 +256,12 @@
       "type": "rv-faq",
       "settings": {
         "anchor": "returns-refunds",
-        "eyebrow": "07",
+        "eyebrow": "06",
         "heading": "Returns & Refunds",
         "text": "",
         "button_label": "Contact Support",
         "open_first": false,
-        "bg_color": "#F8F4E9",
+        "bg_color": "#FFFFFF",
         "pad_top": 36,
         "pad_bottom": 36,
         "decor_show": false,
@@ -272,7 +273,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return or get a refund on my order?",
-            "answer": "<p>If there is a problem with your order, please <a href=\"/pages/contact\">contact us</a> with your order number and we will help.</p>"
+            "answer": "<p>Received a wrong, damaged or stale/spoiled pack? Contact us within 30 days with your order number through our <a href=\"/pages/contact\">contact page</a> (Mon–Sat, 10 AM to 6 PM IST) or email <a href=\"mailto:wecare@reravedic.com\">wecare@reravedic.com</a> and we will help make it right.</p>"
           }
         }
       },
@@ -283,10 +284,10 @@
   },
   "order": [
     "hero",
+    "nav",
     "f1",
     "f2",
     "f3",
-    "f4",
     "f5",
     "f6",
     "f7"
