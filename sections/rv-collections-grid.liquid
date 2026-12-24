@@ -45,7 +45,7 @@
             <div class="rv-cgrid__media">
               {%- assign img = c.featured_image | default: c.products.first.featured_media -%}
               {%- if img != blank -%}
-                {{ img | image_url: width: 700 | image_tag: widths: '300, 450, 600, 700', sizes: '(min-width: 990px) 22vw, 45vw', loading: 'lazy', alt: '' }}
+                {{ img | image_url: width: 700 | image_tag: widths: '300, 450, 600, 700', sizes: '(min-width: 990px) 320px, (max-width: 400px) 78vw, 320px', loading: 'lazy', alt: '' }}
               {%- else -%}
                 {{ 'collection-1' | placeholder_svg_tag }}
               {%- endif -%}
@@ -59,6 +59,15 @@
     </ul>
   </div>
 </div>
+
+{% stylesheet %}
+  .rv-cgrid .rv-grid > li:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 360px);
+  }
+  .rv-cgrid .rv-grid > li:only-child .rv-cgrid__media { aspect-ratio: 1; }
+{% endstylesheet %}
 
 {% schema %}
 {

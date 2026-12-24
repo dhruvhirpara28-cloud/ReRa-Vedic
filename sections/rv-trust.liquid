@@ -9,7 +9,7 @@
 -%}
 {% comment %}
   Section contract.
-  Trust strip: up to four icon + label items. Four columns on desktop, two by two on mobile.
+  Trust strip: up to four icon + label items. Native slider with three badges on desktop and one on mobile.
   @example
   <!-- Add "RERA trust strip" and add an item block per verified claim -->
 {% endcomment %}
@@ -17,11 +17,14 @@
   {% render 'rv-section-decor', s: s %}
   <div class="rv-container">
     {%- if s.heading != blank -%}<h2 class="rv-sr">{{ s.heading | escape }}</h2>{%- endif -%}
-    <ul class="rv-trust__list" role="list">
+    {%- capture slides -%}
       {%- for block in section.blocks -%}
-        <li class="rv-trust__item" {{ block.shopify_attributes }}>
+        {%- capture badge -%}
+        <div class="rv-trust__item" {{ block.shopify_attributes }}>
           <span class="rv-trust__icon" aria-hidden="true">
             {%- case block.settings.icon -%}
+              {%- when 'truck', 'lock', 'return', 'check_box' -%}
+                <svg viewBox="0 0 20 20" fill="currentColor">{% render 'icon', icon: block.settings.icon %}</svg>
               {%- when 'roast' -%}
                 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h20a10 10 0 0 1-20 0z"/><path d="M4 18h24"/><path d="M12 13c-1.5-2 1.5-3 0-5M16 13c-1.5-2 1.5-3 0-5M20 13c-1.5-2 1.5-3 0-5"/></svg>
               {%- when 'bowl' -%}
@@ -38,11 +41,124 @@
             <p class="rv-trust__label">{{ block.settings.title | escape }}</p>
             {%- if block.settings.text != blank -%}<p class="rv-trust__sub">{{ block.settings.text | escape }}</p>{%- endif -%}
           </div>
-        </li>
+        </div>
+        {%- endcapture -%}
+        {% render 'slideshow-slide', children: badge, index: forloop.index0 %}
       {%- endfor -%}
-    </ul>
+    {%- endcapture -%}
+    {% if section.blocks.size > 0 %}
+      {% capture playback %}
+        {% if section.blocks.size > 1 %}
+          <button type="button" class="rv-trust__pause" aria-label="{{ 'accessibility.slideshow_pause' | t }}" on:click="/pause">
+            {{ 'icon-pause.svg' | inline_asset_content }}
+          </button>
+          <button type="button" class="rv-trust__play" aria-label="{{ 'accessibility.slideshow_play' | t }}" on:click="/play">
+            {{ 'icon-play.svg' | inline_asset_content }}
+          </button>
+        {% endif %}
+      {% endcapture %}
+      {% render 'slideshow',
+        class: 'rv-trust__slider',
+        attributes: 'data-mobile-loop="4"',
+        controls: playback,
+        slides: slides,
+        slide_count: section.blocks.size,
+        show_arrows: true,
+        icon_style: 'chevron',
+        infinite: false,
+        auto_hide_controls: true
+      %}
+    {% endif %}
   </div>
 </div>
+
+{% stylesheet %}
+  /* ---------- Trust strip ---------- */
+  .rv-trust .rv-container { container: trust-strip / inline-size; padding-inline: clamp(12px, 2vw, 32px); }
+  .rv-trust__slider slideshow-container { position: relative; display: block; background: transparent; }
+  .rv-trust__slider slideshow-arrows[position="center"] { mix-blend-mode: normal; align-items: center; }
+  .rv-trust__slider slideshow-arrows .slideshow-control { display: grid; place-items: center; min-height: 44px; opacity: 1; color: var(--rv-green); }
+  .rv-trust__slider slideshow-arrows .slideshow-control:disabled { opacity: .55; }
+  .rv-trust__slider .slideshow-control .svg-wrapper {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rv-green);
+    color: var(--rv-ivory);
+    display: grid;
+    place-items: center;
+  }
+  .rv-trust__slider .slideshow-control .svg-wrapper svg { width: 16px; height: 16px; }
+  .rv-trust__slider slideshow-slide { scroll-snap-align: start; }
+  .rv-trust__slider :is(.rv-trust__pause, .rv-trust__play) {
+    display: none;
+    align-self: center;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    color: var(--rv-green);
+    width: 44px;
+    height: 28px;
+    cursor: pointer;
+  }
+  .rv-trust__slider :is(.rv-trust__pause, .rv-trust__play) svg { width: 14px; height: 14px; }
+  .rv-trust__slider[autoplay]:not([paused]) .rv-trust__pause,
+  .rv-trust__slider[autoplay][paused] .rv-trust__play { display: grid; }
+  .rv-trust__item {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+    padding-block: 4px;
+  }
+  .rv-trust__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    aspect-ratio: 1;
+    border: 1px solid var(--rv-gold);
+    border-radius: 50%;
+    color: var(--rv-green);
+    background: transparent;
+  }
+  .rv-trust__icon svg { width: 25px; height: 25px; }
+  .rv-trust__label { font-family: var(--font-heading--family); font-size: 16px; line-height: 1.3; margin: 0; }
+  .rv-trust__sub { font-size: 13px; line-height: 1.45; margin: 3px 0 0; }
+  @media (max-width: 749px) {
+    .rv-trust .rv-container { padding-inline: 0; }
+  }
+  @container trust-strip (width < 800px) {
+    .rv-trust__slider slideshow-slides { width: calc(100% - 88px); margin-inline: auto; }
+    .rv-trust__slider slideshow-arrows .slideshow-control { width: 44px; padding: 0; }
+    .rv-trust__slider .slideshow-control .svg-wrapper { width: 28px; height: 28px; }
+    .rv-trust__item { height: 100%; gap: 8px; padding-block: 2px; }
+    .rv-trust__icon { width: 36px; }
+    .rv-trust__icon svg { width: 21px; height: 21px; }
+    .rv-trust__label { font-size: clamp(14px, 4cqi, 16px); }
+    .rv-trust__sub { font-size: clamp(12px, 3cqi, 13px); margin-block-start: 2px; }
+  }
+  @container trust-strip (width < 390px) {
+    .rv-trust__icon { width: 28px; }
+    .rv-trust__item { gap: 5px; }
+  }
+  @container trust-strip (960px <= width < 1100px) {
+    .rv-trust__item { flex-direction: column; text-align: center; gap: 6px; }
+  }
+  @container trust-strip (width >= 800px) {
+    .rv-trust__slider slideshow-slides { width: calc(100% - 96px); margin-inline: auto; }
+    .rv-trust__slider:has(slideshow-slide + slideshow-slide) { --slide-width: 50%; }
+    .rv-trust__slider slideshow-slide + slideshow-slide {
+      border-inline-start: 1px solid color-mix(in srgb, var(--rv-gold) 55%, transparent);
+    }
+  }
+  @container trust-strip (width >= 960px) {
+    .rv-trust__slider:has(slideshow-slide:nth-child(3)) { --slide-width: calc(100% / 3); }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -355,6 +471,10 @@
           "id": "icon",
           "label": "Icon",
           "options": [
+            {"value": "truck", "label": "t:options.truck"},
+            {"value": "lock", "label": "t:options.lock"},
+            {"value": "return", "label": "t:options.return"},
+            {"value": "check_box", "label": "t:options.check_box"},
             {
               "value": "leaf",
               "label": "Leaf"

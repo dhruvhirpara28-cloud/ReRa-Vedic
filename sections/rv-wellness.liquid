@@ -17,26 +17,27 @@
           {% if s.text != blank %}<p class="rv-lede">{{ s.text | escape }}</p>{% endif %}
         </div>
       {% endif %}
-      <div class="rv-wellness__panels">
+      {% capture slides %}
         {% for block in section.blocks %}
           {% assign b = block.settings %}
+          {% capture panel %}
           <div class="rv-wellness__panel" {{ block.shopify_attributes }}>
             {% if b.image != blank or b.portrait != 'none' and b.portrait != blank %}
               <div class="rv-wellness__portrait">
               {% if b.image == blank %}
-                {% assign portrait = 'rv-portrait-' | append: b.portrait | append: '.jpg' %}
-                <img src="{{ portrait | asset_url }}" width="480" height="480" loading="lazy" alt="">
+                {% assign portrait = 'rv-breakfast-' | append: b.portrait | append: '.jpg' %}
+                <img src="{{ portrait | asset_url }}" width="1086" height="1448" loading="lazy" alt="">
               {% else %}
               {% liquid
                 # Only the two supplied posters need their embedded copy cropped out.
                 assign filename = b.image.src | split: '?' | first | split: '/' | last
                 case filename
                   when 'rv-wellness-women.jpg'
-                    echo b.image | image_url: crop: 'region', crop_left: 1640, crop_top: 210, crop_width: 736, crop_height: 1104, width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 150px, (min-width: 560px) 32vw, 150px', loading: 'lazy', alt: ''
+                    echo b.image | image_url: crop: 'region', crop_left: 1640, crop_top: 210, crop_width: 736, crop_height: 1104, width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
                   when 'rv-wellness-men.jpg'
-                    echo b.image | image_url: crop: 'region', crop_left: 350, crop_top: 0, crop_width: 920, crop_height: 1380, width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 150px, (min-width: 560px) 32vw, 150px', loading: 'lazy', alt: ''
+                    echo b.image | image_url: crop: 'region', crop_left: 350, crop_top: 0, crop_width: 920, crop_height: 1380, width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
                   else
-                    echo b.image | image_url: width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 150px, (min-width: 560px) 32vw, 150px', loading: 'lazy', alt: ''
+                    echo b.image | image_url: width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
                 endcase
               %}
               {% endif %}
@@ -66,8 +67,16 @@
               </ul>
             </div>
           </div>
+          {% endcapture %}
+          {% render 'slideshow-slide', children: panel, index: forloop.index0, slide_id: block.id %}
         {% endfor %}
-      </div>
+      {% endcapture %}
+      {% if section.blocks.size > 1 %}
+        {% capture navigation %}
+          {% render 'slideshow-arrows', icon_style: 'arrow', icon_shape: 'circle' %}
+        {% endcapture %}
+      {% endif %}
+      {% render 'slideshow', class: 'rv-wellness__slider', slides: slides, slide_count: section.blocks.size, controls: navigation, infinite: false %}
     </div>
   </div>
 {% endif %}
@@ -78,32 +87,46 @@
     --rv-fg: var(--rv-green-deep);
     padding-block: clamp(32px, 4vw, 60px);
   }
-  .rv-wellness .rv-container { container: wellness / inline-size; }
-  .rv-wellness__panels { display: grid; gap: 24px; }
+  .rv-wellness .rv-container { container: wellness / inline-size; max-width: min(1140px, var(--rv-section-max)); }
+  .rv-wellness__slider { display: flex; flex-direction: column; }
+  .rv-wellness__slider slideshow-container { width: 100%; background: transparent; }
+  .rv-wellness__slider slideshow-arrows[position="center"] {
+    position: static;
+    justify-content: center;
+    gap: 14px;
+    margin-block-start: 18px;
+    mix-blend-mode: normal;
+  }
+  .rv-wellness__slider slideshow-arrows .slideshow-control {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--rv-green);
+    color: var(--rv-ivory);
+    opacity: 1;
+    border-radius: 50%;
+  }
+  .rv-wellness__slider slideshow-arrows .slideshow-control:disabled { opacity: .45; }
+  .rv-wellness__slider slideshow-slide { display: grid; content-visibility: visible; }
   .rv-wellness__panel {
     display: grid;
-    align-items: center;
-    gap: 20px;
-    padding: clamp(16px, 2vw, 30px);
-    border-radius: var(--rv-card-radius);
-    background: linear-gradient(135deg, var(--rv-sage-tint), var(--rv-white));
+    grid-template-rows: auto 1fr;
+    background: var(--rv-white);
     border: 1px solid var(--rv-sand);
+    border-radius: var(--rv-card-radius);
+    overflow: hidden;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .rv-wellness__panel:nth-child(even) { background: linear-gradient(135deg, var(--rv-sand), var(--rv-white)); }
-  .rv-wellness__portrait {
-    width: min(150px, 100%);
-    margin-inline: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    overflow: hidden;
-    outline: 1px solid var(--rv-gold);
-    outline-offset: 4px;
+  .rv-wellness__portrait { position: relative; aspect-ratio: 3 / 4; max-height: 590px; width: 100%; }
+  .rv-wellness__portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
+  .rv-wellness__body { min-width: 0; padding: clamp(18px, 3cqi, 36px); align-self: center; }
+  .rv-wellness__body .rv-h3 { font-size: clamp(27px, 3.4cqi, 38px); }
+  @container wellness (width >= 680px) {
+    .rv-wellness__panel:has(.rv-wellness__portrait) { grid-template-columns: 43% minmax(0, 1fr); grid-template-rows: auto; }
+    .rv-wellness__portrait { aspect-ratio: auto; max-height: none; min-height: 48cqi; }
   }
-  .rv-wellness__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
-  .rv-wellness__body { min-width: 0; }
-  .rv-wellness__body .rv-h3 { text-align: center; font-size: clamp(24px, 2.1vw, 32px); }
   .rv-wellness__body ul { list-style: none; padding: 0; margin: 16px 0 0; }
   .rv-wellness__body li {
     display: grid;
@@ -116,11 +139,6 @@
   .rv-wellness__body li + li { padding-block-start: 12px; margin-block-start: 12px; border-block-start: 1px solid var(--rv-sand); }
   .rv-wellness__body svg { box-sizing: border-box; padding: 7px; background: var(--rv-ivory); color: var(--rv-green-deep); border: 1px solid var(--rv-green); border-radius: 50%; }
   .rv-wellness__body p { font-size: 14px; margin: 3px 0 0; color: var(--rv-brown-soft); }
-  @container wellness (width >= 510px) {
-    .rv-wellness__panel:has(.rv-wellness__portrait) { grid-template-columns: 35% minmax(0, 1fr); }
-    .rv-wellness__portrait { width: 100%; max-width: 260px; aspect-ratio: 2 / 3; border-radius: 50% 50% var(--rv-card-radius) var(--rv-card-radius) / 33% 33% var(--rv-card-radius) var(--rv-card-radius); }
-    .rv-wellness__body .rv-h3 { text-align: start; }
-  }
   .rv-wellness__body .rv-wellness__note {
     padding: 12px;
     margin-block-start: 14px;
@@ -128,17 +146,6 @@
     border-inline-start: 3px solid var(--rv-gold);
     color: var(--rv-green-deep);
     line-height: 1.5;
-  }
-  @container wellness (width >= 960px) {
-    .rv-wellness__panels { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-    .rv-wellness__panels .rv-wellness__panel {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
-      align-items: start;
-      padding: 24px 18px;
-    }
-    .rv-wellness__portrait { width: 150px; aspect-ratio: 1; border-radius: 50%; }
-    .rv-wellness__body .rv-h3 { text-align: center; }
   }
 {% endstylesheet %}
 

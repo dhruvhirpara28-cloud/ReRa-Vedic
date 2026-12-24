@@ -31,9 +31,11 @@
         "button_label": "",
         "open_first": false,
         "bg_color": "#F8F4E9",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {
@@ -74,9 +76,11 @@
         "button_label": "",
         "open_first": false,
         "bg_color": "#FFFFFF",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {
@@ -90,7 +94,7 @@
           "type": "question",
           "settings": {
             "question": "Which pack sizes can I buy?",
-            "answer": "<p>Choose a flavour on the product page to see available sizes and current prices for that blend.</p>"
+            "answer": "<p>The 5-in-1 comes in 250 g and 500 g packs. Choose 200 g or 250 g for the 7-in-1. Availability varies by flavour.</p>"
           }
         }
       },
@@ -109,9 +113,11 @@
         "button_label": "",
         "open_first": false,
         "bg_color": "#F8F4E9",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {
@@ -144,9 +150,11 @@
         "button_label": "",
         "open_first": false,
         "bg_color": "#FFFFFF",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {
@@ -179,9 +187,11 @@
         "button_label": "",
         "open_first": false,
         "bg_color": "#F8F4E9",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {
@@ -214,9 +224,11 @@
         "button_label": "",
         "open_first": false,
         "bg_color": "#FFFFFF",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {
@@ -249,9 +261,11 @@
         "button_label": "Contact Support",
         "open_first": false,
         "bg_color": "#F8F4E9",
-        "pad_top": 56,
-        "pad_bottom": 56,
-        "decor_show": false
+        "pad_top": 36,
+        "pad_bottom": 36,
+        "decor_show": false,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24
       },
       "blocks": {
         "q0": {

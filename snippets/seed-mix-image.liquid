@@ -13,10 +13,31 @@
   {% render 'seed-mix-image', mix: '5', position: 1, alt: product.title %}
 {%- enddoc -%}
 {% liquid
+  if mix contains '-gallery'
+    assign mix = mix | remove: '-gallery'
+    case position
+      when 3
+        assign graphic = 'rv-recipe-' | append: mix | append: '.svg'
+        assign description = 'Ingredient weights and percentages in a 250 g pack'
+      when 4
+        assign graphic = 'rv-facts-' | append: mix | append: '.svg'
+        assign description = 'Full nutrition facts per 100 g and daily allowances'
+      else
+        if position > 4
+          assign position = position | minus: 2
+        endif
+    endcase
+  endif
   assign base = 'rera-mix-' | append: mix | append: '-' | append: position
   assign filename = base | append: '-1200.jpg'
   assign photo = images[filename]
-  if photo != blank
+  if graphic != blank
+    assign photo = nil
+    assign large = graphic | asset_url
+    if alt != blank
+      assign alt = alt | append: ' — ' | append: description
+    endif
+  elsif photo != blank
     assign small = photo | image_url: width: 240
     assign medium = photo | image_url: width: 640
     assign large = photo | image_url: width: 1200

@@ -34,7 +34,7 @@
               {{ b.product.featured_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
             {% endif %}
             <span>{{ b.title | default: b.product.title | escape }}</span>
-            <u>{{ 'rera.view_product' | t }}</u>
+            <u>{{ 'rera.shop' | t }}</u>
           </a>
         </figcaption>
       {% endif %}
@@ -53,8 +53,8 @@
           {% if s.text != blank %}<p class="rv-lede">{{ s.text | escape }}</p>{% endif %}
           {% if count > 1 %}
             <div ref="controls" class="rv-voices__buttons" hidden>
-              <button type="button" ref="back" on:click="/previous" aria-label="{{ 'accessibility.slideshow_previous' | t }}">‹</button>
-              <button type="button" ref="forward" on:click="/next" aria-label="{{ 'accessibility.slideshow_next' | t }}">›</button>
+              <button type="button" ref="back" on:click="/previous" aria-label="{{ 'accessibility.slideshow_previous' | t }}">{{ 'icon-arrow.svg' | inline_asset_content }}</button>
+              <button type="button" ref="forward" on:click="/next" aria-label="{{ 'accessibility.slideshow_next' | t }}">{{ 'icon-arrow.svg' | inline_asset_content }}</button>
             </div>
           {% endif %}
         </div>
@@ -74,7 +74,9 @@
   .rv-voices { display: grid; align-items: center; gap: clamp(24px, 4vw, 64px); grid-template-columns: minmax(0, 1fr); }
   .rv-voices .rv-head { margin: 0; overflow-wrap: anywhere; }
   .rv-voices__buttons:not([hidden]) { display: flex; gap: 16px; margin-block-start: 12px; }
-  .rv-voices__buttons button { border-radius: 50%; border: none; width: 44px; height: 44px; background: var(--rv-green); color: var(--rv-white); font: 28px/1 sans-serif; cursor: pointer; }
+  .rv-voices__buttons button { border-radius: 50%; border: none; width: 44px; height: 44px; background: var(--rv-green); color: var(--rv-white); display: grid; place-items: center; padding: 0; --icon-stroke-width: 1.8px; cursor: pointer; }
+  .rv-voices__buttons svg { width: 26px; height: 26px; }
+  .rv-voices__buttons button:first-child svg { transform: rotate(180deg); }
   .rv-voices__buttons button:disabled { opacity: .42; cursor: default; }
   .rv-voices__buttons:dir(rtl) button { transform: scaleX(-1); }
   .rv-voices__track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-block: 6px; }
@@ -459,7 +461,7 @@
       ]
     }
   ],
-  "max_blocks": 16,
+  "max_blocks": 20,
   "presets": [
     {
       "name": "RERA customer reviews"

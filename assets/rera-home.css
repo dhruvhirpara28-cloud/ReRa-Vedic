@@ -180,6 +180,7 @@
 .rv-wave--bottom { bottom: -1px; transform: rotate(180deg); }
 
 /* Grid helpers */
+ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 .rv-grid { display: grid; gap: clamp(14px, 2vw, 28px); grid-template-columns: repeat(var(--rv-cols-m, 2), minmax(0, 1fr)); }
 @media (min-width: 990px) { .rv-grid { grid-template-columns: repeat(var(--rv-cols, 4), minmax(0, 1fr)); } }
 
@@ -200,10 +201,10 @@
 @media (min-width: 990px) {
   .rv-hero__content .rv-lede { font-size: 19px; }
 }
-.rv-hero__media { position: relative; min-height: 360px; aspect-ratio: 4 / 3.3; }
+.rv-hero__media { position: relative; width: 100%; min-width: 0; aspect-ratio: 5 / 4; }
 .rv-hero__frame {
   position: absolute; inset: 0; overflow: hidden;
-  border-radius: 0 0 0 clamp(80px, 22vw, 320px);
+  border-radius: 0 0 0 22%;
   box-shadow: 0 30px 60px -40px rgb(48 41 31 / 0.55);
 }
 .rv-hero__frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--rv-x, 50%) var(--rv-y, 50%); display: block; }
@@ -218,62 +219,24 @@
 }
 .rv-hero__outline {
   position: absolute; z-index: 3; pointer-events: none;
-  inset: 18px 18px 18px 18px;
+  inset: clamp(8px, 2vw, 18px);
   border: 1px solid var(--rv-gold);
-  border-radius: 0 0 0 clamp(70px, 20vw, 300px);
+  border-radius: 0 0 0 21%;
   opacity: 0.8;
 }
 .rv-hero__frame picture { display: block; height: 100%; }
 @media (min-width: 990px) {
-  .rv-hero__grid { grid-template-columns: 45fr 55fr; min-height: var(--rv-hero-h, 680px); }
+  .rv-hero__grid { grid-template-columns: minmax(0,45fr) minmax(0,55fr); min-height: clamp(36.67vw, var(--rv-hero-h, 680px), 44vw); }
   .rv-hero__content {
-    padding-block: var(--rv-pt) var(--rv-pb);
+    padding-block: min(var(--rv-pt), 4vw) min(var(--rv-pb), 4vw);
     padding-inline: max(56px, calc((100vw - var(--rv-max)) / 2 + 56px)) 64px;
     order: var(--rv-text-order, 0);
   }
-  .rv-hero__media { aspect-ratio: auto; min-height: 100%; }
-  .rv-hero--reverse .rv-hero__frame, .rv-hero--reverse .rv-hero__outline { border-radius: 0 0 clamp(80px, 22vw, 320px) 0; }
+  .rv-hero__media { aspect-ratio: auto; align-self: center; height: 100%; max-height: 44vw; }
+  .rv-hero--reverse .rv-hero__frame, .rv-hero--reverse .rv-hero__outline { border-radius: 0 0 22% 0; }
 }
 .rv-hero__note { font-size: 14px; color: var(--rv-brown-soft); display: flex; align-items: center; gap: 10px; margin: 6px 0 0; }
 .rv-hero__note::before { content: ''; width: 28px; height: 1px; background: var(--rv-gold); }
-
-/* ---------- Trust strip ---------- */
-.rv-trust__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
-@media (min-width: 990px) { .rv-trust__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; } }
-.rv-trust__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-@media (min-width: 990px) {
-  .rv-trust__item { position: relative; flex-direction: row; align-items: center; text-align: left; justify-content: flex-start; gap: 16px; padding: 8px 28px; }
-  .rv-trust__item + .rv-trust__item::before {
-    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    width: 1px; height: 64px; background: rgb(201 164 92 / 0.55);
-  }
-}
-.rv-trust__icon { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 1px solid var(--rv-gold); display: grid; place-items: center; color: var(--rv-green); background: var(--rv-ivory); }
-.rv-trust__icon svg { width: 28px; height: 28px; }
-.rv-trust__label { font-family: var(--font-heading--family); font-size: 17px; line-height: 1.3; margin: 0; }
-.rv-trust__sub { font-size: 13px; color: var(--rv-brown-soft); margin: 2px 0 0; }
-
-/* ---------- Categories ---------- */
-.rv-cat {
-  position: relative; display: flex; flex-direction: column; gap: 14px;
-  padding: 14px 14px 18px; border-radius: var(--rv-card-radius);
-  background: var(--rv-card-bg, var(--rv-sand));
-  border: 1px solid rgb(48 41 31 / 0.08);
-  color: var(--rv-brown); text-decoration: none; overflow: hidden;
-  transition: transform 200ms ease, box-shadow 200ms ease;
-}
-.rv-cat:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -22px rgb(48 41 31 / 0.5); }
-.rv-cat__media { aspect-ratio: 4 / 4.6; border-radius: 999px 999px 10px 10px; overflow: hidden; position: relative; z-index: 1; }
-.rv-cat--circle .rv-cat__media { aspect-ratio: 1; border-radius: 50%; }
-.rv-cat__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 200ms ease; }
-.rv-cat:hover .rv-cat__media img { transform: scale(1.05); }
-.rv-cat__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
-.rv-cat__title { font-family: var(--font-heading--family); font-size: 18px; line-height: 1.2; margin: 0; }
-@media (min-width: 750px) { .rv-cat__title { font-size: 22px; } }
-.rv-cat__text { font-size: 13px; color: var(--rv-brown-soft); margin: 4px 0 0; }
-.rv-cat__go { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--rv-green); color: var(--rv-ivory); transition: transform 200ms ease; }
-.rv-cat:hover .rv-cat__go { transform: translateX(3px); }
-.rv-cat .rv-decor { z-index: 0; }
 
 /* ---------- Product cards ---------- */
 .rv-pcard { display: flex; flex-direction: column; height: 100%; background: var(--rv-white); border: 1px solid rgb(48 41 31 / 0.1); border-radius: var(--rv-card-radius); overflow: hidden; transition: box-shadow 200ms ease, transform 200ms ease; }
@@ -419,7 +382,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rv-section *, .rv-section *::before, .rv-section *::after { transition-duration: 1ms !important; animation: none !important; scroll-behavior: auto !important; }
-  .rv-section .rv-btn:hover, .rv-section .rv-cat:hover, .rv-section .rv-cat:hover .rv-cat__media img, .rv-section .rv-pcard:hover .rv-pcard__media img { transform: none !important; }
+  .rv-section .rv-btn:hover, .rv-section .rv-pcard:hover .rv-pcard__media img { transform: none !important; }
   .rv-section .rv-ing__item:hover .rv-crop img, .rv-section .rv-enjoy__card:hover .rv-crop img { transform: scale(var(--rv-zoom, 1)) !important; }
 }
 

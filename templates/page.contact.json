@@ -13,9 +13,16 @@
       "type": "rv-contact",
       "settings": {
         "bg_color": "#F8F4E9",
-        "pad_top": 64,
+        "pad_top": 48,
+        "email": "wecare@reravedic.com",
+        "phone": "+91 9373247445",
+        "address": "<p>Surat, Gujarat, India</p>",
+        "hours": "<p>Monday to Saturday<br>9 AM to 7 PM (IST)</p>",
         "heading": "How can we help?",
-        "text": "<p>Ask us about ingredients, delivery or bulk orders. For help with an existing order, please include your order number.</p>"
+        "text": "<p>Ask about ingredients, pack sizes or bulk orders. For delivery questions, include your country and postal code. For an existing order, include your order number.</p>",
+        "pad_bottom": 48,
+        "pad_top_m": 28,
+        "pad_bottom_m": 28
       }
     }
   },

@@ -13,6 +13,7 @@
     --icon-gap: {{ block_settings.gap }}px;
     --alignment: {{ block_settings.horizontal_alignment }};
   "
+  data-label="{{ 'blocks.payment_methods' | t | escape }}"
   {{ block.shopify_attributes }}
 >
   <span class="visually-hidden">{{ 'blocks.payment_methods' | t }}</span>

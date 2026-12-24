@@ -122,6 +122,23 @@ export class Slideshow extends Component {
 
   requiredRefs = ['scroller'];
 
+  /** @type {MediaQueryList | undefined} */
+  #mobileLoop;
+
+  #syncMobileLoop = () => {
+    if (!this.#mobileLoop || !this.dataset.mobileLoop) return;
+    this.suspend();
+    this.toggleAttribute('infinite', this.#mobileLoop.matches);
+    if (this.#mobileLoop.matches) {
+      this.setAttribute('autoplay', this.dataset.mobileLoop);
+      this.resume();
+    } else {
+      this.removeAttribute('autoplay');
+    }
+    // Refresh the native arrow states when switching between loop and finite modes.
+    this.current = this.#current;
+  };
+
   async connectedCallback() {
     super.connectedCallback();
 
@@ -138,10 +155,17 @@ export class Slideshow extends Component {
 
     const slideCount = this.slides?.length || 0;
     slideCount <= 1 ? this.#setupSlideshowWithoutControls() : this.#setupSlideshow();
+    if (slideCount > 1 && this.dataset.mobileLoop) {
+      this.#mobileLoop = matchMedia('(max-width: 749px) and (prefers-reduced-motion: no-preference)');
+      this.#mobileLoop.addEventListener('change', this.#syncMobileLoop);
+      this.#syncMobileLoop();
+    }
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.#mobileLoop?.removeEventListener('change', this.#syncMobileLoop);
+    this.suspend();
 
     // Unregister from shared viewport observer
     SlideshowViewportObserver.getInstance().unobserve(this);
