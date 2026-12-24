@@ -235,12 +235,6 @@
                 "custom_liquid": "{% render 'rv-purchase-trust' %}"
               }
             },
-            "support": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Unsure which pack to choose? <a href=\"/pages/contact\">Ask us about sizes or ingredients</a>.</p>"
-              }
-            },
             "rv_crumbs": {
               "type": "custom-liquid",
               "settings": {
@@ -254,8 +248,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq",
-            "support"
+            "text_aEtTtq"
           ]
         }
       },
