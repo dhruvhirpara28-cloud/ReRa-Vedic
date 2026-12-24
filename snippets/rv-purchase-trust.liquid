@@ -7,8 +7,8 @@
 {% if blend != blank %}{% render 'rv-pack-info', blend: blend %}{% endif %}
 <div class="rv-assurances">
   <ul role="list">
-    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg><strong>Delivery</strong><span>{% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url }}">Rates at checkout</a>{% else %}Rates at checkout{% endif %}</span></li>
-    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'lock' %}</svg><strong>Secure checkout</strong><span>Choose how to pay</span></li>
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg><strong>Free shipping</strong><span>All over India</span></li>
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'box' %}</svg><strong>Cash on Delivery</strong><span>Pay when it arrives</span></li>
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'return' %}</svg><strong>Returns</strong><span>{% if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}">View policy</a>{% else %}<a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">Contact us</a>{% endif %}</span></li>
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'check_box' %}</svg><strong>FSSAI licence</strong><span>20725022004138</span></li>
   </ul>
