@@ -157,8 +157,14 @@
     list-style: none;
     overflow-wrap: anywhere;
   }
+  .rv-pdx .rv-faq__answer .rv-pdx__ings {
+    display: flex;
+    flex-wrap: wrap;
+  }
   .rv-pdx .rv-pdx__ings li {
     display: flex;
+    max-width: 100%;
+    box-sizing: border-box;
     align-items: center;
     gap: 10px;
     padding: 7px 12px;
@@ -169,10 +175,15 @@
   .rv-pdx__portrait {
     --rv-zoom: 3.4;
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     box-shadow: 0 0 0 2px var(--rv-ivory);
+  }
+  /* Round only the viewport, keeping all four corners of the seed sheet intact. */
+  .rv-pdx .rv-pdx__portrait img {
+    border-radius: 0;
+    height: 100%;
   }
   .rv-pdx__ideas li {
     margin: 0;
