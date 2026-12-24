@@ -3,6 +3,7 @@
   It is used in the product block,featured product block, and the product card block.
 
   @param {product} product_resource - The product to render
+  @param {string} [sale_blend] - Seed mix key for the product page discount badge
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
 {%- enddoc -%}
@@ -111,6 +112,12 @@
       {% endif %}
     {% else %}
       <span class="price">{{ price | default: '&nbsp;' }}</span>
+    {% endif %}
+  {% endif %}
+  {% if sale_blend != blank and show_compare_price and has_volume_pricing != true %}
+    {% assign savings = selected_variant.compare_at_price | minus: selected_variant.price | times: 100 | divided_by: selected_variant.compare_at_price %}
+    {% if savings > 0 %}
+      <span class="rv-price-saving">{{ 'content.price_saving' | t: percent: savings }}</span>
     {% endif %}
   {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}
