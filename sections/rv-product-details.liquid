@@ -34,6 +34,7 @@
             assign b = block.settings
             assign body = ''
             assign pills = ''
+            assign ideas = nil
             case b.source
               when 'description'
                 assign body = p.description
@@ -45,6 +46,9 @@
                   if mf != blank and mf.value != blank
                     if b.as_pills
                       assign pills = mf.value | split: ','
+                    elsif b.key == 'custom.how_to_use' and mf.type == 'multi_line_text_field'
+                      assign ideas = mf.value | newline_to_br | split: '<br />'
+                      assign body = mf.value | escape
                     elsif mf.type == 'rich_text_field'
                       assign body = mf | metafield_tag
                     else
@@ -73,7 +77,7 @@
             endif
           -%}
           {%- if body == blank and pills == blank -%}{%- continue -%}{%- endif -%}
-          <details class="rv-faq__item" {% if s.open_first and opened == false %}open{% endif %} {{ block.shopify_attributes }}>
+          <details name="rv-faq" class="rv-faq__item" {% if s.open_first and opened == false %}open{% endif %} {{ block.shopify_attributes }}>
             {%- assign opened = true -%}
             <summary class="rv-faq__q">
               <span>
@@ -85,9 +89,28 @@
             <div class="rv-faq__answer rv-prose">
               {%- if pills != blank -%}
                 <ul class="rv-pdx__ings" role="list">
-                  {%- for item in pills -%}<li>{{ item | strip | escape }}</li>{%- endfor -%}
+                  {%- for item in pills -%}
+                    {%- assign ingredient = item | strip -%}
+                    {%- if ingredient != blank -%}<li>{{ ingredient | escape }}</li>{%- endif -%}
+                  {%- endfor -%}
                 </ul>
                 {%- if b.content != blank and b.source == 'metafield' and b.note_with_pills -%}{{ b.content }}{%- endif -%}
+              {%- elsif ideas != blank -%}
+                <ul class="rv-pdx__ideas" role="list">
+                  {%- for idea in ideas -%}
+                    {%- assign line = idea | strip -%}
+                    {%- if line == blank -%}{%- continue -%}{%- endif -%}
+                    {%- assign parts = line | split: ' – ' -%}
+                    <li>
+                      {% if parts.size > 1 %}
+                        <strong>{{ parts.first | escape }}</strong>
+                        {{ line | remove_first: parts.first | remove_first: ' – ' | escape }}
+                      {% else %}
+                        {{ line | escape }}
+                      {% endif %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
               {%- else -%}
                 {{ body }}
               {%- endif -%}
@@ -99,6 +122,50 @@
   </div>
 </div>
 {%- endif -%}
+
+{% stylesheet %}
+  .rv-pdx .rv-faq__answer:has(.rv-pdx__ings, .rv-pdx__ideas) {
+    padding-inline: 0;
+  }
+  .rv-pdx .rv-faq__answer :is(.rv-pdx__ings, .rv-pdx__ideas) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  .rv-pdx .rv-pdx__ings li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .rv-pdx__ings li::before {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 15px;
+    background: var(--rv-green);
+    border-radius: 80% 15% 80% 15%;
+    transform: rotate(18deg);
+  }
+  .rv-pdx__ideas li {
+    margin: 0;
+    border-inline-start: 3px solid var(--rv-gold, #c9a45c);
+    border-radius: 0 10px 10px 0;
+    background: var(--rv-ivory);
+    color: var(--rv-green-deep);
+    padding: 12px 16px;
+    font-size: .9375rem;
+    line-height: 1.55;
+  }
+  .rv-pdx__ideas strong { display: block; margin-block-end: 4px; }
+{% endstylesheet %}
 
 {% schema %}
 {
