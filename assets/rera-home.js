@@ -107,39 +107,6 @@
   customElements.define('rv-product-card', RvProductCard);
 })();
 
-/* Recently viewed products (browser storage only). */
-if (!customElements.get('rv-recently-viewed')) {
-  customElements.define('rv-recently-viewed', class extends HTMLElement {
-    connectedCallback() {
-      const key = 'rv-recent-products';
-      let items = [];
-      try { items = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { items = []; }
-      if (!Array.isArray(items)) items = [];
-      const current = this.dataset.current || '';
-      const dataEl = this.querySelector('[data-rv-recent-product]');
-      if (dataEl) {
-        try {
-          const item = JSON.parse(dataEl.textContent);
-          items = [item, ...items.filter((i) => i && i.handle !== item.handle)].slice(0, 12);
-          localStorage.setItem(key, JSON.stringify(items));
-        } catch (e) { /* storage unavailable */ }
-      }
-      const limit = parseInt(this.dataset.limit, 10) || 4;
-      const show = items.filter((i) => i && i.handle && i.handle !== current).slice(0, limit);
-      const list = this.querySelector('[data-rv-recent-list]');
-      if (!list || show.length === 0) return;
-      const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      list.innerHTML = show.map((i) => `
-        <li><a class="rv-recent__card" href="${esc(i.url)}">
-          <div class="rv-recent__media">${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.alt)}" loading="lazy" width="600" height="750">` : ''}</div>
-          <h3 class="rv-recent__title">${esc(i.title)}</h3>
-          <p class="rv-recent__price">${esc(i.price)}${i.compare ? `<s>${esc(i.compare)}</s>` : ''}</p>
-        </a></li>`).join('');
-      this.hidden = false;
-    }
-  });
-}
-
 /* Copy link button for share bars. */
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-rv-copy]');
