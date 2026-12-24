@@ -88,10 +88,31 @@
             </summary>
             <div class="rv-faq__answer rv-prose">
               {%- if pills != blank -%}
+                {%- liquid
+                  # Same three-column portrait sheet as the ingredient showcase.
+                  assign portraits = images['rera-seed-portraits.png']
+                  assign seeds = 'pumpkin,sunflower,chia,flax,watermelon,soybean,sesame' | split: ','
+                  assign positions = '3%,50%,97%' | split: ','
+                -%}
                 <ul class="rv-pdx__ings" role="list">
                   {%- for item in pills -%}
                     {%- assign ingredient = item | strip -%}
-                    {%- if ingredient != blank -%}<li>{{ ingredient | escape }}</li>{%- endif -%}
+                    {%- if ingredient == blank -%}{%- continue -%}{%- endif -%}
+                    <li>
+                      {%- if portraits != blank and b.key == 'custom.ingredients' -%}
+                        {%- assign label = ingredient | downcase -%}
+                        {%- for seed in seeds -%}
+                          {%- unless label contains seed -%}{%- continue -%}{%- endunless -%}
+                          {%- assign col = forloop.index0 | modulo: 3 -%}
+                          {%- assign row = forloop.index0 | divided_by: 3 -%}
+                          <span class="rv-pdx__portrait rv-media rv-crop" style="--rv-x: {{ positions[col] }}; --rv-y: {{ positions[row] }};">
+                            {{ portraits | image_url: width: 360 | image_tag: widths: '120, 240, 360', sizes: '120px', loading: 'lazy', alt: '' }}
+                          </span>
+                          {%- break -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                      {{ ingredient | escape }}
+                    </li>
                   {%- endfor -%}
                 </ul>
                 {%- if b.content != blank and b.source == 'metafield' and b.note_with_pills -%}{{ b.content }}{%- endif -%}
@@ -140,19 +161,18 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 14px;
+    padding: 7px 12px;
     border-radius: 10px;
     font-weight: 600;
     margin: 0;
   }
-  .rv-pdx__ings li::before {
-    content: '';
+  .rv-pdx__portrait {
+    --rv-zoom: 3.4;
     flex: none;
-    width: 10px;
-    height: 15px;
-    background: var(--rv-green);
-    border-radius: 80% 15% 80% 15%;
-    transform: rotate(18deg);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--rv-ivory);
   }
   .rv-pdx__ideas li {
     margin: 0;

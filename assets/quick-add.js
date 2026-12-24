@@ -235,6 +235,15 @@ export class QuickAddComponent extends Component {
 
     if (!productGrid || !modalContent) return;
 
+    // Reuse the selected product's own content before mobile discards its details.
+    const details = productGrid.querySelector('.product-details');
+    const pack = details?.querySelector('.rv-pack');
+    const purchaseInfo = pack ? document.createElement('div') : null;
+    if (purchaseInfo && details) {
+      purchaseInfo.className = 'rv-quick-info';
+      purchaseInfo.append(...details.querySelectorAll('.rv-pack, .rv-assurances, .rv-pack-care'));
+    }
+
     if (isMobileBreakpoint()) {
       const productDetails = productGrid.querySelector('.product-details');
       const productFormComponent = productGrid.querySelector('product-form-component');
@@ -258,11 +267,14 @@ export class QuickAddComponent extends Component {
       if (variantPicker) {
         productGrid.appendChild(variantPicker);
       }
+      if (purchaseInfo) productGrid.appendChild(purchaseInfo);
       if (productFormComponent) {
         productGrid.appendChild(productFormComponent);
       }
 
       productDetails?.remove();
+    } else if (purchaseInfo) {
+      details?.querySelector('.buy-buttons-block')?.before(purchaseInfo);
     }
 
     // Sync the view-event-payload attribute and morph children into the modal's product-component

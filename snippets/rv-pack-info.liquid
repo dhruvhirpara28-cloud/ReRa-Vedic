@@ -41,24 +41,3 @@
     {% endfor %}
   </ul>
 </div>
-{% stylesheet %}
-  .rv-pack { color: var(--rv-green-deep); margin-block: 16px; container-type: inline-size; }
-  .rv-pack ul { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px 4px; padding: 16px 4px; margin: 0 0 14px; background: var(--rv-sage-tint); border-radius: var(--rv-card-radius); }
-  .rv-pack li { display: grid; justify-items: center; text-align: center; font-size: clamp(11px,3.3cqi,14px); overflow-wrap: anywhere; line-height: 1.4; }
-  .rv-pack li svg { width: 46px; height: 46px; padding: 7px; border-radius: 50%; background: var(--rv-ivory); margin-bottom: 6px; }
-  @container (width < 300px) { .rv-pack ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-  .product-details:has(.rv-pack) .variant-picker .variant-option--buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-start;
-  }
-  .product-details:has(.rv-pack) .variant-picker .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
-    flex: 0 1 8.25rem;
-    min-width: fit-content;
-    min-height: 40px;
-    padding: 6px 12px;
-    font-size: .875rem;
-  }
-{% endstylesheet %}
-

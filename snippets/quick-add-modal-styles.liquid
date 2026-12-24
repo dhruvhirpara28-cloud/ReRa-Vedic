@@ -438,9 +438,34 @@
     text-align: left;
   }
 
+  .quick-add-modal__content .rv-quick-info {
+    grid-column: 1 / -1;
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .rv-quick-info .rv-pack { margin-block: 6px 10px; }
+  .rv-quick-info .rv-pack ul { padding-block: 10px; row-gap: 10px; margin: 0; }
+  .rv-quick-info .rv-pack li svg { width: 36px; height: 36px; padding: 4px; }
+  .rv-quick-info .rv-assurances ul { row-gap: 12px; }
+  .rv-quick-info .rv-pack-care { margin-block: 10px 16px; }
+  @media screen and (max-width: 749px) {
+    .quick-add-modal__content:has(.rv-quick-info) { max-height: 90dvh; }
+    .quick-add-modal__content:has(.rv-quick-info) > product-form-component {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      background: var(--color-background);
+      padding-block: var(--padding-sm);
+    }
+  }
+
   .quick-add-modal__content
     .product-details
     *:not(
+      .rv-quick-info,
+      .rv-quick-info *,
       .group-block,
       .group-block-content,
       .buy-buttons-block,

@@ -1,0 +1,88 @@
+{% doc %}
+  Shared seed mix purchase styles for the product page and fetched Quick Add content.
+  @example
+  {% render 'rv-purchase-styles' %}
+{% enddoc %}
+{% stylesheet %}
+
+  .rv-pack { color: var(--rv-green-deep); margin-block: 16px; container-type: inline-size; }
+  .rv-pack ul { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px 4px; padding: 16px 4px; margin: 0 0 14px; background: var(--rv-sage-tint); border-radius: var(--rv-card-radius); }
+  .rv-pack li { display: grid; justify-items: center; text-align: center; font-size: clamp(11px,3.3cqi,14px); overflow-wrap: anywhere; line-height: 1.4; }
+  .rv-pack li svg { width: 46px; height: 46px; padding: 7px; border-radius: 50%; background: var(--rv-ivory); margin-bottom: 6px; }
+  @container (width < 300px) { .rv-pack ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  .product-details:has(.rv-pack) .variant-picker .variant-option--buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .product-details:has(.rv-pack) .variant-picker .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
+    flex: 0 1 8.25rem;
+    min-width: fit-content;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: .875rem;
+  }
+
+  .rv-pack-care {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 12px;
+    padding: 12px 16px;
+    background: color-mix(in srgb, #edc556 10%, var(--rv-ivory));
+    border: 1px solid color-mix(in srgb, #edc556 45%, transparent);
+    border-radius: var(--rv-card-radius);
+    color: var(--rv-green-deep);
+    font-size: .9375rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .rv-pack-care svg { flex: none; width: clamp(42px, 12vw, 58px); height: auto; }
+  .rv-pack-care p { margin: 3px 0 0; font-size: .84375rem; color: inherit; }
+  .rv-pack-care a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .rv-assurances {
+    container: shopping-info / inline-size;
+    width: 100%;
+    min-width: 0;
+    color: var(--rv-green);
+    background: color-mix(in srgb, var(--rv-green) 6%, var(--rv-ivory));
+    border-radius: 6px;
+    padding-block: 14px;
+    margin-block: 8px;
+  }
+  .rv-assurances ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rv-assurances li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 3px;
+    min-width: 0;
+    padding-inline: 8px;
+    text-align: center;
+    font-size: .8125rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .rv-assurances li:nth-child(even) {
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .rv-assurances li svg { width: 26px; height: 26px; margin-block-end: 3px; }
+  .rv-assurances strong { font-size: .875rem; }
+  .rv-assurances a { color: inherit; text-underline-offset: 3px; }
+  @container shopping-info (min-width: 38rem) {
+    .rv-assurances ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rv-assurances li:nth-child(3) { border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+  }
+  @container shopping-info (max-width: 16rem) {
+    .rv-assurances ul { grid-template-columns: 1fr; }
+    .rv-assurances li:nth-child(even) { border: 0; }
+  }
+{% endstylesheet %}
