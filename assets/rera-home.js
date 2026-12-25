@@ -109,9 +109,44 @@
 
 /* Copy link button for share bars. */
 document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-rv-search-atc]')) {
+    event.stopPropagation();
+    return;
+  }
   const button = event.target.closest('[data-rv-copy]');
   if (!button) return;
   const status = button.parentElement && button.parentElement.querySelector('[data-rv-copy-status]');
   const done = () => { if (status) status.textContent = button.dataset.copied || ''; };
   if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.rvCopy).then(done).catch(() => {});
+});
+
+/* Direct Add to Cart from predictive search modal cards. */
+document.addEventListener('submit', async (event) => {
+  const form = event.target instanceof HTMLFormElement && event.target.closest('[data-rv-search-atc]');
+  if (!form) return;
+  event.stopPropagation();
+  const actions = window.Shopify && window.Shopify.actions;
+  if (!actions || typeof actions.updateCart !== 'function') return;
+  event.preventDefault();
+  const id = form.querySelector('input[name="id"]')?.value;
+  const btn = form.querySelector('button[type="submit"]');
+  const label = form.querySelector('[data-rv-search-atc-label]');
+  if (!id || !btn || btn.disabled) return;
+  const originalText = label ? label.textContent : '';
+  btn.disabled = true;
+  if (label) label.textContent = 'Adding…';
+  try {
+    const result = await actions.updateCart({ lines: [{ merchandiseId: String(id), quantity: 1 }] });
+    if (result && result.userErrors && result.userErrors.length) throw new Error(result.userErrors[0].message);
+    if (label) label.textContent = 'Added';
+    const searchDialog = document.querySelector('#search-modal dialog[open]');
+    if (searchDialog && typeof searchDialog.close === 'function') searchDialog.close();
+  } catch (err) {
+    if (label) label.textContent = originalText || 'Add to cart';
+  } finally {
+    window.setTimeout(() => {
+      btn.disabled = false;
+      if (label && originalText) label.textContent = originalText;
+    }, 350);
+  }
 });

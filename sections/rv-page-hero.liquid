@@ -110,7 +110,8 @@
       </div>
       {%- if has_media -%}
         <div class="rv-phero__media rv-phero__media--{{ s.image_shape }}" style="--rv-x: {{ s.focal_x }}%; --rv-y: {{ s.focal_y }}%;">
-          {{ img | image_url: width: 1000 | image_tag: widths: '360, 480, 640, 800, 1000, 1200', sizes: '(min-width: 990px) 40vw, calc(100vw - 32px)', loading: 'eager', fetchpriority: 'high', decoding: 'sync', style: 'object-position: var(--rv-x) var(--rv-y);', alt: img.alt | default: '' }}
+          {% assign phero_alt = img.alt | default: title %}
+          {{ img | image_url: width: 1000 | image_tag: widths: '360, 480, 640, 800, 1000, 1200', sizes: '(min-width: 990px) 40vw, calc(100vw - 32px)', loading: 'eager', fetchpriority: 'high', decoding: 'sync', style: 'object-position: var(--rv-x) var(--rv-y);', alt: phero_alt }}
         </div>
       {%- endif -%}
     </div>

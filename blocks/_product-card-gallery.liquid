@@ -26,7 +26,7 @@
         </div>
       </div>
     {%- endif -%}
-    {% unless template.name == 'collection' %}
+    {% unless template.name == 'collection' or template.name == 'search' %}
       {% if product.available and settings.quick_add or settings.mobile_quick_add %}
         {% render 'quick-add', product: product, section_id: section.id %}
       {% endif %}

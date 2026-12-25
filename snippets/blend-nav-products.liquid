@@ -8,9 +8,9 @@
   {% capture mix %}{% render 'seed-mix-key', item: item %}{% endcapture %}
   <a class="blend-nav__product" href="{{ item.url }}">
     {% if mix != blank %}
-      {% render 'seed-mix-image', mix: mix, position: 1, alt: '', sizes: '104px' %}
+      {% render 'seed-mix-image', mix: mix, position: 1, alt: item.title, sizes: '104px' %}
     {% elsif item.featured_image %}
-      {{ item.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+      {{ item.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.title }}
     {% endif %}
     <span>{{ item.title | escape }}
       <small>{% if item.available %}{{ item.price_min | money_with_currency }}{% else %}{{ 'content.product_badge_sold_out' | t }}{% endif %}</small>

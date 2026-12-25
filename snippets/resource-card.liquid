@@ -93,6 +93,7 @@
             assign ref_image_to_transition = 'imagesToTransition[]'
           endif
         %}
+        {% assign rc_alt = featured_image.alt | default: resource.title %}
         {{
           featured_image
           | image_url: width: image_width
@@ -103,7 +104,8 @@
             sizes: image_sizes,
             ref: ref_image_to_transition,
             data-media-id: featured_image.id,
-            style: primary_focal_point_style
+            style: primary_focal_point_style,
+            alt: rc_alt
         }}
         {%- if image_hover and resource.media.size > 1 -%}
           {% liquid
@@ -112,6 +114,7 @@
               assign secondary_focal_point_style = 'object-position: ' | append: resource.media[1].presentation.focal_point | append: ';'
             endif
           %}
+          {% assign rc_alt_sec = resource.media[1].alt | default: resource.title %}
           {{
             resource.media[1]
             | image_url: width: image_width
@@ -122,7 +125,8 @@
               sizes: image_sizes,
               ref: ref_image_to_transition,
               data-media-id: resource.media[1].id,
-              style: secondary_focal_point_style
+              style: secondary_focal_point_style,
+              alt: rc_alt_sec
           }}
         {%- endif -%}
       {%- else -%}
@@ -155,7 +159,32 @@
     </p>
 
     {% if resource_type == 'product' %}
-      {% render 'price', product_resource: resource, show_unit_price: true %}
+      {% assign show_search_unit_price = true %}
+      {% if product_view_context == 'search' %}
+        {% assign show_search_unit_price = false %}
+      {% endif %}
+      {% render 'price', product_resource: resource, show_unit_price: show_search_unit_price %}
+      {% if product_view_context == 'search' %}
+        {% assign search_variant = resource.selected_or_first_available_variant %}
+        <form
+          class="rv-search-atc"
+          action="{{ routes.cart_add_url }}"
+          method="post"
+          data-rv-search-atc
+        >
+          <input type="hidden" name="id" value="{{ search_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button
+            type="submit"
+            class="rv-search-atc__btn"
+            {% unless search_variant.available %}disabled{% endunless %}
+            aria-label="{% if search_variant.available %}{{ 'rera.add_to_cart' | t | escape }}{% else %}{{ 'rera.sold_out' | t | escape }}{% endif %} – {{ resource.title | escape }}"
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 5h11l-1 8.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 0 1 5 0v1"/></svg>
+            <span data-rv-search-atc-label>{% if search_variant.available %}{{ 'rera.add_to_cart' | t }}{% else %}{{ 'rera.sold_out' | t }}{% endif %}</span>
+          </button>
+        </form>
+      {% endif %}
     {% elsif resource_type == 'collection' and single_thumbnail_collection == false %}
       <p class="resource-card__subtext paragraph">
         {{- 'content.search_results_resource_products_count' | t: count: resource.all_products_count -}}
