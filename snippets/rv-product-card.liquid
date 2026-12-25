@@ -48,20 +48,24 @@
 {% endif %}
   <a class="rv-pcard__media" {% if mix != blank %}ref="productCardLink"{% endif %} href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if mix != blank -%}
-      {% render 'seed-mix-image', mix: mix, position: 1, alt: '', sizes: '(max-width: 749px) calc(100vw - 64px), (max-width: 1100px) 44vw, 470px' %}
-      {% render 'seed-mix-image', mix: mix, position: 2, alt: '', sizes: '(max-width: 749px) 69px, 100px', class: 'rv-blend__detail' %}
+      {% assign detail_alt = product.title | append: ' seed mix texture' %}
+      {% render 'seed-mix-image', mix: mix, position: 1, alt: product.title, sizes: '(max-width: 749px) calc(100vw - 64px), (max-width: 1100px) 44vw, 470px' %}
+      {% render 'seed-mix-image', mix: mix, position: 2, alt: detail_alt, sizes: '(max-width: 749px) 69px, 100px', class: 'rv-blend__detail' %}
     {%- elsif photo_mix != blank -%}
-      {% render 'seed-mix-image', mix: photo_mix, position: 1, alt: '', sizes: img_sizes %}
+      {% assign alt_view = product.title | append: ' alternate view' %}
+      {% render 'seed-mix-image', mix: photo_mix, position: 1, alt: product.title, sizes: img_sizes %}
       {% if show_secondary %}
-        {% render 'seed-mix-image', mix: photo_mix, position: 2, alt: '', sizes: img_sizes, class: 'rv-pcard__img2' %}
+        {% render 'seed-mix-image', mix: photo_mix, position: 2, alt: alt_view, sizes: img_sizes, class: 'rv-pcard__img2' %}
       {% endif %}
     {%- elsif product.featured_media -%}
-      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: '' }}
+      {% assign feat_alt = product.featured_media.alt | default: product.title %}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: feat_alt }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
     {%- if photo_mix == blank and show_secondary and product.media.size > 1 -%}
-      {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: '' }}
+      {% assign sec_alt = product.media[1].alt | default: product.title %}
+      {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: sec_alt }}
     {%- endif -%}
     <span class="rv-pcard__badges">
       <span class="rv-badge" data-rv-sale {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ 'rera.sale' | t }}</span>

@@ -55,7 +55,7 @@
                 <div class="cr__photo">
                   {% assign moments = images['rera-moments.jpg'] %}
                   {% if moments != blank %}
-                    {{ moments | image_url: width: 960 | image_tag: widths: '360,480,640,960,1254', sizes: '(max-width: 749px) calc(100vw - 32px), 50vw', loading: 'lazy', decoding: 'async', alt: '' }}
+                    {{ moments | image_url: width: 960 | image_tag: widths: '360,480,640,960,1254', sizes: '(max-width: 749px) calc(100vw - 32px), 50vw', loading: 'lazy', decoding: 'async', alt: block.settings.title }}
                   {% endif %}
                 </div>
                 {% endif %}

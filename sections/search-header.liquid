@@ -9,7 +9,7 @@
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
-<div class="section section--page-width{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+<div class="section section--page-width rv-search-hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
   <div
     class="spacing-style search-page__header"
     style="
@@ -24,13 +24,127 @@
     {% endif %}
 
     {% capture heading_text %}
-      <h3>{{ heading_text }}</h3>
+      <h1>{{ heading_text }}</h1>
     {% endcapture %}
 
+    <p class="rv-search-hero__eyebrow">SEARCH RERA VEDIC</p>
     {% content_for 'block', id: 'heading', type: '_heading', text: heading_text %}
+    {% if search.performed and search.terms != blank %}
+      <p class="rv-search-hero__status" role="status">
+        {% if search.results_count == 0 %}
+          No matches found for <strong>&ldquo;{{ search.terms | escape }}&rdquo;</strong> — explore our roasted seed mixes below.
+        {% else %}
+          Showing {{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for <strong>&ldquo;{{ search.terms | escape }}&rdquo;</strong>.
+        {% endif %}
+      </p>
+    {% endif %}
     {% content_for 'block', id: 'search', type: '_search-input' %}
   </div>
 </div>
+
+{% stylesheet %}
+  .rv-search-hero {
+    background: linear-gradient(135deg, #173f2b 0%, #234d35 60%, #1c422e 100%);
+    border-block-end: 2px solid rgb(201 164 92 / 0.45);
+    color: var(--rv-ivory, #f8f4e9);
+  }
+
+  .section.rv-search-hero .spacing-style.search-page__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding-block: clamp(36px, 4.5vw, 56px);
+  }
+
+  .rv-search-hero .text-block,
+  .rv-search-hero .text-block > * {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .rv-search-hero__eyebrow {
+    margin: 0;
+    color: var(--rv-gold, #c9a45c);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .rv-search-hero h1 {
+    margin: 0;
+    color: var(--rv-ivory, #f8f4e9);
+    font-family: var(--font-heading--family);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .rv-search-hero__status {
+    margin: 0;
+    max-width: 58ch;
+    padding: 8px 16px;
+    border-radius: var(--rv-btn-radius, 6px);
+    background: rgb(248 244 233 / 0.1);
+    border: 1px solid rgb(201 164 92 / 0.35);
+    color: var(--rv-ivory, #f8f4e9);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .rv-search-hero .search-page-input__parent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .rv-search-hero search-page-input-component {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 8px auto 0;
+  }
+
+  .rv-search-hero .search-page-input__parent input,
+  .rv-search-hero input[type='search'] {
+    background: #fffefa;
+    color: var(--rv-green-deep, #173f2b);
+    border: 1.5px solid rgb(201 164 92 / 0.55);
+    border-radius: var(--rv-btn-radius, 6px);
+    min-height: 50px;
+    padding-inline: 54px 48px;
+    font-size: 1rem;
+  }
+
+  .rv-search-hero .search-page-input__parent input:focus,
+  .rv-search-hero input[type='search']:focus {
+    outline: 2px solid var(--rv-gold, #c9a45c);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 749px) {
+    .rv-search-hero .search-page__header {
+      padding-block: 28px 32px;
+      gap: 12px;
+    }
+
+    .rv-search-hero .search-page-input__parent,
+    .rv-search-hero search-page-input-component,
+    .rv-search-hero form {
+      max-width: 100%;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
