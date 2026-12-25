@@ -576,15 +576,15 @@
                       endif
                     %}
                     {% if mix != blank %}
-                      {% render 'seed-mix-image', mix: mix, position: forloop.index, alt: selected_product.title, sizes: '110px' %}
+                      {% render 'seed-mix-image', mix: mix, position: forloop.index, alt: selected_product.title, sizes: '(max-width: 749px) 76px, 110px' %}
                     {% else %}
                       {{
                         media.preview_image
                         | image_url: width: 1024
                         | image_tag:
                           loading: 'lazy',
-                          sizes: 'auto, 110, (min-width: 750px) 160',
-                          widths: '240, 352, 832, 1200',
+                          sizes: '(max-width: 749px) 76px, 110px',
+                          widths: '120, 160, 240, 352',
                           alt: media.alt,
                           style: focal_point_style
                         | escape

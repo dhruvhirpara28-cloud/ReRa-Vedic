@@ -38,10 +38,14 @@
       assign alt = alt | append: ' — ' | append: description
     endif
   elsif photo != blank
+    assign micro = photo | image_url: width: 80
     assign tiny = photo | image_url: width: 120
+    assign badge = photo | image_url: width: 140
     assign small = photo | image_url: width: 240
+    assign mobile_sm = photo | image_url: width: 360
     assign card = photo | image_url: width: 480
     assign medium = photo | image_url: width: 640
+    assign tablet = photo | image_url: width: 720
     assign large_md = photo | image_url: width: 960
     assign large = photo | image_url: width: 1200
   else
@@ -51,7 +55,7 @@
 <img
   src="{{ large }}"
   {% if photo != blank %}
-    srcset="{{ tiny }} 120w, {{ small }} 240w, {{ card }} 480w, {{ medium }} 640w, {{ large_md }} 960w, {{ large }} 1200w"
+    srcset="{{ micro }} 80w, {{ tiny }} 120w, {{ badge }} 140w, {{ small }} 240w, {{ mobile_sm }} 360w, {{ card }} 480w, {{ medium }} 640w, {{ tablet }} 720w, {{ large_md }} 960w, {{ large }} 1200w"
     sizes="{{ sizes | default: '100vw' | escape }}"
   {% endif %}
   width="1200"

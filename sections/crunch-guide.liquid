@@ -47,7 +47,7 @@
           {% for block in section.blocks %}
             <div {{ block.shopify_attributes }}>
               {% if block.settings.image %}
-                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '240,400,600,800', sizes: '(max-width: 749px) 44vw, 23vw' }}
+                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', decoding: 'async', widths: '240,400,600,800', sizes: '(max-width: 749px) 44vw, 23vw' }}
               {% elsif mode == 'moments' %}
                 {% if forloop.index == 3 %}
                   {% render 'seed-mix-image', mix: '7', position: 4, alt: block.settings.title, sizes: '(max-width: 749px) 44vw, 260px' %}
@@ -55,7 +55,7 @@
                 <div class="cr__photo">
                   {% assign moments = images['rera-moments.jpg'] %}
                   {% if moments != blank %}
-                    {{ moments | image_url: width: 1254 | image_tag: widths: '640,960,1254', sizes: '(max-width: 749px) 100vw, 50vw', loading: 'lazy', alt: '' }}
+                    {{ moments | image_url: width: 960 | image_tag: widths: '360,480,640,960,1254', sizes: '(max-width: 749px) calc(100vw - 32px), 50vw', loading: 'lazy', decoding: 'async', alt: '' }}
                   {% endif %}
                 </div>
                 {% endif %}

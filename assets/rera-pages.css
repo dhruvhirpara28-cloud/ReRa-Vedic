@@ -211,7 +211,6 @@
 .rv-pdx .rv-faq__item summary > span:first-child { display: inline-flex; align-items: center; gap: 12px; }
 .rv-pdx__ings { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 12px; }
 .rv-pdx__ings li { padding: 6px 14px; border-radius: 999px; background: var(--rv-sage-tint, #E4EAE1); color: var(--rv-green); font-size: 14px; }
-.rv-pdx__empty { font-style: italic; color: var(--rv-brown-soft); }
 
 /* ---------- Contact ---------- */
 .rv-contact__grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
@@ -270,7 +269,6 @@
 .rv-404__search { width: 100%; max-width: 460px; display: flex; gap: 8px; margin-top: 6px; }
 .rv-404__search input { flex: 1; font: inherit; font-size: 16px; min-height: 48px; padding: 0 16px; border-radius: var(--rv-btn-radius); border: 1px solid rgb(48 41 31 / 0.2); background: var(--rv-white); color: var(--rv-brown); }
 .rv-404__search input:focus-visible { outline: none; border-color: var(--rv-green); box-shadow: 0 0 0 3px rgb(35 77 53 / 0.18); }
-.rv-404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
 
 /* Empty cart, empty collection and no results: botanical seed illustration */
 .cart-items__wrapper--drawer-empty::before,

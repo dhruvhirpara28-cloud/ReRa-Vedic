@@ -29,7 +29,7 @@
             {%- if b.image != blank -%}
               {%- assign mobile_cols = s.columns_mobile | plus: 0 -%}
               {%- capture crop_sizes -%}(min-width: 990px) {{ b.zoom | divided_by: s.columns }}vw, {{ b.zoom | divided_by: mobile_cols }}vw{%- endcapture -%}
-              {{ b.image | image_url: width: 1254 | image_tag: widths: '240, 400, 640, 800, 1000, 1254', sizes: crop_sizes, loading: 'lazy', alt: '' }}
+              {{ b.image | image_url: width: 1000 | image_tag: widths: '240, 360, 480, 640, 800, 1000, 1254', sizes: crop_sizes, loading: 'lazy', decoding: 'async', alt: '' }}
             {%- else -%}
               {{ 'lifestyle-2' | placeholder_svg_tag }}
             {%- endif -%}

@@ -66,10 +66,11 @@
           s.bg_image
           | image_url: width: 2200
           | image_tag:
-            widths: '750, 1100, 1500, 1920, 2200',
+            widths: '480, 750, 1100, 1500, 1920, 2200',
             sizes: '100vw',
             loading: 'eager',
             fetchpriority: 'high',
+            decoding: 'sync',
             class: 'rv-phero__bg-img',
             alt: ''
         }}
@@ -109,7 +110,7 @@
       </div>
       {%- if has_media -%}
         <div class="rv-phero__media rv-phero__media--{{ s.image_shape }}" style="--rv-x: {{ s.focal_x }}%; --rv-y: {{ s.focal_y }}%;">
-          {{ img | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 40vw, 100vw', loading: 'eager', style: 'object-position: var(--rv-x) var(--rv-y);', alt: img.alt | default: '' }}
+          {{ img | image_url: width: 1000 | image_tag: widths: '360, 480, 640, 800, 1000, 1200', sizes: '(min-width: 990px) 40vw, calc(100vw - 32px)', loading: 'eager', fetchpriority: 'high', decoding: 'sync', style: 'object-position: var(--rv-x) var(--rv-y);', alt: img.alt | default: '' }}
         </div>
       {%- endif -%}
     </div>
