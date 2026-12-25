@@ -186,6 +186,10 @@
                 "blend_intro"
               ]
             },
+            "judge_me_reviews_preview_badge_V6NTwC": {
+              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+              "settings": {}
+            },
             "divider_VJhene": {
               "type": "_divider",
               "name": "t:names.divider",
@@ -294,6 +298,7 @@
           "block_order": [
             "rv_crumbs",
             "group_icgrde",
+            "judge_me_reviews_preview_badge_V6NTwC",
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
