@@ -9,13 +9,6 @@
  */
 {
   "vedic": {
-    "compare": {
-      "current": "Currently viewing",
-      "view": "View {{ mix }}",
-      "ingredients": "Ingredients",
-      "texture": "Taste & texture",
-      "pairing": "Try it with"
-    },
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
     "whatsapp": "Chat on WhatsApp"
@@ -405,7 +398,6 @@
       "link_copied": "Link copied",
       "share": "Share",
       "share_on": "Share on {{ network }}",
-      "recently_viewed": "Recently Viewed",
       "search_placeholder": "Search our seeds",
       "search_submit": "Search",
       "contact_success": "Thank you for reaching out. We will get back to you as soon as we can.",

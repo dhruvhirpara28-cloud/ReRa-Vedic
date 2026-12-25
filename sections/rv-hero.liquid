@@ -30,7 +30,7 @@
       as="image"
       media="(min-width: 750px)"
       fetchpriority="high"
-      imagesrcset="{{ s.image | image_url: width: 360 }} 360w, {{ s.image | image_url: width: 480 }} 480w, {{ s.image | image_url: width: 640 }} 640w, {{ s.image | image_url: width: 828 }} 828w, {{ s.image | image_url: width: 1080 }} 1080w, {{ s.image | image_url: width: 1440 }} 1440w"
+      imagesrcset="{{ s.image | image_url: width: 360 }} 360w, {{ s.image | image_url: width: 480 }} 480w, {{ s.image | image_url: width: 520 }} 520w, {{ s.image | image_url: width: 640 }} 640w, {{ s.image | image_url: width: 720 }} 720w, {{ s.image | image_url: width: 828 }} 828w, {{ s.image | image_url: width: 1080 }} 1080w, {{ s.image | image_url: width: 1440 }} 1440w"
       imagesizes="(min-width: 990px) 60vw, 100vw"
     >
   {%- else -%}
@@ -38,7 +38,7 @@
       rel="preload"
       as="image"
       fetchpriority="high"
-      imagesrcset="{{ hero_image | image_url: width: 360 }} 360w, {{ hero_image | image_url: width: 480 }} 480w, {{ hero_image | image_url: width: 640 }} 640w, {{ hero_image | image_url: width: 828 }} 828w, {{ hero_image | image_url: width: 1080 }} 1080w, {{ hero_image | image_url: width: 1440 }} 1440w"
+      imagesrcset="{{ hero_image | image_url: width: 360 }} 360w, {{ hero_image | image_url: width: 480 }} 480w, {{ hero_image | image_url: width: 520 }} 520w, {{ hero_image | image_url: width: 640 }} 640w, {{ hero_image | image_url: width: 720 }} 720w, {{ hero_image | image_url: width: 828 }} 828w, {{ hero_image | image_url: width: 1080 }} 1080w, {{ hero_image | image_url: width: 1440 }} 1440w"
       imagesizes="(min-width: 990px) 60vw, 100vw"
     >
   {%- endif -%}
@@ -78,7 +78,7 @@
                 srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w">
             {%- endif -%}
             {%- assign hero_alt = hero_image.alt | default: s.heading -%}
-            {{ hero_image | image_url: width: 1440 | image_tag: widths: '360, 480, 640, 828, 1080, 1440', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high', decoding: 'sync', alt: hero_alt }}
+            {{ hero_image | image_url: width: 1440 | image_tag: widths: '360, 480, 520, 640, 720, 828, 1080, 1440', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high', decoding: 'sync', alt: hero_alt }}
           </picture>
         {%- else -%}
           {{ 'hero-apparel-1' | placeholder_svg_tag }}
