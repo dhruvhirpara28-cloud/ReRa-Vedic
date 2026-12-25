@@ -388,38 +388,56 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 .card-gallery slideshow-arrows {
   mix-blend-mode: normal;
   align-items: center;
-  padding-inline: 10px;
+  padding-inline: 12px;
+  inset-inline: 0;
+  box-sizing: border-box;
 }
 .card-gallery slideshow-arrows .slideshow-control {
   width: 34px;
   height: 34px;
   min-width: 34px;
   min-height: 34px;
+  max-width: 34px;
+  max-height: 34px;
+  flex: none;
   padding: 0;
+  margin: 0;
   border-radius: 50%;
-  background: rgb(255 254 250 / 0.94);
-  border: 1px solid rgb(201 164 92 / 0.55);
+  background: #ffffff;
+  border: 1.5px solid var(--rv-gold, #c9a45c);
   color: var(--rv-green-deep, #173f2b);
-  box-shadow: 0 4px 12px rgb(23 63 43 / 0.2);
+  box-shadow: 0 6px 16px -4px rgb(23 63 43 / 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.card-gallery slideshow-arrows .slideshow-control .svg-wrapper {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
   display: grid;
   place-items: center;
-  opacity: 0.92;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, opacity 160ms ease;
 }
 .card-gallery slideshow-arrows .slideshow-control:is(:hover, :focus-visible) {
   background: var(--rv-green, #234d35);
   border-color: var(--rv-green, #234d35);
-  color: var(--rv-ivory, #f8f4e9);
+  color: #ffffff;
   opacity: 1;
-  transform: scale(1.06);
 }
 .card-gallery slideshow-arrows .slideshow-control:disabled {
-  opacity: 0.35;
+  background: #f5f2ea;
+  border-color: rgb(201 164 92 / 0.45);
+  color: rgb(23 63 43 / 0.35);
+  opacity: 1;
   pointer-events: none;
 }
 .card-gallery slideshow-arrows .slideshow-control svg {
   width: 15px;
   height: 15px;
+  margin: 0;
   display: block;
 }
 
