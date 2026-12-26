@@ -71,7 +71,11 @@
   .rv-trust__slider slideshow-container { position: relative; display: block; background: transparent; }
   .rv-trust__slider slideshow-arrows[position="center"] { mix-blend-mode: normal; align-items: center; }
   .rv-trust__slider slideshow-arrows .slideshow-control { display: grid; place-items: center; min-height: 44px; opacity: 1; color: var(--rv-green); }
-  .rv-trust__slider slideshow-arrows .slideshow-control:disabled { opacity: 0.35; }
+  .rv-trust__slider slideshow-arrows .slideshow-control:disabled,
+  .rv-trust__slider:not(:has(slideshow-slide + slideshow-slide)) slideshow-arrows {
+    visibility: hidden;
+    pointer-events: none;
+  }
   .rv-trust__slider .slideshow-control .svg-wrapper {
     width: 36px;
     height: 36px;
@@ -133,13 +137,14 @@
   }
   @container trust-strip (width < 800px) {
     .rv-trust__slider {
-      --slide-width: 78%;
+      --slide-width: 100%;
     }
     .rv-trust__slider slideshow-slides {
-      width: 100%;
-      padding-inline: 16px;
-      scroll-padding-inline: 16px;
-      gap: 12px;
+      width: calc(100% - 2 * var(--minimum-touch-target));
+      margin-inline: auto;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+      gap: var(--gap-sm);
       box-sizing: border-box;
     }
     .rv-trust__slider slideshow-slide {
@@ -150,11 +155,11 @@
       box-sizing: border-box;
     }
     .rv-trust__slider slideshow-arrows[position="center"] {
-      padding-inline: 6px;
+      padding-inline: 0;
       pointer-events: none;
     }
     .rv-trust__slider slideshow-arrows .slideshow-control {
-      width: 38px;
+      width: var(--minimum-touch-target);
       padding: 0;
       pointer-events: auto;
     }
@@ -180,9 +185,6 @@
     .rv-trust__sub { font-size: clamp(13px, 3.6cqi, 14px); margin-block-start: 3px; }
   }
   @container trust-strip (width < 390px) {
-    .rv-trust__slider {
-      --slide-width: 82%;
-    }
     .rv-trust__icon { width: 40px; }
     .rv-trust__icon svg { width: 21px; height: 21px; }
     .rv-trust__item { gap: 10px; }
