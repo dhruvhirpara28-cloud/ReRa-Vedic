@@ -159,11 +159,13 @@
     </p>
 
     {% if resource_type == 'product' %}
+      {% assign search_sale_first = false %}
       {% assign show_search_unit_price = true %}
       {% if product_view_context == 'search' %}
+        {% assign search_sale_first = true %}
         {% assign show_search_unit_price = false %}
       {% endif %}
-      {% render 'price', product_resource: resource, show_unit_price: show_search_unit_price %}
+      {% render 'price', product_resource: resource, show_unit_price: show_search_unit_price, show_sale_price_first: search_sale_first %}
       {% if product_view_context == 'search' %}
         {% assign search_variant = resource.selected_or_first_available_variant %}
         <form
