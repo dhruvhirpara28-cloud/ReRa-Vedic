@@ -21,7 +21,11 @@
       <div class="rv-split__media">
         {%- if s.show_ring -%}<span class="rv-split__ring" aria-hidden="true"></span>{%- endif -%}
         <div class="rv-split__frame">
+          {%- assign story_photo = s.image -%}
           {%- if s.image_preset == 'two-blends' -%}
+            {%- assign story_photo = images['rv-philosophy-two-blends.jpg'] -%}
+          {%- endif -%}
+          {%- if s.image_preset == 'two-blends' and story_photo == blank -%}
             <img
               src="{{ 'rv-philosophy-two-blends.jpg' | asset_url }}"
               alt="{{ s.heading | escape }}"
@@ -30,9 +34,9 @@
               width="864"
               height="1152"
             >
-          {%- elsif s.image != blank -%}
-            {% assign story_alt = s.image.alt | default: s.heading %}
-            {{ s.image | image_url: width: 900 | image_tag: widths: '360, 480, 600, 720, 900, 1100', sizes: '(min-width: 990px) 45vw, (max-width: 749px) calc(100vw - 32px), 90vw', loading: 'lazy', decoding: 'async', alt: story_alt }}
+          {%- elsif story_photo != blank -%}
+            {% assign story_alt = story_photo.alt | default: s.heading %}
+            {{ story_photo | image_url: width: 1100 | image_tag: widths: '360, 480, 600, 720, 900, 1100', sizes: '(min-width: 990px) 45vw, (max-width: 749px) calc(100vw - 32px), 90vw', loading: 'lazy', decoding: 'async', alt: story_alt }}
           {%- else -%}
             {{ 'lifestyle-1' | placeholder_svg_tag }}
           {%- endif -%}

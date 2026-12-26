@@ -51,19 +51,21 @@
   endif
   assign has_bg_media = false
   assign bg_asset_name = ''
+  assign background_photo = s.bg_image
   if s.bg_image != blank or s.bg_preset == 'collection'
     assign has_bg_media = true
     if s.bg_image == blank and s.bg_preset == 'collection'
       assign bg_asset_name = 'rv-collection-hero.jpg'
+      assign background_photo = images[bg_asset_name]
     endif
   endif
 -%}
 <div id="rv-{{ section.id }}" class="rv-section rv-phero rv-phero--{{ s.align }}{% if has_media %} rv-phero--has-media{% endif %}{% if has_bg_media %} rv-phero--has-bg rv-on-dark{% endif %} {{ vis }}" style="{% render 'rv-section-style', s: s %}">
   {%- if has_bg_media -%}
     <div class="rv-phero__bg" aria-hidden="true">
-      {%- if s.bg_image != blank -%}
+      {%- if background_photo != blank -%}
         {{
-          s.bg_image
+          background_photo
           | image_url: width: 2200
           | image_tag:
             widths: '480, 750, 1100, 1500, 1920, 2200',

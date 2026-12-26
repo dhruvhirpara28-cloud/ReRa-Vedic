@@ -33,7 +33,10 @@
   assign photo = images[filename]
   if graphic != blank
     assign photo = nil
-    assign large = graphic | asset_url
+    if mix == '7'
+      assign graphic = graphic | replace: '.svg', '-table.svg'
+    endif
+    assign large = graphic | file_url
     if alt != blank
       assign alt = alt | append: ' — ' | append: description
     endif

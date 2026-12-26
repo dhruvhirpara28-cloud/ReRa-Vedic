@@ -22,7 +22,8 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign page_summary = product.description | default: collection.description | default: article.excerpt_or_content | default: page.content
+  assign og_description = page_description | default: page_summary | default: shop.description | default: shop.name | strip_html | strip_newlines | strip | truncate: 160
 
   if request.page_type == 'index'
     assign og_title = settings.vedic_seo | default: og_title
@@ -71,6 +72,9 @@
   assign social_image = page_image | default: images['reara-seeds-1536.jpg'] | default: settings.logo
 -%}
 {%- if social_image -%}
+  {%- assign social_width = social_image.width | at_most: 1200 -%}
+  {%- assign social_height = social_width | divided_by: social_image.aspect_ratio | round -%}
+  <meta property="og:image:alt" content="{{ social_image.alt | default: og_title | escape }}">
   <meta
     property="og:image"
     content="https:{{ social_image | image_url: width: 1200 }}"
@@ -81,11 +85,11 @@
   >
   <meta
     property="og:image:width"
-    content="{{ social_image.width | default: 1200 }}"
+    content="{{ social_width }}"
   >
   <meta
     property="og:image:height"
-    content="{{ social_image.height | default: 800 }}"
+    content="{{ social_height }}"
   >
   <meta
     name="twitter:image"
@@ -139,12 +143,9 @@
   href="{{ canonical_url }}"
 >
 
-{%- unless request.page_type == 'search' or request.page_type == 'password' or request.page_type == 'cart' or request.page_type == '404' -%}
-  <meta
-    name="robots"
-    content="index, follow"
-  >
-{%- endunless -%}
+{%- if request.page_type == 'search' or request.page_type == 'cart' or request.page_type == '404' or request.page_type == 'password' -%}
+  <meta name="robots" content="noindex,follow">
+{%- endif -%}
 
 {%- assign meta_desc = og_description | strip_html | strip_newlines | strip | truncate: 160 -%}
 {%- if meta_desc != blank -%}

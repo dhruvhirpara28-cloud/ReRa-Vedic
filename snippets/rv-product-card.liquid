@@ -235,6 +235,16 @@
     text-transform: uppercase;
     white-space: nowrap;
   }
+  @container (width < 340px) {
+    .rv-blend .rv-price { gap: var(--padding-2xs); }
+    .rv-blend .rv-price__now { font-size: var(--rv-price-size); }
+    .rv-blend .rv-price__was { font-size: var(--font-size--xs); }
+    .rv-blend [data-rv-discount]:not(:empty) {
+      font-size: var(--font-size--2xs);
+      padding-inline: var(--padding-xs);
+      letter-spacing: normal;
+    }
+  }
   .rv-blend__actions { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: .65rem; margin-block-start: .35rem; }
   .rv-blend__actions :is(product-form-component, form, add-to-cart-component) { display: grid; min-width: 0; margin: 0; }
   .rv-blend__actions :is(.rv-blend__add, .rv-blend__view) {
