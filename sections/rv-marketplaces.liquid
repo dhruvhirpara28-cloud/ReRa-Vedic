@@ -3,11 +3,14 @@
   @example Home page above the newsletter
 {% endcomment %}
 <div class="rv-markets">
+  {% if section.settings.heading != blank %}
+    <h2 class="rv-h3">{{ section.settings.heading | escape }}</h2>
+  {% endif %}
   {% for brand in (1..2) %}
     {% liquid
       assign logo = section.settings.flipkart
       assign name = 'Flipkart'
-      assign file = 'rv-flipkart.svg'
+      assign file = 'rv-flipkart-bag.png'
       if brand == 2
         assign logo = section.settings.amazon
         assign name = 'Amazon'
@@ -16,6 +19,8 @@
     %}
     {% if logo %}
       {{ logo | image_url: width: 480 | image_tag: widths: '160, 320, 480', sizes: '160px', loading: 'lazy', alt: name }}
+    {% elsif brand == 1 %}
+      <img class="rv-markets__bag" src="{{ file | asset_url }}" alt="{{ name }}" width="364" height="97" loading="lazy">
     {% else %}
       <img src="{{ file | asset_url }}" alt="{{ name }}" width="160" height="54" loading="lazy">
     {% endif %}
@@ -26,9 +31,20 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(var(--gap-lg), 8vw, 5rem);
+    flex-wrap: wrap;
+    gap: var(--gap-lg) 4vw;
     padding-block: var(--padding-2xl);
     background: var(--rv-white);
+  }
+  .rv-markets .rv-h3 {
+    flex-basis: 100%;
+    text-align: center;
+    margin: 0;
+    color: var(--rv-green-deep);
+  }
+  .rv-markets .rv-markets__bag {
+    width: min(52vw, 15rem);
+    height: auto;
   }
   .rv-markets img {
     width: min(34vw, 10rem);
@@ -40,6 +56,7 @@
 {
   "name": "t:content.logo",
   "settings": [
+    { "type": "text", "id": "heading", "label": "t:settings.heading" },
     { "type": "image_picker", "id": "flipkart", "label": "t:settings.image" },
     { "type": "image_picker", "id": "amazon", "label": "t:settings.image" }
   ]

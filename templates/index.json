@@ -273,7 +273,7 @@
     },
     "marketplaces": {
       "type": "rv-marketplaces",
-      "settings": {}
+      "settings": { "heading": "Find ReRa Vedic Online" }
     },
     "newsletter": {
       "type": "rv-newsletter",
