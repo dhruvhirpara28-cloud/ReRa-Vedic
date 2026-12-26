@@ -177,14 +177,8 @@
                       style="--ratio:{{ ratio }};"
                     >
                       {%- liquid
-                        capture line_mix
-                          render 'seed-mix-key', item: item.product
-                        endcapture
-                        if line_mix != blank
-                          render 'seed-mix-image', mix: line_mix, position: 1, alt: item.product.title, sizes: '120px', class: 'cart-items__media-image border-style', style: border_override
-                        else
-                          echo item.image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
-                        endif
+                        assign cart_img_alt = item.image.alt | default: item.product.title
+                        echo item.image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override, alt: cart_img_alt, loading: 'lazy', decoding: 'async'
                       -%}
                     </a>
                   {%- endif %}

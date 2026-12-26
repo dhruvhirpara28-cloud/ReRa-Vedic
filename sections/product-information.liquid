@@ -52,9 +52,6 @@
       aria-label="{{ 'products.product.sticky_add_to_cart' | t }}"
     >
       {% liquid
-        capture sticky_mix
-          render 'seed-mix-key', item: product
-        endcapture
         assign image_to_show = current_variant.featured_image | default: product.featured_image
       %}
       {% if image_to_show %}
@@ -62,22 +59,19 @@
           class="sticky-add-to-cart__image"
         >
           {% assign image_alt = image_to_show.alt | default: product.title | escape %}
-          {% if sticky_mix != blank %}
-            {% render 'seed-mix-image', mix: sticky_mix, position: 1, alt: product.title, sizes: '60px', class: 'sticky-add-to-cart__image-img', image_ref: 'productImage' %}
-          {% else %}
-            {{
-              image_to_show
-              | image_url: width: 120
-              | image_tag:
-                loading: 'lazy',
-                alt: image_alt,
-                class: 'sticky-add-to-cart__image-img',
-                data-testid: 'sticky-product-image',
-                srcset: null,
-                sizes: null,
-                ref: 'productImage'
-            }}
-          {% endif %}
+          {{
+            image_to_show
+            | image_url: width: 120
+            | image_tag:
+              loading: 'lazy',
+              decoding: 'async',
+              alt: image_alt,
+              class: 'sticky-add-to-cart__image-img',
+              data-testid: 'sticky-product-image',
+              srcset: null,
+              sizes: null,
+              ref: 'productImage'
+          }}
         </div>
       {% endif %}
 
