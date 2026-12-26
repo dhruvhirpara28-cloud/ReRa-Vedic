@@ -33,11 +33,11 @@
                 assign filename = b.image.src | split: '?' | first | split: '/' | last
                 case filename
                   when 'rv-wellness-women.jpg'
-                    echo b.image | image_url: crop: 'region', crop_left: 1640, crop_top: 210, crop_width: 736, crop_height: 1104, width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
+                    echo b.image | image_url: crop: 'region', crop_left: 1640, crop_top: 210, crop_width: 736, crop_height: 1104, width: 736 | image_tag: widths: '300, 450, 600, 736', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
                   when 'rv-wellness-men.jpg'
-                    echo b.image | image_url: crop: 'region', crop_left: 350, crop_top: 0, crop_width: 920, crop_height: 1380, width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
+                    echo b.image | image_url: crop: 'region', crop_left: 350, crop_top: 0, crop_width: 920, crop_height: 1380, width: 920 | image_tag: widths: '300, 450, 600, 750, 920', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
                   else
-                    echo b.image | image_url: width: 600 | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
+                    echo b.image | image_url: width: 1440 | image_tag: widths: '300, 450, 600, 750, 920, 1100, 1440', sizes: '(min-width: 1100px) 460px, (min-width: 740px) 42vw, 94vw', loading: 'lazy', alt: ''
                 endcase
               %}
               {% endif %}

@@ -72,10 +72,10 @@
   }
 
   .rv-footer-bg--dark {
-    background-color: #234d35;
+    background-color: var(--color-background);
     background-image: radial-gradient(ellipse 46% 62% at 88% 36%, rgb(201 164 92 / 0.1), transparent 64%),
       radial-gradient(ellipse 42% 58% at 10% 78%, rgb(143 166 140 / 0.09), transparent 62%),
-      linear-gradient(180deg, #234d35 0%, #1c3d2a 58%, #163122 100%);
+      linear-gradient(180deg, transparent, rgb(0 0 0 / .18) 58%, rgb(0 0 0 / .36));
   }
 
   /* Grid layout */
@@ -247,8 +247,8 @@
 
   .footer-content--dark.footer-content--columns > .group-block:last-child .text-block a:hover,
   .footer-content--dark.footer-content--columns > .group-block:last-child .text-block a:focus-visible {
-    color: var(--rv-gold, #c9a45c);
-    text-decoration-color: var(--rv-gold, #c9a45c);
+    color: var(--rv-gold);
+    text-decoration-color: var(--rv-gold);
   }
 
   .footer-content--columns > .group-block:last-child .text-block a[href^='tel:']::before,
@@ -257,7 +257,7 @@
     flex: none;
     width: 15px;
     height: 15px;
-    background-color: var(--rv-gold, #c9a45c);
+    background-color: var(--rv-gold);
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-position: center;
     -webkit-mask-size: contain;
@@ -303,8 +303,8 @@
 
   .footer-content .social-icons__icon-wrapper a:hover,
   .footer-content .social-icons__icon-wrapper a:focus-visible {
-    background: var(--rv-gold, #c9a45c);
-    border-color: var(--rv-gold, #c9a45c);
+    background: var(--rv-gold);
+    border-color: var(--rv-gold);
     color: #231d15;
     transform: translateY(-2px);
   }
@@ -336,7 +336,7 @@
   .footer-content--dark a:focus-visible,
   .footer-content--dark button:focus-visible,
   .footer-content--dark summary:focus-visible {
-    outline: 2px solid var(--rv-gold, #c9a45c);
+    outline: 2px solid var(--rv-gold);
     outline-offset: 3px;
   }
 

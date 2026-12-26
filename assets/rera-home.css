@@ -1,4 +1,4 @@
-/* RERA VEDIC homepage system. Tokens come from snippets/rv-brand-vars.liquid. */
+/* ReRa Vedic shared storefront styles. Tokens come from snippets/rv-brand-vars.liquid. */
 
 .rv-section {
   --rv-bg: var(--rv-ivory);
@@ -336,7 +336,6 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 750px) { .rv-enjoy__title { font-size: 22px; } }
 .rv-enjoy__text { font-size: 14px; color: var(--rv-brown-soft); margin: 0; text-wrap: pretty; }
 
-/* ---------- Reviews ---------- */
 /* ---------- Blog ---------- */
 .rv-blog__card { display: flex; flex-direction: column; }
 .rv-blog__media { aspect-ratio: 3 / 2; }
@@ -370,19 +369,88 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 
 /* ---------- Newsletter ---------- */
 .rv-on-dark { --rv-fg: var(--rv-ivory); }
-.rv-news__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; max-width: 680px; margin-inline: auto; }
+.rv-news__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-inline: auto; }
 .rv-news__inner .rv-eyebrow { margin: 0; }
-.rv-news__form { width: 100%; margin-top: 8px; }
+.rv-news__form { width: 100%; margin: 0; }
 .rv-news__field { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 600px) { .rv-news__field { flex-direction: row; padding: 6px; border: 1px solid rgb(248 244 233 / 0.35); border-radius: var(--rv-card-radius); background: rgb(248 244 233 / 0.06); } }
-.rv-news__input { flex: 1; min-height: 50px; padding: 0 18px; border-radius: var(--rv-btn-radius); border: 1px solid rgb(248 244 233 / 0.5); background: var(--rv-ivory); color: var(--rv-brown); font: inherit; font-size: 16px; }
+.rv-news__input { flex: 1; min-width: 0; min-height: 50px; padding: 0 18px; border-radius: var(--rv-btn-radius); border: 1px solid rgb(248 244 233 / 0.5); background: var(--rv-ivory); color: var(--rv-brown); font: inherit; font-size: 16px; }
 @media (min-width: 600px) { .rv-news__input { border-color: transparent; } }
 .rv-news__input::placeholder { color: rgb(48 41 31 / 0.75); }
 .rv-news__msg { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 0; font-size: 15px; padding: 12px 16px; border-radius: var(--rv-btn-radius); }
 .rv-news__msg--ok { background: rgb(248 244 233 / 0.12); color: var(--rv-ivory); }
 .rv-news__msg--err { background: var(--rv-ivory); color: #8a1f11; }
 .rv-news__msg svg { width: 18px; height: 18px; flex: none; }
-.rv-news__fine { font-size: 13px; opacity: 0.92; margin: 4px 0 0; }
+.rv-news__fine { font-size: 13px; opacity: 0.92; margin: 10px 0 0; }
+
+.rv-news :is(.rv-decor--center-left, .rv-decor--center-right) {
+  width: min(var(--rv-decor-size), max(78px, (100vw - var(--rv-max)) / 2));
+}
+.rv-news .rv-decor--center-left { left: -1%; }
+.rv-news .rv-decor--center-right { right: -1%; }
+@media (max-width: 1599px) {
+  .rv-news .rv-decor { opacity: min(.08, var(--rv-decor-opacity)); }
+}
+.rv-news--dark {
+  border-block-start: 1px solid color-mix(in srgb, var(--rv-gold) 35%, transparent);
+  background:
+    radial-gradient(ellipse 46% 95% at 88% 12%, rgb(201 164 92 / 0.14), transparent 68%),
+    radial-gradient(ellipse 36% 75% at 10% 30%, rgb(143 166 140 / 0.08), transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb, var(--rv-bg) 90%, #2f6848) 0%, var(--rv-bg) 100%);
+}
+.rv-news--dark .rv-container {
+  max-width: calc(var(--page-content-width, 90rem) + var(--page-margin, 40px) * 2);
+  padding-inline: var(--page-margin, clamp(16px, 4vw, 40px));
+}
+.rv-news .rv-news__inner {
+  padding-block-end: clamp(26px, 3vw, 36px);
+  border-block-end: 1px solid rgb(201 164 92 / 0.24);
+}
+.rv-news:not(.rv-news--dark) .rv-news__inner {
+  border-block-end-color: color-mix(in srgb, currentColor 20%, transparent);
+}
+.rv-news__copy { display: grid; gap: 8px; }
+.rv-news--dark .rv-news__copy .rv-eyebrow { color: var(--rv-gold); letter-spacing: 0.2em; font-size: 12px; font-weight: 600; }
+.rv-news__copy .rv-lede { color: var(--rv-fg); opacity: 0.86; }
+.rv-news:not(.rv-news--dark) .rv-news__copy :is(.rv-lede, .rv-eyebrow) { color: var(--rv-fg); }
+.rv-news__signup { width: 100%; max-width: 540px; min-width: 0; align-self: center; }
+.rv-news--dark .rv-news__field {
+  border-color: rgb(201 164 92 / 0.36);
+  background: rgb(248 244 233 / 0.07);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.rv-news--dark .rv-news__field:focus-within {
+  border-color: var(--rv-gold);
+  box-shadow: 0 0 0 3px rgb(201 164 92 / 0.2);
+}
+.rv-news__input:focus-visible { outline: 2px solid var(--rv-gold); outline-offset: 2px; }
+.rv-news__signup .rv-news__field button {
+  background: var(--rv-gold);
+  color: var(--rv-brown);
+  border-color: var(--rv-gold);
+  font-weight: 600;
+  padding-inline: 26px;
+  white-space: nowrap;
+}
+.rv-news__signup .rv-news__field button:is(:hover, :focus-visible) {
+  background: #d8b46c;
+  border-color: #d8b46c;
+  color: #1c1710;
+}
+@media (min-width: 990px) {
+  .rv-news .rv-news__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 64px);
+    text-align: start;
+  }
+  .rv-news__signup { justify-self: end; }
+  .rv-news__signup .rv-news__fine { text-align: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-news--dark .rv-news__field { transition: none; }
+}
 
 /* ---------- Product Card Gallery Arrows (Collection & Search) ---------- */
 .card-gallery slideshow-arrows {
@@ -397,9 +465,9 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
   flex: none;
   padding: 0;
   border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid var(--rv-gold, #c9a45c);
-  color: var(--rv-green-deep, #173f2b);
+  background: var(--rv-white);
+  border: 1.5px solid var(--rv-gold);
+  color: var(--rv-green-deep);
   box-shadow: 0 6px 16px -4px rgb(23 63 43 / 0.28);
   display: grid;
   place-items: center;
@@ -413,9 +481,9 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
   place-items: center;
 }
 .card-gallery slideshow-arrows .slideshow-control:is(:hover, :focus-visible) {
-  background: var(--rv-green, #234d35);
-  border-color: var(--rv-green, #234d35);
-  color: #ffffff;
+  background: var(--rv-green);
+  border-color: var(--rv-green);
+  color: var(--rv-white);
   opacity: 1;
 }
 .card-gallery slideshow-arrows .slideshow-control:disabled {

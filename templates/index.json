@@ -276,19 +276,24 @@
       "settings": {
         "pad_bottom": 0,
         "pad_bottom_m": 0,
-        "decor_show": false,
-        "decor2_show": false,
+        "decor_show": true,
+        "decor_name": "branch",
+        "decor_position": "center-left",
+        "decor_size": 240,
+        "decor2_show": true,
+        "decor2_name": "branch",
+        "decor2_position": "center-right",
         "pattern_show": false,
         "bg_color": "#234D35",
         "text_color": "#F8F4E9",
         "decor_color": "#C9A45C",
-        "decor_opacity": 12,
+        "decor_opacity": 32,
         "pad_top": 32,
         "pad_top_m": 24,
         "eyebrow": "STAY IN TOUCH",
         "note": "",
-        "heading": "Fresh blends & kitchen updates",
-        "text": "Share your email for new seed mix launches, simple snack ideas and occasional offers from ReRa Vedic."
+        "heading": "From the ReRa Vedic kitchen",
+        "text": "Get easy seed mix recipes, new launches and occasional offers in your inbox."
       }
     },
     "quiz": {

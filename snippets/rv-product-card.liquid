@@ -50,17 +50,17 @@
     {%- if product.featured_media -%}
       {% assign feat_alt = product.featured_media.alt | default: product.title %}
       {% if mix != blank %}
-        {% assign feat_sizes = '(max-width: 749px) calc(100vw - 64px), (max-width: 1100px) 44vw, 470px' %}
+        {% assign feat_sizes = '(max-width: 749px) calc(100vw - 64px), (max-width: 1440px) 46vw, 660px' %}
       {% else %}
         {% assign feat_sizes = img_sizes %}
       {% endif %}
-      {{ product.featured_media | image_url: width: 960 | image_tag: widths: '300, 450, 600, 800, 960', sizes: feat_sizes, loading: 'lazy', decoding: 'async', alt: feat_alt }}
+      {{ product.featured_media | image_url: width: 1440 | image_tag: widths: '300, 450, 600, 800, 960, 1200, 1440', sizes: feat_sizes, loading: 'lazy', decoding: 'async', alt: feat_alt }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
     {%- if mix == blank and show_secondary and product.media.size > 1 -%}
       {% assign sec_alt = product.media[1].alt | default: product.title %}
-      {{ product.media[1] | image_url: width: 900 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: sec_alt }}
+      {{ product.media[1] | image_url: width: 1440 | image_tag: class: 'rv-pcard__img2', widths: '300, 450, 600, 800, 960, 1200, 1440', sizes: img_sizes, loading: 'lazy', decoding: 'async', alt: sec_alt }}
     {%- endif -%}
     <span class="rv-pcard__badges">
       <span class="rv-badge" data-rv-sale {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ 'rera.sale' | t }}</span>
