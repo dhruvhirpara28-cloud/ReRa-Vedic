@@ -477,7 +477,7 @@
     transform-origin: center;
 
     &:hover {
-      transform: translateY(-2px);
+      transform: none;
       box-shadow: 0 4px 8px rgb(0 0 0 / var(--opacity-5));
     }
 
@@ -561,6 +561,8 @@
   }
 
   #search-modal .search-input {
+    min-height: var(--minimum-touch-target);
+    padding-block: var(--padding-xs);
     color: var(--rv-green-deep);
     font-family: var(--font-body--family);
     font-size: 1rem;
@@ -751,7 +753,7 @@
     --resource-card-secondary-image-opacity: 0;
     --resource-card-primary-image-opacity: 1;
     border-color: var(--rv-gold);
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: 0 14px 28px -20px rgb(23 63 43 / 0.45);
   }
 
@@ -893,12 +895,12 @@
     width: fit-content;
   }
 
-  #search-modal .predictive-search-results__card:only-child:has([data-resource-type='collection']) {
+  #search-modal .predictive-search-results__card:has([data-resource-type='collection']) {
     width: 100%;
   }
 
   #search-modal .resource-card[data-resource-type='collection'] {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     gap: var(--padding-sm);
     padding: var(--rv-card-inset);
@@ -916,7 +918,8 @@
       min-width: 0;
       padding: 0;
       gap: var(--padding-2xs);
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
       overflow-wrap: anywhere;
     }
 
@@ -935,7 +938,8 @@
     .resource-card__media {
       flex: none;
       width: auto;
-      height: var(--minimum-touch-target);
+      height: auto;
+      max-width: 100%;
       aspect-ratio: auto;
     }
 
@@ -947,8 +951,9 @@
     }
 
     .resource-card__collection-image {
-      width: var(--minimum-touch-target);
-      height: 100%;
+      width: min(26vw, 7rem);
+      height: auto;
+      aspect-ratio: 1;
       border-radius: var(--rv-btn-radius);
       object-fit: contain;
     }
@@ -956,6 +961,9 @@
     .resource-card__collection-image:nth-child(n+3) { display: none; }
 
     &::after {
+      position: absolute;
+      inset-inline-end: var(--padding-xs);
+      inset-block-end: var(--padding-lg);
       content: '';
       inline-size: var(--padding-xs);
       block-size: var(--padding-xs);
@@ -1018,9 +1026,14 @@
       font-size: 0.9rem;
     }
 
+    #search-modal .predictive-search__search-button,
     #search-modal .rv-search-atc__btn {
-      min-height: 38px;
-      font-size: 0.75rem;
+      min-height: var(--rv-control-height);
+      padding-block: var(--padding-xs);
+    }
+
+    #search-modal .rv-search-atc__btn {
+      font-size: var(--font-size--2xs);
       padding: 0 8px;
     }
   }

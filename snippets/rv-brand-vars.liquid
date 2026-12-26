@@ -42,4 +42,31 @@
     --rv-card-radius: {{ settings.rv_card_radius | default: 12 }}px;
     --rv-paper: {% if settings.rv_paper_texture %}1{% else %}0{% endif %};
   }
+
+  @media (max-width: 749px) {
+    :root {
+      --rv-control-height: var(--minimum-touch-target);
+      --height-buy-buttons: var(--rv-control-height);
+      --rv-card-action-height: var(--rv-control-height);
+      --button-padding-block: var(--padding-xs);
+    }
+
+    :root body :is(.rv-btn, .button, .button-secondary, .rv-blend__add, .rv-blend__view,
+      .rv-news__input, .rv-field input, .rv-field select, .rv-404__search input,
+      .rv-search-hero input[type="search"], input.field__input, select.field__input,
+      .rv-blend__actions .rv-blend__view):not(.button-unstyled, [type="checkbox"], [type="radio"], [type="hidden"]) {
+      box-sizing: border-box;
+      min-height: var(--rv-control-height);
+      padding-block: var(--button-padding-block);
+      line-height: 1.25;
+    }
+
+    :root body .facets-toggle__button {
+      min-height: var(--rv-control-height);
+    }
+
+    .rv-blend .rv-blend__actions {
+      grid-template-columns: minmax(0, 1fr) var(--rv-control-height);
+    }
+  }
 </style>
