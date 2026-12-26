@@ -123,6 +123,10 @@
   .rv-wellness__portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
   .rv-wellness__body { min-width: 0; padding: clamp(18px, 3cqi, 36px); align-self: center; }
   .rv-wellness__body .rv-h3 { font-size: clamp(27px, 3.4cqi, 38px); }
+  @container wellness (width < 680px) {
+    .rv-wellness__body { align-self: start; padding: var(--padding-md); }
+    .rv-wellness__body .rv-h3 { margin-block: 0; }
+  }
   @container wellness (width >= 680px) {
     .rv-wellness__panel:has(.rv-wellness__portrait) { grid-template-columns: 43% minmax(0, 1fr); grid-template-rows: auto; }
     .rv-wellness__portrait { aspect-ratio: auto; max-height: none; min-height: 48cqi; }

@@ -9,7 +9,8 @@
   :root {
     --rv-weight-bold: bold;
     --rv-price-size: var(--font-size--lg);
-    --rv-card-action-height: var(--minimum-touch-target);
+    --rv-card-action-height: calc(var(--minimum-touch-target) - 4px);
+    --rv-card-inset: 0.625rem;
     --rv-green: {{ settings.rv_green | default: '#234D35' }};
     --rv-green-deep: {{ settings.rv_green | default: '#234D35' | color_darken: 8 }};
     --rv-ivory: {{ settings.rv_ivory | default: '#F8F4E9' }};

@@ -250,13 +250,22 @@
     .rv-ing__nutrients { grid-template-columns: 1fr; }
   }
   @media (max-width: 749px) {
+    .rv-ing__slider slideshow-container { overflow: visible; }
     .rv-ing__slider slideshow-slides { width: 100%; }
     .rv-ing__slider slideshow-arrows[position="center"] {
-      inset: 52px 0 auto;
-      height: var(--minimum-touch-target);
-      padding-inline: var(--padding-xs);
+      inset: 0;
+      height: 100%;
+      padding-inline: 0;
       z-index: 2;
     }
+    .rv-ing__slider .slideshow-control .svg-wrapper {
+      width: 26px;
+      height: 26px;
+      box-shadow: 0 0 0 1px var(--rv-ivory);
+    }
+    .rv-ing__slider .slideshow-control svg { width: 14px; height: 14px; }
+    .rv-ing__slider slideshow-arrows .slideshow-control:first-child { margin-inline-start: -20px; }
+    .rv-ing__slider slideshow-arrows .slideshow-control:last-child { margin-inline-end: -20px; }
     .rv-ing--blend .rv-ing__item { margin-inline: 0; width: 100%; }
     .rv-ing--blend .rv-ing__index { inset-block-start: 8px; }
     .rv-ing--blend .rv-ing__circle { max-width: min(104px, 60%); }

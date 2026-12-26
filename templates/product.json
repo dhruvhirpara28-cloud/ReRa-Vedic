@@ -575,7 +575,7 @@
         "pad_top": 48,
         "pad_bottom": 48,
         "pad_top_m": 28,
-        "pad_bottom_m": 28,
+        "pad_bottom_m": 0,
         "decor_show": false,
         "decor_name": "plant",
         "decor_position": "top-left",
