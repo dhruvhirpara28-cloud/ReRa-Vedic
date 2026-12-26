@@ -5,12 +5,10 @@
   {% render 'blend-nav-products', products: block.settings.shop_products %}
 {% enddoc %}
 {% for item in products %}
-  {% capture mix %}{% render 'seed-mix-key', item: item %}{% endcapture %}
   <a class="blend-nav__product" href="{{ item.url }}">
-    {% if mix != blank %}
-      {% render 'seed-mix-image', mix: mix, position: 1, alt: item.title, sizes: '104px' %}
-    {% elsif item.featured_image %}
-      {{ item.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.title }}
+    {% if item.featured_image %}
+      {% assign nav_img_alt = item.featured_image.alt | default: item.title %}
+      {{ item.featured_image | image_url: width: 240 | image_tag: widths: '104, 160, 240', sizes: '104px', loading: 'lazy', decoding: 'async', alt: nav_img_alt }}
     {% endif %}
     <span>{{ item.title | escape }}
       <small>{% if item.available %}{{ item.price_min | money_with_currency }}{% else %}{{ 'content.product_badge_sold_out' | t }}{% endif %}</small>

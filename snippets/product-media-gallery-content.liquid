@@ -124,21 +124,6 @@
   else
     assign sorted_media = selected_product.media
   endif
-  capture mix
-    render 'seed-mix-key', item: selected_product
-  endcapture
-  if mix != blank
-    assign sorted_media = sorted_media | slice: 0, 7
-    if sorted_media.size >= 2
-      # Keep gallery, thumbnails and zoom aligned with the two theme graphics.
-      assign lead = sorted_media | slice: 0, 2
-      assign tail = sorted_media | slice: 2, 5
-      assign slot = sorted_media | slice: 0, 1
-      assign sorted_media = lead | concat: slot | concat: slot | concat: tail
-      assign mix = mix | append: '-gallery'
-      assign animate_arrows = false
-    endif
-  endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
@@ -361,7 +346,7 @@
   </div>
 {% else %}
   <media-gallery
-    {% if mix != blank %}data-rv-blend="{{ mix }}"{% endif %}
+    data-rv-gallery
     class="
       spacing-style
       sticky-content
@@ -394,10 +379,10 @@
           {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
             <div
               class="product-media-constraint-wrapper">
-              {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+              {%- render 'product-media', selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
             </div>
           {% else %}
-            {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+            {%- render 'product-media', selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
           {% endif %}
         {% endcapture %}
         {% capture class %}
@@ -433,7 +418,6 @@
             style: slideshow_controls_style,
             item_count: sorted_media.size,
             thumbnails: sorted_media,
-            mix: mix,
             controls_on_media: controls_on_media,
             pagination_position: pagination_position,
             aspect_ratio: block_settings.aspect_ratio,
@@ -447,7 +431,6 @@
             style: block_settings.slideshow_mobile_controls_style,
             item_count: sorted_media.size,
             thumbnails: sorted_media,
-            mix: mix,
             controls_on_media: mobile_controls_on_media,
             pagination_position: 'center',
             aspect_ratio: block_settings.aspect_ratio,
@@ -459,11 +442,7 @@
 
     {% if render_slideshow_arrows %}
       {% capture slideshow_arrows %}
-        {% if mix != blank %}
-          {% render 'slideshow-arrows', icon_style: 'chevron', icon_shape: 'circle' %}
-        {% else %}
-          {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: block_settings.icons_style %}
-        {% endif %}
+        {% render 'slideshow-arrows', icon_style: 'chevron', icon_shape: 'circle' %}
       {% endcapture %}
     {% endif %}
 
@@ -515,10 +494,10 @@
             -%}
             {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
               <div class="product-media-constraint-wrapper">
-                {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+                {%- render 'product-media', selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
               </div>
             {% else %}
-              {%- render 'product-media', mix: mix, position: forloop.index, selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+              {%- render 'product-media', selected_product: selected_product, media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
             {% endif %}
           </li>
         {% endfor %}
@@ -575,21 +554,17 @@
                         assign focal_point_style = 'object-position: ' | append: media.presentation.focal_point | append: ';'
                       endif
                     %}
-                    {% if mix != blank %}
-                      {% render 'seed-mix-image', mix: mix, position: forloop.index, alt: selected_product.title, sizes: '(max-width: 749px) 76px, 110px' %}
-                    {% else %}
-                      {{
-                        media.preview_image
-                        | image_url: width: 1024
-                        | image_tag:
-                          loading: 'lazy',
-                          sizes: '(max-width: 749px) 76px, 110px',
-                          widths: '120, 160, 240, 352',
-                          alt: media.alt,
-                          style: focal_point_style
-                        | escape
-                      }}
-                    {% endif %}
+                    {% assign thumb_alt = media.alt | default: selected_product.title %}
+                    {{
+                      media.preview_image
+                      | image_url: width: 1024
+                      | image_tag:
+                        loading: 'lazy',
+                        sizes: '(max-width: 749px) 76px, 110px',
+                        widths: '120, 160, 240, 352',
+                        alt: thumb_alt,
+                        style: focal_point_style
+                    }}
                   </button>
                 {%- endfor -%}
               {% endif %}
@@ -611,8 +586,6 @@
                 {% if media.media_type == 'image' %}
                   <drag-zoom-wrapper class="product-media__drag-zoom-wrapper">
                     {%- render 'product-media',
-                      mix: mix,
-                      position: forloop.index,
                       selected_product: selected_product,
                       media: media,
                       sizes: '100vw',
@@ -1096,12 +1069,12 @@
   slideshow-slide.product-media-container--tallest {
     content-visibility: visible;
   }
-  media-gallery[data-rv-blend] slideshow-arrows[position="center"] {
+  media-gallery[data-rv-gallery] slideshow-arrows[position="center"] {
     display: flex;
     mix-blend-mode: normal;
     padding-inline: 6px;
   }
-  media-gallery[data-rv-blend] slideshow-arrows .slideshow-control {
+  media-gallery[data-rv-gallery] slideshow-arrows .slideshow-control {
     display: grid;
     place-items: center;
     padding: 0;
@@ -1111,7 +1084,7 @@
     background: transparent;
     color: var(--rv-green-deep);
   }
-  media-gallery[data-rv-blend] slideshow-arrows .svg-wrapper {
+  media-gallery[data-rv-gallery] slideshow-arrows .svg-wrapper {
     width: 36px;
     height: 36px;
     padding: 9px;
@@ -1119,16 +1092,16 @@
     border-radius: 50%;
     box-shadow: 0 2px 10px #0002;
   }
-  media-gallery[data-rv-blend] slideshow-arrows button:hover .svg-wrapper {
+  media-gallery[data-rv-gallery] slideshow-arrows button:hover .svg-wrapper {
     background: var(--rv-green);
     color: var(--rv-ivory);
   }
   @media screen and (max-width: 749px) {
-    media-gallery[data-rv-blend] .slideshow-controls__thumbnails {
+    media-gallery[data-rv-gallery] .slideshow-controls__thumbnails {
       gap: 10px;
       padding-block: 10px 6px;
     }
-    media-gallery[data-rv-blend] .slideshow-controls__thumbnail {
+    media-gallery[data-rv-gallery] .slideshow-controls__thumbnail {
       width: clamp(62px, 16vw, 76px);
       border-radius: var(--rv-btn-radius, 6px);
     }

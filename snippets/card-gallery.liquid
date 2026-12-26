@@ -90,9 +90,6 @@
       aria-label="{{- product.title -}}"
     >
       {% liquid
-        capture mix
-          render 'seed-mix-key', item: product
-        endcapture
         assign featured_media = product.featured_media
 
         assign featured_media_loading = 'lazy'
@@ -136,11 +133,6 @@
           assign other_media = product.media | reject: 'src', product.featured_media
           assign media_list_to_show = product.featured_media | concat: other_media
 
-          if mix != blank
-            assign media_list_to_show = media_list_to_show | slice: 0, 6
-            assign generic_media_size = media_list_to_show.size
-            assign variant_images = nil
-          endif
           if product.media.size > 2 and generic_media_size > 0
             assign show_arrows = true
           endif
@@ -189,7 +181,7 @@
               assign class = media_class | replace: '[media_type]', media.media_type | append: media_class_suffix
 
               capture slideshow_children
-                render 'product-media', mix: mix, position: forloop.index, selected_product: product, media: media, sizes: sizes, loading: loading, preview_image_only: true
+                render 'product-media', selected_product: product, media: media, sizes: sizes, loading: loading, preview_image_only: true
               endcapture
 
               render 'slideshow-slide', slide_id: media.id, index: forloop.index0, hidden: hidden, class: class, attributes: attributes, children: slideshow_children, media_fit: media_fit
