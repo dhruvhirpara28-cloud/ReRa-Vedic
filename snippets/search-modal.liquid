@@ -595,7 +595,9 @@
   }
 
   #search-modal .predictive-search__close-modal-button {
+    position: relative;
     flex: none;
+    padding: 0;
     margin: 0;
     border: none;
     border-radius: var(--rv-btn-radius);
@@ -603,7 +605,15 @@
     color: var(--rv-ivory);
   }
 
+  #search-modal .predictive-search__close-modal-button > .svg-wrapper {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
+  }
+
   #search-modal .predictive-search__close-modal-button :is(.svg-wrapper, svg) {
+    display: block;
     width: var(--icon-size-lg);
     height: var(--icon-size-lg);
   }
