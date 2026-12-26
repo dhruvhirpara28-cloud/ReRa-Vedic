@@ -41,6 +41,10 @@
   box-sizing: border-box;
 }
 
+@media (max-width: 749px) {
+  .rv-container { padding-inline: var(--page-margin); }
+}
+
 /* Type */
 .rv-h1, .rv-h2, .rv-h3 {
   font-family: var(--font-heading--family);

@@ -80,8 +80,8 @@
   .cr h3 { font:clamp(1.3rem,2vw,1.8rem)/1.16 var(--font-heading--family); margin-block:.85rem .45rem; }
   .cr p { line-height:1.6; }
   .cr__cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1rem,2.3vw,2.5rem); text-align:start; }
-  .cr--challenge .cr__cards > div,.cr__quiz { background:var(--rv-ivory); padding:clamp(1rem,2vw,2rem); border-radius:1.35rem; }
-  .cr__cards img,.cr__photo { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:1.3rem; display:block; }
+  .cr--challenge .cr__cards > div,.cr__quiz { background:var(--rv-ivory); padding:clamp(1rem,2vw,2rem); border-radius:var(--rv-card-radius); }
+  .cr__cards img,.cr__photo { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:var(--rv-card-radius); display:block; }
   .cr.cr--challenge { padding-inline: clamp(14px, 3vw, 44px); }
   .cr--challenge .cr__inner { max-width: var(--rv-max, 90rem); }
   .cr--challenge .cr__cards { gap: clamp(12px, 1.4vw, 22px); }
@@ -107,7 +107,7 @@
   .cr__choices button {
     display:flex; align-items:center; justify-content:space-between; gap:1rem;
     text-align:start; color:inherit; background:var(--rv-white); font:inherit; font-weight:600;
-    border:1px solid var(--rv-sage); border-radius:.75rem; min-height:52px; padding:.75rem 1rem;
+    border:1px solid var(--rv-sage); border-radius:var(--rv-btn-radius); min-height:52px; padding:.75rem 1rem;
     text-decoration:none; cursor:pointer;
   }
   .cr__choices button::after { content:''; border-block-start:2px solid; border-inline-end:2px solid; width:8px; height:8px; flex:none; transform:rotate(45deg); }

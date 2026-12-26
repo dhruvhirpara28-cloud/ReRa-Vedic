@@ -125,12 +125,6 @@
     transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
   }
 
-  results-list .product-card .card-gallery,
-  results-list .product-card .product-media {
-    border-radius: var(--rv-card-radius, 12px);
-    overflow: hidden;
-  }
-
   results-list .product-card:is(:hover, :focus-within) .product-card__content {
     transform: translateY(-3px);
     border-color: rgb(201 164 92 / 0.65);
@@ -234,41 +228,6 @@
     width: 18px;
     height: 18px;
     flex: none;
-  }
-
-  @media (max-width: 749px) {
-    results-list .product-grid {
-      gap: 14px;
-    }
-
-    results-list .product-card__content {
-      padding: 10px 10px 16px;
-    }
-
-    results-list .product-card a[ref='productTitleLink'] p,
-    results-list .product-card [class*='product-title'] :is(a, p, h3) {
-      font-size: 16px;
-    }
-
-    results-list .product-card .price {
-      font-size: 16px;
-    }
-
-    results-list .product-card .compare-at-price {
-      font-size: 13px;
-    }
-
-    results-list .rv-blend__actions {
-      grid-template-columns: minmax(0, 1fr) 40px;
-      gap: 8px;
-      padding-block-start: 10px;
-    }
-
-    results-list .rv-blend__actions :is(.rv-blend__add, .rv-blend__view) {
-      min-height: 40px;
-      font-size: 0.78rem;
-      padding: 0.45rem 0.5rem;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
