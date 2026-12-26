@@ -1,0 +1,47 @@
+{% comment %}
+  Section contract. Display two marketplace images without links.
+  @example Home page above the newsletter
+{% endcomment %}
+<div class="rv-markets">
+  {% for brand in (1..2) %}
+    {% liquid
+      assign logo = section.settings.flipkart
+      assign name = 'Flipkart'
+      assign file = 'rv-flipkart.svg'
+      if brand == 2
+        assign logo = section.settings.amazon
+        assign name = 'Amazon'
+        assign file = 'rv-amazon.svg'
+      endif
+    %}
+    {% if logo %}
+      {{ logo | image_url: width: 480 | image_tag: widths: '160, 320, 480', sizes: '160px', loading: 'lazy', alt: name }}
+    {% else %}
+      <img src="{{ file | asset_url }}" alt="{{ name }}" width="160" height="54" loading="lazy">
+    {% endif %}
+  {% endfor %}
+</div>
+{% stylesheet %}
+  .rv-markets {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(var(--gap-lg), 8vw, 5rem);
+    padding-block: var(--padding-2xl);
+    background: var(--rv-white);
+  }
+  .rv-markets img {
+    width: min(34vw, 10rem);
+    height: min(12vw, 3.5rem);
+    object-fit: contain;
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "t:content.logo",
+  "settings": [
+    { "type": "image_picker", "id": "flipkart", "label": "t:settings.image" },
+    { "type": "image_picker", "id": "amazon", "label": "t:settings.image" }
+  ]
+}
+{% endschema %}
