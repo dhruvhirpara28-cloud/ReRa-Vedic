@@ -436,7 +436,7 @@
 
     .rv-rec .resource-list--grid[data-rv-rec-count='1'] .product-card a[ref='productTitleLink'] p,
     .rv-rec .resource-list--grid[data-rv-rec-count='1'] .product-card [class*='product-title'] :is(a, p, h3) {
-      font-size: clamp(20px, 1.5vw, 22px);
+      font-size: clamp(var(--font-size--xl), 1.5vw, calc(var(--font-size--xl) * 1.1));
       line-height: 1.2;
     }
 
@@ -445,11 +445,11 @@
     }
 
     .rv-rec .resource-list--grid[data-rv-rec-count='1'] .product-card .price {
-      font-size: 20px;
+      font-size: var(--font-size--xl);
     }
 
     .rv-rec .resource-list--grid[data-rv-rec-count='1'] .product-card .compare-at-price {
-      font-size: 18px;
+      font-size: var(--font-size--lg);
     }
 
     /* Centered 2- & 3-product grids */
