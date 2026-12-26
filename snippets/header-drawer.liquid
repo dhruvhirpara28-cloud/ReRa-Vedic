@@ -1543,7 +1543,7 @@
 
   /* ---------- ReRa Vedic Mobile Menu Drawer ---------- */
   .menu-drawer {
-    background-color: var(--rv-ivory, #f8f4e9);
+    background-color: var(--rv-ivory);
     border-inline-end: 1px solid rgb(201 164 92 / 0.35);
   }
 
@@ -1553,7 +1553,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 14px 15px;
-    background: linear-gradient(135deg, #173f2b 0%, #234d35 100%);
+    background: linear-gradient(135deg, var(--rv-green-deep) 0%, var(--rv-green) 100%);
     border-block-end: 2px solid rgb(201 164 92 / 0.55);
     flex-shrink: 0;
   }
@@ -1561,7 +1561,7 @@
   .rv-mdrawer__brand {
     display: inline-flex;
     align-items: center;
-    color: var(--rv-ivory, #f8f4e9);
+    color: var(--rv-ivory);
     font-family: var(--font-heading--family);
     font-size: 1.25rem;
     text-decoration: none;
@@ -1589,12 +1589,12 @@
     border-radius: var(--rv-btn-radius, 6px);
     border: 1px solid rgb(201 164 92 / 0.45);
     background: rgb(255 255 255 / 0.08);
-    color: var(--rv-ivory, #f8f4e9);
+    color: var(--rv-ivory);
     transition: background-color 160ms ease, color 160ms ease;
   }
 
   .rv-mdrawer__head .menu-drawer__close-button:is(:hover, :focus-visible) {
-    background: var(--rv-gold, #c9a45c);
+    background: var(--rv-gold);
     color: #231d15;
   }
 
@@ -1620,7 +1620,7 @@
   }
 
   .menu-drawer__menu-item--mainlist {
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     font-family: var(--font-heading--family);
     font-size: 1.2rem;
     font-weight: 500;
@@ -1643,7 +1643,7 @@
     width: 28px;
     height: 28px;
     padding: 0;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   .menu-drawer__list-item--divider .menu-drawer__menu-item--mainlist > .svg-wrapper.icon-plus svg,
@@ -1663,19 +1663,19 @@
 
   .menu-drawer__menu-item--mainlist:hover,
   .menu-drawer__menu-item--mainlist:focus-visible {
-    color: var(--rv-green, #234d35);
+    color: var(--rv-green);
     background: transparent;
   }
 
   .menu-drawer__menu-item--mainlist[aria-current='page'] {
-    color: var(--rv-green, #234d35);
-    font-weight: 700;
+    color: var(--rv-green);
+    font-weight: var(--rv-weight-bold);
     background: transparent;
   }
 
   .menu-drawer__menu-item--mainlist[aria-current='page'] .menu-drawer__menu-item-text {
     text-decoration: underline;
-    text-decoration-color: var(--rv-gold, #c9a45c);
+    text-decoration-color: var(--rv-gold);
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
   }
@@ -1699,12 +1699,12 @@
     min-height: 50px;
     padding: 0 20px;
     border-radius: var(--rv-btn-radius, 6px);
-    background: linear-gradient(135deg, #173f2b 0%, #234d35 100%);
+    background: linear-gradient(135deg, var(--rv-green-deep) 0%, var(--rv-green) 100%);
     border: 1px solid rgb(201 164 92 / 0.55);
-    color: var(--rv-ivory, #f8f4e9);
+    color: var(--rv-ivory);
     font-family: var(--font-body--family);
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.02em;
     text-decoration: none;
     box-shadow: 0 10px 22px -14px rgb(23 63 43 / 0.65);
@@ -1745,7 +1745,7 @@
     border-radius: 50%;
     background: rgb(255 255 255 / 0.85);
     border: 1px solid rgb(201 164 92 / 0.5);
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   .rv-mdrawer__trust-icon svg {
@@ -1757,7 +1757,7 @@
   .rv-mdrawer__trust strong {
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     text-wrap: balance;
   }
 
@@ -1773,7 +1773,7 @@
   }
 
   .rv-mdrawer__contact a {
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     font-weight: 600;
     text-decoration: none;
   }
@@ -1781,14 +1781,14 @@
   .rv-mdrawer__contact a:hover,
   .rv-mdrawer__contact a:focus-visible {
     text-decoration: underline;
-    color: var(--rv-green, #234d35);
+    color: var(--rv-green);
   }
 
   .rv-mdrawer__hours {
     margin: -8px 0 0;
     text-align: center;
     font-size: 0.75rem;
-    color: var(--rv-brown-soft, #4b4237);
+    color: var(--rv-brown-soft);
     opacity: 0.92;
   }
 

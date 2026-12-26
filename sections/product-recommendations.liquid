@@ -219,7 +219,7 @@
     font-weight: 400;
     line-height: 1.15;
     letter-spacing: -0.01em;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     text-align: center;
     margin: 0 auto;
   }
@@ -231,7 +231,7 @@
     height: 2px;
     margin: 14px auto 0;
     border-radius: 999px;
-    background: var(--rv-gold, #c9a45c);
+    background: var(--rv-gold);
   }
 
   .rv-rec .resource-list__item {
@@ -276,7 +276,7 @@
 
   .rv-rec .product-badges__badge {
     border-radius: var(--rv-btn-radius, 6px);
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     font-size: 0.72rem;
@@ -295,7 +295,7 @@
     font-size: var(--rv-body);
     font-weight: 500;
     line-height: 1.3;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     text-align: center;
     margin: 0;
   }
@@ -308,17 +308,10 @@
     gap: 6px 10px;
   }
 
-  .rv-rec .product-card .price {
-    font-size: calc(var(--rv-body) * 1.125);
-    font-weight: 700;
-    color: var(--rv-green-deep, #173f2b);
-    font-variant-numeric: tabular-nums;
-  }
-
   .rv-rec .product-card .compare-at-price {
     font-size: calc(var(--rv-body) * 0.9375);
     font-weight: 400;
-    color: var(--rv-brown-soft, #665c50);
+    color: var(--rv-brown-soft);
   }
 
   .rv-rec .product-card .unit-price {
@@ -346,11 +339,11 @@
     min-height: 46px;
     padding: 0.6rem 0.75rem;
     border-radius: var(--rv-btn-radius, 6px);
-    border: 1px solid var(--rv-green, #234d35);
-    background: var(--rv-ivory, #f8f4e9);
-    color: var(--rv-green, #234d35);
+    border: 1px solid var(--rv-green);
+    background: var(--rv-ivory);
+    color: var(--rv-green);
     font: 600 0.9rem/1.2 var(--font-body--family);
-    text-transform: uppercase;
+    text-transform: var(--button-text-case-primary);
     letter-spacing: 0.04em;
     text-decoration: none;
     cursor: pointer;
@@ -358,17 +351,17 @@
   }
 
   .rv-rec .rv-blend__actions .rv-blend__add {
-    background: var(--rv-green, #234d35);
-    color: var(--rv-white, #fff);
+    background: var(--rv-green);
+    color: var(--rv-white);
   }
 
   .rv-rec .rv-blend__actions .rv-blend__add:not(:disabled):is(:hover, :focus-visible) {
-    background: var(--rv-green-deep, #173f2b);
+    background: var(--rv-green-deep);
   }
 
   .rv-rec .rv-blend__actions .rv-blend__view:is(:hover, :focus-visible) {
-    background: var(--rv-green, #234d35);
-    color: var(--rv-white, #fff);
+    background: var(--rv-green);
+    color: var(--rv-white);
   }
 
   .rv-rec .rv-blend__actions :is(.rv-blend__add, .rv-blend__view) svg {

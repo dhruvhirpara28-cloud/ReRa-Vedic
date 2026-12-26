@@ -261,7 +261,7 @@ p:empty {
 .page-width-normal,
 .page-width-narrow,
 .page-width-content {
-  --page-margin: max(6px, var(--safe-area-inset-left, 0px), var(--safe-area-inset-right, 0px));
+  --page-margin: max(15px, var(--safe-area-inset-left, 0px), var(--safe-area-inset-right, 0px));
 }
 
 @media screen and (min-width: 750px) {

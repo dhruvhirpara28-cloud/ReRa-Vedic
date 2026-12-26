@@ -104,22 +104,22 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   line-height: 1.2;
-  text-transform: uppercase;
+  text-transform: var(--button-text-case-primary);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
   box-sizing: border-box;
 }
 .button,
-.button-secondary,
 .add-to-cart-button,
 .quick-add__submit,
 .rv-blend__actions :is(.rv-blend__add, .rv-blend__view),
 button[name='checkout'],
 button[name='add'] {
-  text-transform: uppercase;
+  text-transform: var(--button-text-case-primary);
   letter-spacing: 0.04em;
 }
+.button-secondary { text-transform: var(--button-text-case-secondary); }
 .rv-btn:hover { --rv-btn-bg: var(--rv-green-deep); --rv-btn-bd: var(--rv-green-deep); transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgb(35 77 53 / 0.6); }
 .rv-btn--outline { --rv-btn-bg: transparent; --rv-btn-fg: var(--rv-green); }
 .rv-btn--outline:hover { --rv-btn-bg: var(--rv-green); --rv-btn-fg: var(--rv-ivory); }
@@ -254,6 +254,13 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 .rv-hero__note::before { content: ''; width: 28px; height: 1px; background: var(--rv-gold); }
 
 /* ---------- Product cards ---------- */
+:is(results-list, collection-component, .rv-rec) .product-card .price {
+  font-size: var(--rv-price-size);
+  font-weight: var(--rv-weight-bold);
+  color: var(--rv-green-deep);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
 .rv-pcard { display: flex; flex-direction: column; height: 100%; background: var(--rv-white); border: 1px solid rgb(48 41 31 / 0.1); border-radius: var(--rv-card-radius); overflow: hidden; transition: box-shadow 200ms ease, transform 200ms ease; }
 .rv-pcard:hover { box-shadow: 0 22px 36px -28px rgb(48 41 31 / 0.55); }
 .rv-pcard__media { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--rv-sand); overflow: hidden; }
@@ -277,7 +284,7 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 .rv-stars { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--rv-brown-soft); }
 .rv-stars__bar { --pct: 0%; position: relative; width: 84px; height: 15px; background: linear-gradient(90deg, var(--rv-gold) var(--pct), rgb(48 41 31 / 0.18) var(--pct)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 15'%3E%3Cg fill='%23000'%3E%3Cpath id='s' d='M7.5 0l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L.3 5.3l5-.7z'/%3E%3Cuse href='%23s' x='17'/%3E%3Cuse href='%23s' x='34'/%3E%3Cuse href='%23s' x='51'/%3E%3Cuse href='%23s' x='68'/%3E%3C/g%3E%3C/svg%3E") no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 15'%3E%3Cg fill='%23000'%3E%3Cpath id='s' d='M7.5 0l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L.3 5.3l5-.7z'/%3E%3Cuse href='%23s' x='17'/%3E%3Cuse href='%23s' x='34'/%3E%3Cuse href='%23s' x='51'/%3E%3Cuse href='%23s' x='68'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
 .rv-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0; }
-.rv-price__now { font-size: 18px; font-weight: 600; color: var(--rv-green); }
+.rv-price__now { font-size: var(--font-size--lg); font-weight: 600; color: var(--rv-green); }
 .rv-price__was { font-size: 14px; color: var(--rv-brown-soft); text-decoration: line-through; }
 .rv-price__was:empty { display: none; }
 .rv-opts { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -336,7 +343,7 @@ ul.rv-grid { list-style: none; margin: 0; padding: 0; }
 .rv-enjoy__card { display: flex; flex-direction: column; gap: 14px; }
 .rv-enjoy__media { aspect-ratio: 1; border-radius: var(--rv-card-radius); }
 .rv-enjoy__card:hover .rv-crop img { transform: scale(calc(var(--rv-zoom, 1) * 1.04)); }
-.rv-enjoy__title { font-family: var(--font-heading--family); font-size: 18px; line-height: 1.25; margin: 0; }
+.rv-enjoy__title { font-family: var(--font-heading--family); font-size: var(--font-size--lg); line-height: 1.25; margin: 0; }
 @media (min-width: 750px) { .rv-enjoy__title { font-size: 22px; } }
 .rv-enjoy__text { font-size: 14px; color: var(--rv-brown-soft); margin: 0; text-wrap: pretty; }
 

@@ -207,7 +207,7 @@
 
   collection-component .product-badges__badge {
     border-radius: 6px;
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     font-size: 0.72rem;
@@ -219,7 +219,7 @@
     font-size: 20px;
     font-weight: 500;
     line-height: 1.3;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   collection-component .product-card product-price [ref='priceContainer'] {
@@ -228,14 +228,6 @@
     align-items: center;
     justify-content: center;
     gap: 6px 10px;
-  }
-
-  collection-component .product-card .price {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    color: var(--rv-green-deep, #173f2b);
   }
 
   collection-component .product-card .compare-at-price {
@@ -281,11 +273,11 @@
     min-height: 46px;
     padding: 0.6rem 0.75rem;
     border-radius: var(--rv-btn-radius, 6px);
-    border: 1px solid var(--rv-green, #234d35);
-    background: var(--rv-ivory, #f8f4e9);
-    color: var(--rv-green, #234d35);
+    border: 1px solid var(--rv-green);
+    background: var(--rv-ivory);
+    color: var(--rv-green);
     font: 600 0.92rem/1.2 var(--font-body--family);
-    text-transform: uppercase;
+    text-transform: var(--button-text-case-primary);
     text-decoration: none;
     letter-spacing: 0.04em;
     cursor: pointer;
@@ -293,12 +285,12 @@
   }
 
   collection-component .rv-blend__actions .rv-blend__add {
-    background: var(--rv-green, #234d35);
-    color: var(--rv-white, #fff);
+    background: var(--rv-green);
+    color: var(--rv-white);
   }
 
   collection-component .rv-blend__actions .rv-blend__add:not(:disabled):is(:hover, :focus-visible) {
-    background: var(--rv-green-deep, #173f2b);
+    background: var(--rv-green-deep);
     transform: translateY(-1px);
   }
 
@@ -313,8 +305,8 @@
   }
 
   collection-component .rv-blend__actions .rv-blend__view:is(:hover, :focus-visible) {
-    background: var(--rv-green, #234d35);
-    color: var(--rv-white, #fff);
+    background: var(--rv-green);
+    color: var(--rv-white);
     transform: translateY(-1px);
   }
 

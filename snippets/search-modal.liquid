@@ -521,14 +521,14 @@
   /* ---------- ReRa Vedic Branded Search Modal ---------- */
   #search-modal .search-modal__content {
     --modal-width: min(720px, 92dvw);
-    background: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-ivory);
     border: 1px solid rgb(201 164 92 / 0.42);
     border-radius: var(--rv-card-radius, 12px);
     box-shadow: 0 28px 64px -24px rgb(15 38 25 / 0.45);
   }
 
   #search-modal .predictive-search {
-    background: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-ivory);
   }
 
   #search-modal .predictive-search-form__header {
@@ -555,13 +555,13 @@
     inset-inline-start: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--rv-green, #234d35);
+    color: var(--rv-green);
     pointer-events: none;
     z-index: 1;
   }
 
   #search-modal .search-input {
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     font-family: var(--font-body--family);
     font-size: 1rem;
     padding-inline-start: 42px;
@@ -576,14 +576,14 @@
     margin: 0;
     padding: 4px 8px;
     background: transparent;
-    color: var(--rv-green, #234d35);
+    color: var(--rv-green);
     font-size: 0.85rem;
     font-weight: 600;
     z-index: 2;
   }
 
   #search-modal .predictive-search__reset-button:is(:hover, :focus-visible) {
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -592,15 +592,15 @@
     margin-inline-start: 0;
     border: 1px solid rgb(201 164 92 / 0.4);
     border-radius: var(--rv-btn-radius, 6px);
-    background: var(--rv-ivory, #f8f4e9);
-    color: var(--rv-green-deep, #173f2b);
+    background: var(--rv-ivory);
+    color: var(--rv-green-deep);
     transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
   }
 
   #search-modal .predictive-search__close-modal-button:is(:hover, :focus-visible) {
-    background: var(--rv-green, #234d35);
-    border-color: var(--rv-green, #234d35);
-    color: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-green);
+    border-color: var(--rv-green);
+    color: var(--rv-ivory);
   }
 
   #search-modal .predictive-search-form__content {
@@ -666,10 +666,10 @@
   #search-modal .predictive-search-results__title {
     font-family: var(--font-body--family);
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     padding-block-end: 8px;
     margin-block: 4px 12px;
     border-block-end: 1px solid rgb(201 164 92 / 0.3);
@@ -677,10 +677,10 @@
 
   #search-modal .predictive-search-results__clear {
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--rv-green, #234d35);
+    color: var(--rv-green);
     padding: 5px 10px;
     border-radius: var(--rv-btn-radius, 6px);
     border: 1px solid rgb(35 77 53 / 0.28);
@@ -689,9 +689,9 @@
   }
 
   #search-modal .predictive-search-results__clear:is(:hover, :focus-visible) {
-    background: var(--rv-green, #234d35);
-    border-color: var(--rv-green, #234d35);
-    color: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-green);
+    border-color: var(--rv-green);
+    color: var(--rv-ivory);
   }
 
   /* Balanced grid: 2 columns when <= 2 items so modal never looks half-empty */
@@ -731,7 +731,7 @@
   #search-modal .resource-card:is(:hover, :focus-within) {
     --resource-card-secondary-image-opacity: 0;
     --resource-card-primary-image-opacity: 1;
-    border-color: var(--rv-gold, #c9a45c);
+    border-color: var(--rv-gold);
     transform: translateY(-2px);
     box-shadow: 0 14px 28px -20px rgb(23 63 43 / 0.45);
   }
@@ -742,7 +742,7 @@
     border-radius: var(--rv-card-radius, 12px);
     overflow: hidden;
     aspect-ratio: 1;
-    background: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-ivory);
   }
 
   #search-modal .resource-card__image {
@@ -769,14 +769,14 @@
     font-size: 0.98rem;
     font-weight: 500;
     line-height: 1.3;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     margin: 0;
   }
 
   #search-modal .resource-card .price {
     font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--rv-green-deep, #173f2b);
+    font-weight: var(--rv-weight-bold);
+    color: var(--rv-green-deep);
     font-variant-numeric: tabular-nums;
   }
 
@@ -802,12 +802,12 @@
     justify-content: center;
     gap: 7px;
     border-radius: var(--rv-btn-radius, 6px);
-    border: 1px solid var(--rv-green, #234d35);
-    background: var(--rv-green, #234d35);
-    color: var(--rv-ivory, #f8f4e9);
+    border: 1px solid var(--rv-green);
+    background: var(--rv-green);
+    color: var(--rv-ivory);
     font-family: var(--font-body--family);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     cursor: pointer;
@@ -821,8 +821,8 @@
   }
 
   #search-modal .rv-search-atc__btn:not(:disabled):is(:hover, :focus-visible) {
-    background: var(--rv-green-deep, #173f2b);
-    border-color: var(--rv-green-deep, #173f2b);
+    background: var(--rv-green-deep);
+    border-color: var(--rv-green-deep);
   }
 
   #search-modal .rv-search-atc__btn:disabled {
@@ -878,7 +878,7 @@
     height: auto;
     background: #fffefa;
     border: 1px solid rgb(201 164 92 / 0.42);
-    border-inline-start: 3px solid var(--rv-green, #234d35);
+    border-inline-start: 3px solid var(--rv-green);
     border-radius: var(--rv-card-radius, 12px);
     box-shadow: 0 8px 20px -16px rgb(23 63 43 / 0.4);
     transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
@@ -886,8 +886,8 @@
 
   #search-modal .resource-card[data-resource-type='collection']:is(:hover, :focus-within) {
     background: #f3ecdd;
-    border-color: var(--rv-gold, #c9a45c);
-    border-inline-start-color: var(--rv-green-deep, #173f2b);
+    border-color: var(--rv-gold);
+    border-inline-start-color: var(--rv-green-deep);
     transform: translateY(-1px);
     box-shadow: 0 12px 24px -16px rgb(23 63 43 / 0.48);
   }
@@ -904,7 +904,7 @@
     font-size: 1.02rem;
     font-weight: 600;
     line-height: 1.15;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     margin: 0;
     white-space: nowrap;
   }
@@ -915,7 +915,7 @@
     padding: 2px 8px;
     border-radius: 999px;
     background: rgb(201 164 92 / 0.18);
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.3;
@@ -959,17 +959,17 @@
     width: 100%;
     min-height: 44px;
     border-radius: var(--rv-btn-radius, 6px);
-    border: 1.5px solid var(--rv-green, #234d35);
+    border: 1.5px solid var(--rv-green);
     background: transparent;
-    color: var(--rv-green-deep, #173f2b);
-    font-weight: 700;
+    color: var(--rv-green-deep);
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
   #search-modal .predictive-search__search-button:is(:hover, :focus-visible) {
-    background: var(--rv-green, #234d35);
-    color: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-green);
+    color: var(--rv-ivory);
   }
 
   @media screen and (max-width: 749px) {

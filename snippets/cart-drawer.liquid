@@ -278,14 +278,14 @@
 
   /* ---------- Gamified ReRa Vedic Cart Drawer Theme ---------- */
   #cart-drawer .theme-drawer__dialog {
-    background: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-ivory);
     border-inline-start: 2px solid rgb(201 164 92 / 0.45);
     box-shadow: -20px 0 60px -24px rgb(15 38 25 / 0.45);
   }
 
   #cart-drawer .theme-drawer__header {
-    background: linear-gradient(135deg, #173f2b 0%, #234d35 100%);
-    color: var(--rv-ivory, #f8f4e9);
+    background: linear-gradient(135deg, var(--rv-green-deep) 0%, var(--rv-green) 100%);
+    color: var(--rv-ivory);
     padding: 14px 14px;
     border-block-end: 2px solid rgb(201 164 92 / 0.55);
     display: flex;
@@ -294,7 +294,7 @@
   }
 
   #cart-drawer .theme-drawer__title {
-    color: var(--rv-ivory, #f8f4e9);
+    color: var(--rv-ivory);
     font-family: var(--font-heading--family);
     letter-spacing: 0.01em;
     line-height: 1;
@@ -305,7 +305,7 @@
   }
 
   #cart-drawer .cart-drawer--empty .theme-drawer__title {
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .cart-drawer--empty .theme-drawer__header {
@@ -314,7 +314,7 @@
   }
 
   #cart-drawer .theme-drawer__badge {
-    background: var(--rv-gold, #c9a45c);
+    background: var(--rv-gold);
     color: #231d15;
     font-family: var(--font-body--family);
     font-weight: 800;
@@ -334,7 +334,7 @@
   }
 
   #cart-drawer .theme-drawer__close-button {
-    color: var(--rv-ivory, #f8f4e9);
+    color: var(--rv-ivory);
     border: 1px solid rgb(201 164 92 / 0.45);
     border-radius: var(--rv-btn-radius, 6px);
     background: rgb(255 255 255 / 0.06);
@@ -342,14 +342,14 @@
   }
 
   #cart-drawer .cart-drawer--empty .theme-drawer__close-button {
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
     border-color: rgb(35 77 53 / 0.25);
-    background: var(--rv-white, #fff);
+    background: var(--rv-white);
   }
 
   #cart-drawer .theme-drawer__close-button:is(:hover, :focus-visible) {
-    background: var(--rv-gold, #c9a45c);
-    border-color: var(--rv-gold, #c9a45c);
+    background: var(--rv-gold);
+    border-color: var(--rv-gold);
     color: #231d15;
     transform: scale(1.05);
   }
@@ -375,7 +375,7 @@
   }
 
   #cart-drawer .cart-drawer__items .cart-items__table-row:hover {
-    border-color: var(--rv-gold, #c9a45c);
+    border-color: var(--rv-gold);
     box-shadow: 0 14px 28px -20px rgb(23 63 43 / 0.48);
     transform: translateY(-1px);
   }
@@ -416,13 +416,13 @@
     font-size: 0.96rem;
     font-weight: 600;
     line-height: 1.3;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .cart-items__variants-wrapper {
     font-size: 0.84rem;
     line-height: 1.35;
-    color: var(--rv-brown-soft, #4b4237);
+    color: var(--rv-brown-soft);
     opacity: 1;
     margin-block-start: 2px;
   }
@@ -431,7 +431,7 @@
     font-size: 0.86rem;
     font-weight: 600;
     line-height: 1.35;
-    color: var(--rv-brown, #30291f);
+    color: var(--rv-brown);
     opacity: 1;
     font-variant-numeric: tabular-nums;
     margin-block-start: 2px;
@@ -459,14 +459,14 @@
   #cart-drawer .cart-items__price,
   #cart-drawer .cart-totals__total-value {
     font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: var(--rv-green-deep, #173f2b);
+    font-weight: var(--rv-weight-bold);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .cart-discount__label {
     font-size: 0.96rem;
     font-weight: 600;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .cart-totals__total-label,
@@ -476,8 +476,8 @@
   #cart-drawer .totals__subtotal,
   #cart-drawer .totals__subtotal-value {
     font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--rv-green-deep, #173f2b);
+    font-weight: var(--rv-weight-bold);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .cart-items__quantity {
@@ -498,7 +498,7 @@
     height: 36px;
     border: 1px solid rgb(35 77 53 / 0.28);
     border-radius: var(--rv-btn-radius, 6px);
-    background: var(--rv-ivory, #f8f4e9);
+    background: var(--rv-ivory);
   }
 
   #cart-drawer .quantity-selector :is(.quantity-minus, .quantity-plus) {
@@ -506,7 +506,7 @@
     height: 36px;
     min-width: 36px;
     min-height: 36px;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .quantity-selector input[type='number'] {
@@ -516,7 +516,7 @@
     font-size: 0.9rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--rv-green-deep, #173f2b);
+    color: var(--rv-green-deep);
   }
 
   #cart-drawer .cart-items__remove {
@@ -646,12 +646,12 @@
 
   #cart-drawer .cart__checkout-button,
   #cart-drawer .cart-drawer__summary button[name='checkout'] {
-    background: linear-gradient(135deg, #173f2b 0%, #234d35 100%);
-    color: var(--rv-ivory, #f8f4e9);
+    background: linear-gradient(135deg, var(--rv-green-deep) 0%, var(--rv-green) 100%);
+    color: var(--rv-ivory);
     border: 1px solid rgb(201 164 92 / 0.6);
     border-radius: var(--rv-btn-radius, 6px);
     min-height: 50px;
-    font-weight: 700;
+    font-weight: var(--rv-weight-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     box-shadow: 0 10px 24px -14px rgb(23 63 43 / 0.65);
