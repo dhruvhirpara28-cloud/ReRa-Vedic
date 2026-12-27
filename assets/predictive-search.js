@@ -5,6 +5,7 @@ import { morph } from '@theme/morph';
 import { RecentlyViewed } from '@theme/recently-viewed-products';
 import { DialogCloseEvent, DialogOpenEvent, DialogComponent } from '@theme/dialog';
 import { SearchUpdateEvent } from '@shopify/events';
+import { prepareProductSearch, searchQuery } from '@theme/search-query';
 
 /**
  * A custom element that allows the user to search for resources available on the store.
@@ -30,6 +31,7 @@ class PredictiveSearchComponent extends Component {
   #activeFetch = null;
 
   #emptyStateLoaded = false;
+  #renderedQuery = '';
 
   /**
    * Get the dialog component.
@@ -43,7 +45,9 @@ class PredictiveSearchComponent extends Component {
     super.connectedCallback();
 
     const { dialog } = this;
+    if (this.#controller.signal.aborted) this.#controller = new AbortController();
     const { signal } = this.#controller;
+    this.refs.searchInput.form?.addEventListener('formdata', prepareProductSearch, { signal });
 
     if (this.refs.searchInput.value.length > 0) {
       this.#showResetButton();
@@ -59,7 +63,7 @@ class PredictiveSearchComponent extends Component {
 
     if (RecentlyViewed.getProducts().length > 0) {
       requestIdleCallback(() => {
-        this.#loadEmptyState();
+        if (!signal.aborted) this.#loadEmptyState();
       });
     }
   }
@@ -84,6 +88,10 @@ class PredictiveSearchComponent extends Component {
   };
 
   disconnectedCallback() {
+    this.#activeFetch?.abort();
+    this.search.cancel();
+    this.resetSearch.cancel();
+    this.#emptyStateLoaded = false;
     super.disconnectedCallback();
     this.#controller.abort();
   }
@@ -112,9 +120,9 @@ class PredictiveSearchComponent extends Component {
   };
 
   #loadEmptyState() {
-    if (this.#emptyStateLoaded) return;
+    if (this.#emptyStateLoaded || this.refs.searchInput.value) return;
     this.#emptyStateLoaded = true;
-    this.resetSearch(false);
+    this.#resetSearch();
   }
 
   get #allResultsItems() {
@@ -182,11 +190,15 @@ class PredictiveSearchComponent extends Component {
    * @param {KeyboardEvent} event - The keyboard event.
    */
   onSearchKeyDown = (event) => {
+    if (event.isComposing || event.defaultPrevented) return;
     if (event.key === 'Escape') {
       this.#resetSearch();
       return;
     }
 
+    if (event.target !== this.refs.searchInput || searchQuery(this.refs.searchInput.value) !== this.#renderedQuery) {
+      return;
+    }
     if (!this.#allResultsItems?.length || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       return;
     }
@@ -201,18 +213,6 @@ class PredictiveSearchComponent extends Component {
         this.#currentIndex = currentIndex < totalItems - 1 ? currentIndex + 1 : 0;
         break;
 
-      case 'Tab':
-        if (event.shiftKey) {
-          this.#isKeyboardNavigation = true;
-          event.preventDefault();
-          this.#currentIndex = currentIndex > 0 ? currentIndex - 1 : totalItems - 1;
-        } else {
-          this.#isKeyboardNavigation = true;
-          event.preventDefault();
-          this.#currentIndex = currentIndex < totalItems - 1 ? currentIndex + 1 : 0;
-        }
-        break;
-
       case 'ArrowUp':
         this.#isKeyboardNavigation = true;
         event.preventDefault();
@@ -220,6 +220,11 @@ class PredictiveSearchComponent extends Component {
         break;
 
       case 'Enter': {
+        if (this.#currentItem) {
+          event.preventDefault();
+          this.#currentItem.querySelector('a')?.click();
+          return;
+        }
         const singleResultContainer = this.refs.predictiveSearchResults.querySelector('[data-single-result-url]');
         if (singleResultContainer instanceof HTMLElement && singleResultContainer.dataset.singleResultUrl) {
           event.preventDefault();
@@ -227,14 +232,6 @@ class PredictiveSearchComponent extends Component {
           return;
         }
 
-        if (this.#currentIndex >= 0) {
-          event.preventDefault();
-          this.#currentItem?.querySelector('a')?.click();
-        } else {
-          const searchUrl = new URL(Theme.routes.search_url, location.origin);
-          searchUrl.searchParams.set('q', this.refs.searchInput.value);
-          window.location.href = searchUrl.toString();
-        }
         break;
       }
     }
@@ -282,10 +279,9 @@ class PredictiveSearchComponent extends Component {
    * Reset the current selection index and close results if the search term is empty.
    */
   search = debounce((event) => {
-    // If the input is not a text input (like using the Escape key), don't search
-    if (!event.inputType) return;
+    if (event.isComposing) return;
 
-    const searchTerm = this.refs.searchInput.value.trim();
+    const searchTerm = searchQuery(this.refs.searchInput.value);
     this.#currentIndex = -1;
 
     if (!searchTerm.length) {
@@ -334,19 +330,20 @@ class PredictiveSearchComponent extends Component {
     );
 
     sectionRenderer
-      .getSectionHTML(this.dataset.sectionId, false, url)
+      .getSectionHTML(this.dataset.sectionId, false, url, abortController.signal)
       .then((resultsMarkup) => {
         if (!resultsMarkup) {
           deferredPromise.resolve({ totalCount: 0 });
           return;
         }
 
-        if (abortController.signal.aborted) {
-          deferredPromise.reject(new Error('Fetch aborted by user'));
+        if (abortController.signal.aborted || searchQuery(this.refs.searchInput.value) !== searchTerm) {
+          deferredPromise.resolve({ totalCount: 0 });
           return;
         }
 
         morph(predictiveSearchResults, resultsMarkup);
+        this.#renderedQuery = searchTerm;
 
         this.#resetScrollPositions();
 
@@ -355,9 +352,11 @@ class PredictiveSearchComponent extends Component {
         deferredPromise.resolve({ totalCount: resultCount });
       })
       .catch((error) => {
+        if (abortController.signal.aborted) {
+          deferredPromise.resolve({ totalCount: 0 });
+          return;
+        }
         deferredPromise.reject(error);
-        if (abortController.signal.aborted) return;
-        throw error;
       });
   }
 
@@ -400,6 +399,8 @@ class PredictiveSearchComponent extends Component {
   }
 
   #resetSearch = async () => {
+    this.search.cancel();
+    this.#renderedQuery = '';
     const { predictiveSearchResults, searchInput } = this.refs;
     const emptySectionId = 'predictive-search-empty';
 
@@ -441,7 +442,7 @@ class PredictiveSearchComponent extends Component {
       collectionElement.prepend(...recentlyViewedProductsHtml.children);
     }
 
-    if (abortController.signal.aborted) return;
+    if (abortController.signal.aborted || searchInput.value) return;
 
     morph(predictiveSearchResults, parsedEmptySectionMarkup);
     this.#resetScrollPositions();

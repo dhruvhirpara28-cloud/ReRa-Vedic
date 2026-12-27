@@ -49,11 +49,11 @@
 >
 <meta
   property="og:site_name"
-  content="{{ shop.name }}"
+  content="{{ shop.name | escape }}"
 >
 <meta
   property="og:url"
-  content="{{ og_url }}"
+  content="{{ og_url | escape }}"
 >
 <meta
   property="og:title"
@@ -100,7 +100,7 @@
 {%- if request.page_type == 'product' -%}
   <meta
     property="og:price:amount"
-    content="{{ product.price | money_without_currency | strip_html }}"
+    content="{{ product.selected_or_first_available_variant.price | default: product.price | divided_by: 100.0 }}"
   >
   <meta
     property="og:price:currency"
@@ -132,16 +132,27 @@
     {{ og_title | escape }}
   {% else %}
   {{ page_title | escape }}
-  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' | escape }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- unless page_title contains shop.name %} &ndash; {{ shop.name | escape }}{% endunless -%}
   {% endif %}
 </title>
 
 <link
   rel="canonical"
-  href="{{ canonical_url }}"
+  href="{{ canonical_url | escape }}"
 >
+
+{%- if request.page_type == 'index' and current_page == 1 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | append: routes.root_url | json }}
+    }
+  </script>
+{%- endif -%}
 
 {%- if request.page_type == 'search' or request.page_type == 'cart' or request.page_type == '404' or request.page_type == 'password' -%}
   <meta name="robots" content="noindex,follow">

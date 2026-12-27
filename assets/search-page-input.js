@@ -1,5 +1,6 @@
 import { Component } from '@theme/component';
 import { debounce } from '@theme/utilities';
+import { prepareProductSearch } from '@theme/search-query';
 
 /**
  * A custom element that allows the user to clean a search input.
@@ -10,6 +11,22 @@ import { debounce } from '@theme/utilities';
  */
 class SearchPageInputComponent extends Component {
   requiredRefs = ['searchPageInput'];
+
+  #controller = new AbortController();
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.#controller = new AbortController();
+    this.refs.searchPageInput.form?.addEventListener('formdata', prepareProductSearch, {
+      signal: this.#controller.signal,
+    });
+  }
+
+  disconnectedCallback() {
+    this.handleKeyDown.cancel();
+    this.#controller.abort();
+    super.disconnectedCallback();
+  }
 
   /**
    * Handles the keydown event on the search input and resets the search when

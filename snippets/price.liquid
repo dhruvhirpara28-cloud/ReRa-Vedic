@@ -115,7 +115,7 @@
     {% endif %}
   {% endif %}
   {% if sale_blend != blank and show_compare_price and has_volume_pricing != true %}
-    {% assign savings = selected_variant.compare_at_price | minus: selected_variant.price | times: 100 | divided_by: selected_variant.compare_at_price %}
+    {% assign savings = selected_variant.compare_at_price | minus: selected_variant.price | times: 100.0 | divided_by: selected_variant.compare_at_price | round %}
     {% if savings > 0 %}
       <span class="rv-price-saving">{{ 'content.price_saving' | t: percent: savings }}</span>
     {% endif %}
