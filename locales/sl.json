@@ -8,6 +8,60 @@
  * ------------------------------------------------------------
  */
 {
+  "rera": {
+    "quick_view": "Quick view",
+    "add_to_cart": "Quick add",
+    "adding": "Adding…",
+    "added": "Dodano v košarico",
+    "sold_out": "Razprodano",
+    "sale": "Znižanje",
+    "unavailable": "Ni na voljo",
+    "add_error": "Couldn’t add to cart. Please try again.",
+    "rating_label": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+    "shop": "Shop",
+    "view_product": "View product",
+    "email_label": "E-poštni naslov",
+    "subscribe": "Subscribe",
+    "newsletter_success": "Thank you for subscribing. Look out for goodness in your inbox.",
+    "previous": "Nazaj",
+    "next": "Naprej",
+    "included": "Included",
+    "not_included": "Not included",
+    "pack_sizes": "Pack sizes",
+    "flavours": "Flavours",
+    "price_from": "Od {{ price }}"
+  },
+  "templates": {
+    "rv": {
+      "breadcrumbs": "Breadcrumb",
+      "home": "Home",
+      "shop_all": "Shop All",
+      "collections": "Zbirke",
+      "search": "Išči",
+      "cart": "Košarica",
+      "products_count": {
+        "one": "{{ count }} izdelek",
+        "other": "Št. izdelkov: {{ count }}",
+        "few": "Št. izdelkov: {{ count }}",
+        "two": "Št. izdelkov: {{ count }}"
+      },
+      "copy_link": "Copy link",
+      "link_copied": "Link copied",
+      "share": "Share",
+      "share_on": "Share on {{ network }}",
+      "search_placeholder": "Search our seeds",
+      "search_submit": "Išči",
+      "contact_success": "Thank you for reaching out. We will get back to you as soon as we can.",
+      "contact_error": "Please check the highlighted fields and try again.",
+      "name": "Ime",
+      "email": "E-poštni naslov",
+      "phone": "Telefonska številka",
+      "subject": "Subject",
+      "message": "Sporočilo",
+      "required": "required",
+      "send": "Send message"
+    }
+  },
   "vedic": {
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
@@ -139,6 +193,7 @@
     "back_to_main_menu": "Nazaj na glavni meni"
   },
   "content": {
+    "price_saving": "{{ percent }}% off today",
     "reviews": "ocen.",
     "no_results_found": "Nobenega rezultata ni bilo mogoče najti",
     "language": "Jezik",

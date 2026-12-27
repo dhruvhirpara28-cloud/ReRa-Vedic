@@ -9,6 +9,46 @@
  */
 {
   "vedic": {
+    "why": {
+      "name": "Why choose ReRa Vedic",
+      "point": "Comparison row",
+      "brand": "ReRa Vedic",
+      "other": "Alternative",
+      "other_logo": "Alternative logo",
+      "five": "5-in-1 product",
+      "seven": "7-in-1 product",
+      "five_label": "5-in-1 button",
+      "seven_label": "7-in-1 button"
+    },
+    "compare": {
+      "name": "Compare seed mixes",
+      "ingredients": "Ingredients",
+      "texture": "Taste and texture",
+      "pairing": "Serving ideas"
+    },
+    "portrait": {
+      "label": "Default portrait",
+      "women": "Woman",
+      "men": "Man",
+      "child": "Child",
+      "none": "None"
+    },
+    "wellness_icons": {
+      "skin": "Skin",
+      "hair": "Hair follicle",
+      "balance": "Balance",
+      "meal": "Bowl",
+      "energy": "Energy",
+      "shield": "Shield",
+      "muscle": "Muscle",
+      "male": "Male symbol",
+      "scale": "Weighing scale",
+      "pulse": "Heartbeat",
+      "growth": "Growth",
+      "bone": "Bone",
+      "brain": "Brain",
+      "stomach": "Stomach"
+    },
     "hero": "Hero",
     "promise": "Promises",
     "collections": "Collections",

@@ -8,6 +8,58 @@
  * ------------------------------------------------------------
  */
 {
+  "rera": {
+    "quick_view": "Quick view",
+    "add_to_cart": "Quick add",
+    "adding": "Adding…",
+    "added": "کارٹ میں شامل کر دیا گیا",
+    "sold_out": "فروخت ہو گیا",
+    "sale": "سیل",
+    "unavailable": "دستیاب نہیں ہے",
+    "add_error": "Couldn’t add to cart. Please try again.",
+    "rating_label": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+    "shop": "Shop",
+    "view_product": "View product",
+    "email_label": "ای میل ایڈریس",
+    "subscribe": "Subscribe",
+    "newsletter_success": "Thank you for subscribing. Look out for goodness in your inbox.",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "included": "Included",
+    "not_included": "Not included",
+    "pack_sizes": "Pack sizes",
+    "flavours": "Flavours",
+    "price_from": "{{ price }} سے"
+  },
+  "templates": {
+    "rv": {
+      "breadcrumbs": "Breadcrumb",
+      "home": "Home",
+      "shop_all": "Shop All",
+      "collections": "کلیکشن",
+      "search": "تلاش کریں",
+      "cart": "کارٹ",
+      "products_count": {
+        "one": "{{ count }} پروڈکٹ",
+        "other": "{{ count }} پروڈکٹ"
+      },
+      "copy_link": "Copy link",
+      "link_copied": "Link copied",
+      "share": "Share",
+      "share_on": "Share on {{ network }}",
+      "search_placeholder": "Search our seeds",
+      "search_submit": "تلاش کریں",
+      "contact_success": "Thank you for reaching out. We will get back to you as soon as we can.",
+      "contact_error": "Please check the highlighted fields and try again.",
+      "name": "نام",
+      "email": "ای میل",
+      "phone": "فون",
+      "subject": "Subject",
+      "message": "پیغام",
+      "required": "required",
+      "send": "Send message"
+    }
+  },
   "vedic": {
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
@@ -155,6 +207,7 @@
     }
   },
   "content": {
+    "price_saving": "{{ percent }}% off today",
     "cancel": "منسوخ کریں",
     "discount": "ڈسکاؤنٹ",
     "account_title": "اکاؤنٹ",

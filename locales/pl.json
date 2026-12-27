@@ -8,6 +8,60 @@
  * ------------------------------------------------------------
  */
 {
+  "rera": {
+    "quick_view": "Quick view",
+    "add_to_cart": "Quick add",
+    "adding": "Adding…",
+    "added": "Dodano do koszyka",
+    "sold_out": "Wyprzedane",
+    "sale": "W promocji",
+    "unavailable": "Niedostępny",
+    "add_error": "Couldn’t add to cart. Please try again.",
+    "rating_label": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+    "shop": "Shop",
+    "view_product": "View product",
+    "email_label": "Adres e-mail",
+    "subscribe": "Subscribe",
+    "newsletter_success": "Thank you for subscribing. Look out for goodness in your inbox.",
+    "previous": "Wstecz",
+    "next": "Dalej",
+    "included": "Included",
+    "not_included": "Not included",
+    "pack_sizes": "Pack sizes",
+    "flavours": "Flavours",
+    "price_from": "Od {{ price }}"
+  },
+  "templates": {
+    "rv": {
+      "breadcrumbs": "Breadcrumb",
+      "home": "Home",
+      "shop_all": "Shop All",
+      "collections": "Kolekcje",
+      "search": "Szukaj",
+      "cart": "Koszyk",
+      "products_count": {
+        "one": "{{ count }} produkt",
+        "other": "{{ count }} produktów",
+        "few": "{{ count }} produktów",
+        "many": "{{ count }} produktów"
+      },
+      "copy_link": "Copy link",
+      "link_copied": "Link copied",
+      "share": "Share",
+      "share_on": "Share on {{ network }}",
+      "search_placeholder": "Search our seeds",
+      "search_submit": "Szukaj",
+      "contact_success": "Thank you for reaching out. We will get back to you as soon as we can.",
+      "contact_error": "Please check the highlighted fields and try again.",
+      "name": "Nazwa",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "subject": "Subject",
+      "message": "Wiadomość",
+      "required": "required",
+      "send": "Send message"
+    }
+  },
   "vedic": {
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
@@ -139,6 +193,7 @@
     "back_to_main_menu": "Wróć do menu głównego"
   },
   "content": {
+    "price_saving": "{{ percent }}% off today",
     "reviews": "recenzje",
     "language": "Język",
     "localization_region_and_language": "Region i język",
