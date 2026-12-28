@@ -28,7 +28,7 @@
           <a class="rv-card rv-blog__card" href="{{ article.url }}">
             <div class="rv-media rv-blog__media">
               {%- if article.image -%}
-                {{ article.image | image_url: width: 900 | image_tag: widths: '360, 480, 640, 900', sizes: '(min-width: 990px) 30vw, calc(100vw - 32px)', loading: 'lazy', decoding: 'async', alt: '' }}
+                {{ article.image | image_url: width: 900 | image_tag: widths: '300, 360, 400, 480, 540, 640, 720, 800, 900', sizes: 'auto, (min-width: 990px) 32vw, calc(100vw - 32px)', loading: 'lazy', decoding: 'async', alt: '' }}
               {%- else -%}
                 {{ 'lifestyle-1' | placeholder_svg_tag }}
               {%- endif -%}
@@ -36,7 +36,7 @@
             <div class="rv-blog__body">
               <p class="rv-blog__date">{{ article.published_at | time_tag: format: 'date' }}</p>
               <h3 class="rv-blog__title">{{ article.title | escape }}</h3>
-              <p class="rv-blog__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+              <p class="rv-blog__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 | escape }}</p>
               <span class="rv-link-arrow">{{ s.read_more | escape }} <svg class="rv-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
             </div>
           </a>

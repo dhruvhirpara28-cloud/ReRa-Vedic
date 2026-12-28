@@ -21,17 +21,24 @@
   elsif product
     assign share_title = product.title
   endif
+  assign whatsapp_url = share_url | append: '?utm_source=whatsapp&utm_medium=social&utm_campaign=seed_guides' | url_encode
   assign enc_url = share_url | url_encode
   assign enc_title = share_title | url_encode
 -%}
 <div id="rv-{{ section.id }}" class="rv-section rv-share {{ vis }}" style="{% render 'rv-section-style', s: s %}">
   <div class="rv-container">
     <div class="rv-share__inner">
+      {% if article and settings.logo != blank %}
+        {% assign brand_height = 100 | divided_by: settings.logo.aspect_ratio | round %}
+        <a href="{{ routes.root_url }}">
+          {{ settings.logo | image_url: width: 240 | image_tag: widths: '100, 200, 240', sizes: '100px', width: 100, height: brand_height, loading: 'lazy', alt: shop.name }}
+        </a>
+      {% endif %}
       <p class="rv-share__label">{{ s.label | escape }}</p>
       <ul class="rv-social" role="list">
         {%- if s.facebook -%}<li><a href="https://www.facebook.com/sharer/sharer.php?u={{ enc_url }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'Facebook' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">F</span></a></li>{%- endif -%}
         {%- if s.x -%}<li><a href="https://x.com/intent/post?url={{ enc_url }}&text={{ enc_title }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'X' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">X</span></a></li>{%- endif -%}
-        {%- if s.whatsapp -%}<li><a href="https://wa.me/?text={{ enc_title }}%20{{ enc_url }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'WhatsApp' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">W</span></a></li>{%- endif -%}
+        {%- if s.whatsapp -%}<li><a href="https://wa.me/?text={{ enc_title }}%20{{ whatsapp_url }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'WhatsApp' }}</span><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'whatsapp' %}</svg></a></li>{%- endif -%}
         {%- if s.pinterest -%}<li><a href="https://pinterest.com/pin/create/button/?url={{ enc_url }}&description={{ enc_title }}" target="_blank" rel="noopener"><span class="rv-sr">{{ 'templates.rv.share_on' | t: network: 'Pinterest' }}</span><span aria-hidden="true" style="font-weight:600;font-size:14px;">P</span></a></li>{%- endif -%}
       </ul>
       <button type="button" class="rv-btn rv-btn--outline rv-share__copy" data-rv-copy="{{ share_url | escape }}" data-copied="{{ 'templates.rv.link_copied' | t }}">{{ 'templates.rv.copy_link' | t }}</button>

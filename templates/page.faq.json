@@ -14,7 +14,7 @@
       "settings": {
         "eyebrow": "HELP CENTRE",
         "heading": "Frequently Asked Questions",
-        "text": "<p>Quick answers about our roasted seed mixes, individual seeds, mukhwas, Cash on Delivery, free shipping and returns.</p>",
+        "text": "<p>Quick answers about our seed mixes, pack sizes, shipping and returns.</p>",
         "align": "left",
         "bg_preset": "collection",
         "show_image": false,
@@ -206,7 +206,7 @@
           "type": "question",
           "settings": {
             "question": "Which payment methods can I use?",
-            "answer": "<p>Cash on Delivery (COD) is available on all orders across India. All other available payment methods are shown securely at checkout.</p>"
+            "answer": "<p>Cash on Delivery is currently unavailable. Please check the payment options shown at checkout before placing your order.</p>"
           }
         }
       },

@@ -16,7 +16,14 @@
 {% endcomment %}
 {%- assign hero_image = s.image | default: s.image_mobile -%}
 {%- liquid
-  assign preload_hero = true
+  assign preload_hero = false
+  assign hero_loading = 'lazy'
+  assign hero_priority = 'auto'
+  if section.index == 1 and vis == blank
+    assign preload_hero = true
+    assign hero_loading = 'eager'
+    assign hero_priority = 'high'
+  endif
   if s.image_mobile != blank and s.image != blank
     assign preload_hero = false
   endif
@@ -48,7 +55,6 @@
     <div class="rv-hero__media" style="--rv-x: {{ s.focal_x }}%; --rv-y: {{ s.focal_y }}%; --rv-overlay: {{ s.overlay_color | color_modify: 'alpha', s.overlay_opacity | divided_by: 100.0 }};">
       {%- if s.show_arch -%}<span class="rv-hero__arch" aria-hidden="true"></span>{%- endif -%}
       <div class="rv-hero__frame">
-        {%- assign hero_image = s.image | default: s.image_mobile -%}
         {%- if hero_image != blank -%}
           <picture>
             {%- if s.image_mobile != blank and s.image != blank -%}
@@ -56,7 +62,7 @@
                 srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w">
             {%- endif -%}
             {%- assign hero_alt = hero_image.alt | default: s.heading -%}
-            {{ hero_image | image_url: width: 2200 | image_tag: widths: '360, 480, 520, 640, 720, 828, 1080, 1440, 1800, 2200', sizes: '(min-width: 990px) 55vw, 100vw', preload: preload_hero, loading: 'eager', fetchpriority: 'high', decoding: 'sync', alt: hero_alt }}
+            {{ hero_image | image_url: width: 2200 | image_tag: widths: '360, 480, 520, 640, 720, 780, 828, 960, 1080, 1200, 1440, 1536, 1800, 2200', sizes: '(min-width: 990px) 55vw, 100vw', preload: preload_hero, loading: hero_loading, fetchpriority: hero_priority, decoding: 'async', alt: hero_alt }}
           </picture>
         {%- else -%}
           {{ 'hero-apparel-1' | placeholder_svg_tag }}
