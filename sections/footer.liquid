@@ -62,9 +62,27 @@
   >
     {% content_for 'blocks' %}
   </div>
+  {% if settings.vedic_contact != blank or settings.vedic_whatsapp != blank %}
+    <div class="rv-footer-contact">
+      {{ settings.vedic_contact }}
+      {% if settings.vedic_whatsapp != blank %}
+        <a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'whatsapp' %}</svg> {{ 'vedic.whatsapp' | t }}</a>
+      {% endif %}
+    </div>
+  {% endif %}
 </div>
 
 {% stylesheet %}
+  .rv-footer-contact { text-align: center; }
+  .rv-footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    min-height: var(--minimum-touch-target);
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   /* Seamless forest-green backdrop */
   .rv-footer-bg {
     overflow: hidden;
@@ -399,14 +417,6 @@
   }
 {% endstylesheet %}
 
-{% if settings.vedic_contact != blank or settings.vedic_whatsapp != blank %}
-  <div class="section section--page-width">
-    {{ settings.vedic_contact }}
-    {% if settings.vedic_whatsapp != blank %}
-      <a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}">{{ 'vedic.whatsapp' | t }}</a>
-    {% endif %}
-  </div>
-{% endif %}
 
 {% schema %}
 {

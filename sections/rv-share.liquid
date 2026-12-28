@@ -30,7 +30,7 @@
     <div class="rv-share__inner">
       {% if article and settings.logo != blank %}
         {% assign brand_height = 100 | divided_by: settings.logo.aspect_ratio | round %}
-        <a href="{{ routes.root_url }}">
+        <a class="rv-share__brand" href="{{ routes.root_url }}">
           {{ settings.logo | image_url: width: 240 | image_tag: widths: '100, 200, 240', sizes: '100px', width: 100, height: brand_height, loading: 'lazy', alt: shop.name }}
         </a>
       {% endif %}
@@ -46,6 +46,11 @@
     </div>
   </div>
 </div>
+
+{% stylesheet %}
+  .rv-share__brand { inline-size: 100px; max-inline-size: 100%; }
+  .rv-share__brand img { display: block; height: auto; }
+{% endstylesheet %}
 
 {% schema %}
 {
