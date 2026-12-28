@@ -36,30 +36,25 @@
     if mix == '7'
       assign graphic = graphic | replace: '.svg', '-table.svg'
     endif
-    assign large = graphic | file_url
+    assign filename = graphic
     if alt != blank
       assign alt = alt | append: ' — ' | append: description
     endif
-  elsif photo != blank
-    assign micro = photo | image_url: width: 80
-    assign tiny = photo | image_url: width: 120
-    assign badge = photo | image_url: width: 140
-    assign small = photo | image_url: width: 240
-    assign mobile_sm = photo | image_url: width: 360
-    assign card = photo | image_url: width: 480
-    assign medium = photo | image_url: width: 640
-    assign tablet = photo | image_url: width: 720
-    assign large_md = photo | image_url: width: 960
+  endif
+  if photo != blank
+    assign widths = '80,120,140,240,360,480,640,720,960,1200' | split: ','
     assign large = photo | image_url: width: 1200
   else
     assign large = filename | file_url
   endif
 %}
 <img
-  src="{{ large }}"
   {% if photo != blank %}
-    srcset="{{ micro }} 80w, {{ tiny }} 120w, {{ badge }} 140w, {{ small }} 240w, {{ mobile_sm }} 360w, {{ card }} 480w, {{ medium }} 640w, {{ tablet }} 720w, {{ large_md }} 960w, {{ large }} 1200w"
+    src="{{ photo | image_url: width: 1200 }}"
+    srcset="{% for candidate in widths %}{% assign pixels = candidate | plus: 0 %}{{ photo | image_url: width: pixels }} {{ pixels }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
     sizes="{{ sizes | default: '100vw' | escape }}"
+  {% else %}
+    src="{{ filename | file_url }}"
   {% endif %}
   width="1200"
   height="1200"

@@ -288,11 +288,11 @@
   .quick-add-modal__content .product-details :is(.view-product-title, .buy-buttons-block) {
     flex: 0 0 auto;
   }
-  .quick-add-modal__content .product-details :is(.buy-buttons-block) {
+  .quick-add-modal__content .product-details :is(.buy-buttons-block),
+  .quick-add-modal__content .product-details .buy-buttons-block__bar {
     margin-top: auto;
     position: sticky;
     bottom: 0;
-    padding-bottom: var(--padding-3xl);
     background-color: var(--color-background);
     z-index: var(--layer-raised);
 
@@ -314,6 +314,10 @@
         transparent
       );
     }
+  }
+
+  .quick-add-modal__content .product-details :is(.buy-buttons-block) {
+    padding-bottom: var(--padding-3xl);
   }
 
   .quick-add-modal__content .product-details .buy-buttons-block:has(gift-card-recipient-form) {
@@ -342,31 +346,7 @@
 
   .quick-add-modal__content .product-details .buy-buttons-block__bar {
     display: block;
-    position: sticky;
-    bottom: 0;
-    margin-top: auto;
     padding-block: var(--gap-md) var(--padding-3xl);
-    background-color: var(--color-background);
-    z-index: var(--layer-raised);
-
-    &::before {
-      --quick-add-modal-mask-end-progressive-enhanced: 0px;
-
-      position: absolute;
-      content: '';
-      display: block;
-      inset: auto 0 100% 0;
-      pointer-events: none;
-      height: min(var(--gap-2xl), var(--gap));
-      background-color: inherit;
-      mask-image: linear-gradient(
-        to top,
-        #000 0%,
-        #000 calc(var(--gap-2xs)),
-        transparent calc(100% - var(--quick-add-modal-mask-end-progressive-enhanced)),
-        transparent
-      );
-    }
   }
 
   @supports (animation-timeline: scroll(self)) {
