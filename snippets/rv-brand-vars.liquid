@@ -7,20 +7,6 @@
 {% enddoc %}
 <style>
   :root {
-    --rv-size-15: 0.9375rem;
-    --rv-size-17: 1.0625rem;
-    --rv-size-19: 1.1875rem;
-    --rv-size-21: 1.3125rem;
-    --rv-size-22: 1.375rem;
-    --rv-size-23: 1.4375rem;
-    --rv-size-30: 1.875rem;
-    --rv-weight-regular: var(--font-body--weight);
-    --rv-weight-medium: 500;
-    --rv-weight-semibold: 600;
-    --rv-weight-bold: bold;
-    --rv-price-size: var(--font-size--lg);
-    --rv-card-action-height: calc(var(--minimum-touch-target) - 4px);
-    --rv-card-inset: 0.625rem;
     --rv-green: {{ settings.rv_green | default: '#234D35' }};
     --rv-green-deep: {{ settings.rv_green | default: '#234D35' | color_darken: 8 }};
     --rv-ivory: {{ settings.rv_ivory | default: '#F8F4E9' }};
@@ -43,30 +29,4 @@
     --rv-paper: {% if settings.rv_paper_texture %}1{% else %}0{% endif %};
   }
 
-  @media (max-width: 749px) {
-    :root {
-      --rv-control-height: var(--minimum-touch-target);
-      --height-buy-buttons: var(--rv-control-height);
-      --rv-card-action-height: var(--rv-control-height);
-      --button-padding-block: var(--padding-xs);
-    }
-
-    :root body :is(.rv-btn, .button, .button-secondary, .rv-blend__add, .rv-blend__view,
-      .rv-news__input, .rv-field input, .rv-field select, .rv-404__search input,
-      .rv-search-hero input[type="search"], input.field__input, select.field__input,
-      .rv-blend__actions .rv-blend__view):not(.button-unstyled, [type="checkbox"], [type="radio"], [type="hidden"]) {
-      box-sizing: border-box;
-      min-height: var(--rv-control-height);
-      padding-block: var(--button-padding-block);
-      line-height: 1.25;
-    }
-
-    :root body .facets-toggle__button {
-      min-height: var(--rv-control-height);
-    }
-
-    .rv-blend .rv-blend__actions {
-      grid-template-columns: minmax(0, 1fr) var(--rv-control-height);
-    }
-  }
 </style>

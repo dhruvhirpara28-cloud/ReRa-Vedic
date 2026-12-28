@@ -187,8 +187,11 @@
               ]
             },
             "judge_me_reviews_preview_badge_V6NTwC": {
-              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-              "settings": {}
+              "type": "custom-liquid",
+              "name": "Judge.me star rating",
+              "settings": {
+                "custom_liquid": "{% render 'rv-review-badge', item: product %}"
+              }
             },
             "divider_VJhene": {
               "type": "_divider",
@@ -783,8 +786,8 @@
         "judge_me_reviews_review_widget_x9BaGR"
       ],
       "settings": {
-        "eyebrow": "CUSTOMER LOVE",
-        "heading": "Loved by Our Customers.",
+        "eyebrow": "REVIEWS",
+        "heading": "Product feedback",
         "text": "",
         "empty_note": "Customer reviews are hidden until you add genuine reviews or a reviews app block.",
         "bg_color": "#f8f4e9",

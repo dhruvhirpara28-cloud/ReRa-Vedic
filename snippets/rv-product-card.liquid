@@ -71,6 +71,9 @@
     {% if mix != blank %}
       {% if card_settings[tag_key] != blank %}<p class="rv-blend__tag">{{ card_settings[tag_key] | escape }}</p>{% endif %}
       <h3 class="rv-pcard__title"><a href="{{ product.url }}">{{ card_settings[title_key] | default: product.title | escape }}</a></h3>
+      {% unless product.has_only_default_variant or current == blank %}
+        <p class="rv-pcard__meta">{{ current.title | escape }}</p>
+      {% endunless %}
       {% if card_settings[copy_key] != blank %}<p class="rv-blend__copy">{{ card_settings[copy_key] | escape }}</p>{% endif %}
     {% else %}
     <h3 class="rv-pcard__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
@@ -85,7 +88,7 @@
     -%}
     {%- if show_rating and rating != blank and rating_count > 0 -%}
       {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 | round: 1 -%}
-      <p class="rv-stars" style="margin: 0;">
+      <p class="rv-stars">
         <span class="rv-stars__bar" style="--pct: {{ pct }}%;" role="img" aria-label="{{ 'rera.rating_label' | t: rating: rating.rating, count: rating_count }}"></span>
         <span aria-hidden="true">{{ rating.rating | round: 1 }} ({{ rating_count }})</span>
       </p>
@@ -100,7 +103,7 @@
     {% if mix != blank %}
       {% render 'quick-add', product: product, section_id: section_id, featured_actions: true %}
     {% else %}
-    <form class="rv-pcard__form" action="{{ routes.cart_add_url }}" method="post" style="display: contents;">
+    <form class="rv-pcard__form" action="{{ routes.cart_add_url }}" method="post">
       <input type="hidden" name="id" value="{{ current.id }}" data-rv-variant-id>
       <input type="hidden" name="quantity" value="1">
       {%- if mix == blank and show_options and product.has_only_default_variant == false -%}
@@ -220,20 +223,6 @@
     opacity: 0.6;
     text-decoration-thickness: 1.25px;
     text-decoration-color: color-mix(in srgb, var(--rv-brown) 65%, transparent);
-  }
-  .rv-blend [data-rv-discount]:not(:empty) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 26px;
-    padding: 0 10px;
-    border-radius: 6px;
-    background: var(--rv-gold);
-    color: #231d15;
-    font: var(--rv-weight-bold) 0.75rem/1 var(--font-body--family);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
   }
   @container (width < 340px) {
     .rv-blend .rv-price { gap: var(--padding-2xs); }

@@ -198,8 +198,7 @@
     opacity: 0;
     transform: translateX(-50%) translateY(calc(100% + 40px));
     z-index: calc(var(--layer-sticky) - 1); /* Below sticky header */
-    display: block;
-    width: 600px;
+    width: min(46rem, 96%);
     border-radius: calc(
       var(--style-border-radius-buttons-primary) + min(var(--padding-sm), var(--style-border-radius-buttons-primary))
     );
@@ -275,12 +274,14 @@
 
   .sticky-add-to-cart__title {
     font-size: var(--font-paragraph-medium--size);
-    font-weight: bold;
+    font-weight: var(--rv-weight-bold);
     line-height: var(--font-paragraph--line-height);
     margin: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
   }
 
   .sticky-add-to-cart__variant {
@@ -290,7 +291,7 @@
   }
 
   .sticky-add-to-cart__price .price {
-    font-weight: bold;
+    font-weight: var(--rv-weight-bold);
   }
 
   .sticky-add-to-cart__button {
@@ -328,15 +329,12 @@
     }
 
     .sticky-add-to-cart__button {
-      padding: var(--padding-lg);
+      padding-inline: var(--padding-xs);
+      width: var(--height-buy-buttons);
     }
 
     .sticky-add-to-cart__price {
       font-size: var(--font-paragraph-small--size);
-    }
-
-    .sticky-add-to-cart__button {
-      width: var(--height-buy-buttons);
     }
 
     sticky-add-to-cart:not([data-variant-available='true']) .add-to-cart-text__content {
@@ -348,34 +346,15 @@
     }
   }
 
-  /* Small mobile - hide text content and compare price */
+  @media screen and (max-width: 520px) {
+    .sticky-add-to-cart__bar { gap: var(--gap-xs); }
+    .sticky-add-to-cart__image { display: none; }
+    .sticky-add-to-cart__title { font-size: var(--font-paragraph-small--size); }
+    .sticky-add-to-cart__variant { overflow-wrap: anywhere; }
+  }
+
   @media screen and (max-width: 389px) {
-    .sticky-add-to-cart__bar {
-      .compare-at-price {
-        display: none;
-      }
-    }
-
-    .sticky-add-to-cart__title {
-      display: none;
-    }
-
-    /* For product with only default variant show title */
-    .sticky-add-to-cart__info[data-singleton='true'] .sticky-add-to-cart__title {
-      display: block;
-    }
-
-    /* For single variant show title and variant, truncate both. variant should be identifiable with truncation */
-    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__title {
-      display: block;
-    }
-
-    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__variant {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .sticky-add-to-cart__bar .compare-at-price { display: none; }
   }
 {% endstylesheet %}
 

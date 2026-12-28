@@ -1,0 +1,11 @@
+{% doc %}
+  Renders the Judge.me badge populated by the app embed.
+  @param {product} item - Product being reviewed.
+  @example
+  {% render 'rv-review-badge', item: product %}
+{% enddoc %}
+{% if item != blank %}
+  <div class="jdgm-widget jdgm-preview-badge" data-id="{{ item.id }}" data-auto-install="false">
+    {{ item.metafields.judgeme.badge }}
+  </div>
+{% endif %}
