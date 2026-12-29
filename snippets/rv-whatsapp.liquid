@@ -6,22 +6,36 @@
 {% enddoc %}
 {%- liquid
   assign selected = product.selected_or_first_available_variant
+  assign home = request.origin | append: routes.root_url
   capture message
+    echo home
     if request.page_type == 'product'
+      echo '%0A' | url_decode
       echo product.title
       unless product.has_only_default_variant or selected == blank
         echo ' — ' | append: selected.title
       endunless
-      echo ' ' | append: canonical_url
+      echo '%0A' | url_decode
+      echo request.origin | append: product.url
       if selected
         echo '?variant=' | append: selected.id
       endif
     endif
   endcapture
+  capture basket
+    for line in cart.items
+      echo '%0A' | url_decode
+      echo line.quantity | append: ' × ' | append: line.title
+      echo '%0A' | url_decode
+      echo request.origin | append: line.product.url | append: '?variant=' | append: line.variant_id
+    endfor
+  endcapture
 -%}
 <a
-  href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}{% if message != blank %}?text={{ message | url_encode }}{% endif %}"
-  data-rv-chat
+  href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}?text={{ message | append: basket | url_encode }}"
+  data-rv-chat="{{ message | escape }}"
+  data-home="{{ home | escape }}"
+  data-cart-url="{{ routes.cart_url | escape }}.js"
   target="_blank"
   rel="noopener"
   {% if floating %}
@@ -60,19 +74,47 @@
 {% endstylesheet %}
 
 {% javascript %}
-  document.addEventListener('click', (event) => {
+  let pending;
+  document.addEventListener('click', async (event) => {
     const link = event.target instanceof Element && event.target.closest('a[data-rv-chat]');
-    if (!link) return;
-    const picker = document.querySelector('main variant-picker[data-template-product-match="true"]');
-    if (!picker?.dataset.productTitle) return;
-
-    const options = Array.from(picker.querySelectorAll('input:checked, select'), (control) => control.value);
-    const page = new URL(location.pathname, location.origin);
-    const variant = new URL(location.href).searchParams.get('variant');
-    if (variant) page.searchParams.set('variant', variant);
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    pending?.abort();
+    const controller = new AbortController();
+    pending = controller;
+    const timer = setTimeout(() => controller.abort(), 3000);
     const chat = new URL(link.href);
-    const label = [picker.dataset.productTitle, options.join(' / ')].filter(Boolean).join(' — ');
-    chat.searchParams.set('text', label + ' ' + page.href);
-    link.href = chat.href;
+    const picker = document.querySelector('main variant-picker[data-template-product-match="true"]');
+    let message = link.dataset.rvChat;
+    if (picker?.dataset.productTitle) {
+      const options = Array.from(picker.querySelectorAll('input:checked, select'), (control) => control.value);
+      const page = new URL(location.pathname, location.origin);
+      const variant = new URL(location.href).searchParams.get('variant');
+      if (variant) page.searchParams.set('variant', variant);
+      const label = [picker.dataset.productTitle, options.join(' / ')].filter(Boolean).join(' — ');
+      message = [link.dataset.home, label, page.href].join('\n');
+    }
+
+    // Read the latest cart after drawer edits. Never forward cart tokens or line properties.
+    try {
+      const response = await fetch(link.dataset.cartUrl, { cache: 'no-store', signal: controller.signal });
+      if (response.ok) {
+        const { items } = await response.json();
+        for (const item of items) {
+          const page = new URL(item.url, location.origin);
+          page.search = '';
+          page.searchParams.set('variant', item.variant_id);
+          message += '\n' + item.quantity + ' × ' + item.title + '\n' + page.href;
+        }
+      }
+    } catch {
+      // A failed cart lookup must not prevent opening chat.
+    } finally {
+      clearTimeout(timer);
+    }
+    if (pending !== controller) return;
+    pending = undefined;
+    chat.searchParams.set('text', message);
+    location.assign(chat.href);
   });
 {% endjavascript %}
