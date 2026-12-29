@@ -748,7 +748,7 @@
               <span class="rv-mdrawer__trust-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="currentColor" focusable="false">{% render 'icon', icon: 'whatsapp' %}</svg>
               </span>
-              <strong>{% if settings.vedic_whatsapp != blank %}<a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}">{{ 'vedic.whatsapp' | t }}</a>{% else %}<a href="mailto:{{ shop.customer_email | escape }}">{{ shop.customer_email | escape }}</a>{% endif %}</strong>
+              <strong>{% if settings.vedic_whatsapp != blank %}{% render 'rv-whatsapp' %}{% else %}<a href="mailto:{{ shop.customer_email | escape }}">{{ shop.customer_email | escape }}</a>{% endif %}</strong>
             </li>
             <li>
               <span class="rv-mdrawer__trust-icon" aria-hidden="true">

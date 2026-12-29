@@ -168,6 +168,10 @@
       </footer>
     </div>
 
+    {% if settings.vedic_whatsapp != blank %}
+      {% render 'rv-whatsapp', floating: true %}
+    {% endif %}
+
     {% render 'cart-drawer', render_wrapper: true %}
     {% render 'theme-drawer' %}
 

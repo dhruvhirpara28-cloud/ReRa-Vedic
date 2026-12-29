@@ -62,12 +62,9 @@
   >
     {% content_for 'blocks' %}
   </div>
-  {% if settings.vedic_contact != blank or settings.vedic_whatsapp != blank %}
+  {% if settings.vedic_contact != blank %}
     <div class="rv-footer-contact">
       {{ settings.vedic_contact }}
-      {% if settings.vedic_whatsapp != blank %}
-        <a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'whatsapp' %}</svg> {{ 'vedic.whatsapp' | t }}</a>
-      {% endif %}
     </div>
   {% endif %}
 </div>

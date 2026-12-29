@@ -1,0 +1,78 @@
+{% doc %}
+  Opens a customer chat with the current product and selected options.
+  @param {boolean} [floating] - Show the fixed icon instead of a text link.
+  @example
+  {% render 'rv-whatsapp', floating: true %}
+{% enddoc %}
+{%- liquid
+  assign selected = product.selected_or_first_available_variant
+  capture message
+    if request.page_type == 'product'
+      echo product.title
+      unless product.has_only_default_variant or selected == blank
+        echo ' — ' | append: selected.title
+      endunless
+      echo ' ' | append: canonical_url
+      if selected
+        echo '?variant=' | append: selected.id
+      endif
+    endif
+  endcapture
+-%}
+<a
+  href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}{% if message != blank %}?text={{ message | url_encode }}{% endif %}"
+  data-rv-chat
+  target="_blank"
+  rel="noopener"
+  {% if floating %}
+    class="rv-chat-float"
+    aria-label="{{ 'vedic.whatsapp' | t | escape }}"
+    title="{{ 'vedic.whatsapp' | t | escape }}"
+  {% endif %}
+>
+  {%- if floating -%}
+    <svg width="29" height="29" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'whatsapp' %}</svg>
+  {%- else -%}
+    {{ 'vedic.whatsapp' | t }}
+  {%- endif -%}
+</a>
+
+{% stylesheet %}
+  .rv-chat-float {
+    display: inline-flex;
+    align-items: center;
+    position: fixed;
+    inset-inline-end: max(var(--gap-md), env(safe-area-inset-right));
+    inset-block-end: calc(var(--safe-area-inset-bottom, 0px) + var(--gap-lg));
+    z-index: var(--layer-sticky);
+    justify-content: center;
+    width: calc(var(--minimum-touch-target) + 6px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-primary-button-background);
+    color: var(--color-primary-button-text);
+    box-shadow: 0 3px 14px rgb(0 0 0 / 20%);
+  }
+
+  body:has(.sticky-add-to-cart__bar[data-stuck='true']) .rv-chat-float {
+    inset-block-end: calc(var(--safe-area-inset-bottom, 0px) + 7rem);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element && event.target.closest('a[data-rv-chat]');
+    if (!link) return;
+    const picker = document.querySelector('main variant-picker[data-template-product-match="true"]');
+    if (!picker?.dataset.productTitle) return;
+
+    const options = Array.from(picker.querySelectorAll('input:checked, select'), (control) => control.value);
+    const page = new URL(location.pathname, location.origin);
+    const variant = new URL(location.href).searchParams.get('variant');
+    if (variant) page.searchParams.set('variant', variant);
+    const chat = new URL(link.href);
+    const label = [picker.dataset.productTitle, options.join(' / ')].filter(Boolean).join(' — ');
+    chat.searchParams.set('text', label + ' ' + page.href);
+    link.href = chat.href;
+  });
+{% endjavascript %}

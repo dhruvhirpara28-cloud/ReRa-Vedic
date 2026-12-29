@@ -10,7 +10,7 @@
 <div class="rv-assurances">
   <ul role="list">
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg><strong>Free shipping</strong><span>All over India</span></li>
-    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'whatsapp' %}</svg><span>{% if settings.vedic_whatsapp != blank %}<a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}">{{ 'vedic.whatsapp' | t }}</a>{% else %}<a href="mailto:{{ shop.customer_email | escape }}">{{ shop.customer_email | escape }}</a>{% endif %}</span></li>
+    <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'whatsapp' %}</svg><span>{% if settings.vedic_whatsapp != blank %}{% render 'rv-whatsapp' %}{% else %}<a href="mailto:{{ shop.customer_email | escape }}">{{ shop.customer_email | escape }}</a>{% endif %}</span></li>
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'return' %}</svg><strong>Returns</strong><span>{% if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}">View policy</a>{% else %}<a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">Contact us</a>{% endif %}</span></li>
     <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'check_box' %}</svg><strong>FSSAI licence</strong><span>20725022004138</span></li>
   </ul>
