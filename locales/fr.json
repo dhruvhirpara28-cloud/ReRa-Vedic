@@ -65,9 +65,9 @@
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
     "whatsapp": "Chat on WhatsApp",
-    "share_cart": "Share cart with photos",
-    "photo_links": "Share photo links on WhatsApp",
-    "share_retry": "Photos ready. Tap again to share."
+    "share_cart": "Share cart image",
+    "photo_links": "Download cart image",
+    "share_retry": "Image unavailable. Please try again."
   },
   "blocks": {
     "load_video": "Charger la vidéo : {{ description }}",

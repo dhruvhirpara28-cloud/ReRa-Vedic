@@ -28,6 +28,7 @@
 <a
   href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}?text={{ message | append: basket | strip | url_encode }}"
   data-rv-chat="{{ message | escape }}"
+  data-cart-label="{{ 'content.cart_title' | t | escape }}"
   data-home="{{ home | escape }}"
   data-cart-url="{{ routes.cart_url | escape }}.js"
   target="_blank"
@@ -94,13 +95,17 @@
       const response = await fetch(link.dataset.cartUrl, { cache: 'no-store', signal: controller.signal });
       if (response.ok) {
         const { items } = await response.json();
-        for (const item of items) {
+        const links = [];
+        if (items.length) message += '\n\n*' + link.dataset.cartLabel + '*';
+        for (const [index, item] of items.entries()) {
           const page = new URL(item.url, location.origin);
           page.search = '';
           page.searchParams.set('variant', item.variant_id);
-          message += '\n' + item.quantity + ' × ' + item.title + '\n' + page.href;
-          if (item.image) message += '\n' + new URL(item.image, location.origin).href;
+          message += '\n\n*' + (index + 1) + '. ' + (item.product_title || item.title) + '*';
+          message += '\n' + [item.variant_title, '× ' + item.quantity].filter(Boolean).join('  ·  ');
+          if (!message.includes(page.href)) links.push((index + 1) + '. ' + page.href);
         }
+        if (links.length) message += '\n\n' + links.join('\n');
       }
     } catch {
       // A failed cart lookup must not prevent opening chat.

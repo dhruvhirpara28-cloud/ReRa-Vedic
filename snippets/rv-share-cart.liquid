@@ -1,85 +1,129 @@
 {% doc %}
-  Share cart product photos through the device share sheet or send photo links.
+  Shares a single illustrated cart summary or downloads it for WhatsApp Web.
   @example
   {% render 'rv-share-cart' %}
 {% enddoc %}
 {% capture details %}{% render 'rv-cart-message' %}{% endcapture %}
-<div class="rv-share-cart">
+<div class="rv-share-cart" data-brand="{{ shop.name | escape }}" data-total="{{ cart.total_price | money | strip_html | escape }}"
+  data-caption="{{ 'content.cart_estimated_total' | t | escape }}" data-error="{{ 'vedic.share_retry' | t | escape }}">
   <a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}?text={{ details | strip | url_encode }}" target="_blank" rel="noopener">
-    {{ 'vedic.photo_links' | t }}
+    {{ 'vedic.whatsapp' | t }}
   </a>
-  <button type="button" data-retry="{{ 'vedic.share_retry' | t | escape }}">
-    {{ 'vedic.share_cart' | t }}
-  </button>
+  <button type="button" data-share>{{ 'vedic.share_cart' | t }}</button>
+  <button type="button" data-download>{{ 'vedic.photo_links' | t }}</button>
   <span role="status"></span>
   {% for line in cart.items %}
-    {% if line.image %}
-      <span hidden data-photo="https:{{ line.image | image_url: width: 800 | escape }}"></span>
-    {% endif %}
+    <span hidden data-line="{{ line.product.title | escape }}"
+      data-options="{% unless line.product.has_only_default_variant %}{{ line.variant.title | escape }}  ·  {% endunless %}× {{ line.quantity }}"
+      data-price="{{ line.final_line_price | money | strip_html | escape }}"
+      {% if line.image %}data-photo="{{ line.image | image_url: width: 360 | escape }}"{% endif %}></span>
   {% endfor %}
 </div>
 
 {% stylesheet %}
   .rv-share-cart {
-    text-align: center;
-    margin-block-start: var(--gap-xs);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+    column-gap: var(--gap-xs);
     font-size: var(--font-size--sm);
   }
-  .rv-share-cart button,
-  .rv-photo-share .rv-share-cart:not(.links-only) a { display: none; }
+  .rv-share-cart button { display: none; }
   .rv-share-cart a,
-  .rv-photo-share .rv-share-cart:not(.links-only) button {
+  .rv-export-cart .rv-share-cart [data-download],
+  .rv-photo-share .rv-share-cart [data-share] {
     display: inline-flex;
     align-items: center;
     min-height: var(--minimum-touch-target);
+    padding: 0;
     color: var(--color-foreground);
     background: transparent;
     border: none;
     cursor: pointer;
     text-decoration: underline;
   }
+  .rv-share-cart [role="status"]:empty { display: none; }
 {% endstylesheet %}
 
 {% javascript %}
-  if (navigator.share && navigator.canShare?.({files: [new File(['x'], 'product.jpg', {type: 'image/jpeg'})]})) {
+  document.documentElement.classList.add('rv-export-cart');
+  if (navigator.share && navigator.canShare?.({ files: [new File(['x'], 'cart.jpg', {type: 'image/jpeg'})] })) {
     document.documentElement.classList.add('rv-photo-share');
-    const ready = new WeakMap();
-    document.addEventListener('click', async (event) => {
-      const button = event.target instanceof Element && event.target.closest('.rv-share-cart button');
-      if (!button || button.disabled) return;
-      const root = button.parentElement;
-      const link = root.querySelector('a');
-      const status = root.querySelector('[role="status"]');
-      const text = new URL(link.href).searchParams.get('text');
-      button.disabled = true;
-      status.textContent = '';
-      try {
-        let files = ready.get(root)?.text === text && ready.get(root).files;
-        if (!files) {
-          files = await Promise.all(Array.from(root.querySelectorAll('[data-photo]'), async (node, i) => {
-            const response = await fetch(node.dataset.photo, {signal: AbortSignal.timeout(8000)});
-            const blob = await response.blob();
-            if (!response.ok || !/^image\/(png|jpeg|webp)$/.test(blob.type)) throw Error();
-            return new File([blob], 'product-' + (i + 1) + '.' + blob.type.split('/')[1], {type: blob.type});
-          }));
-        }
-        if (!root.isConnected || root.querySelector('a')?.href !== link.href ||
-            new URL(link.href).searchParams.get('text') !== text) return;
-        if (!files.length || !navigator.canShare({files})) throw Error();
-        ready.set(root, {text, files});
-        if (navigator.userActivation && !navigator.userActivation.isActive) {
-          status.textContent = button.dataset.retry;
-          return;
-        }
-        await navigator.share({files, text});
-      } catch (error) {
-        if (error.name !== 'AbortError') {
-          root.classList.add('links-only');
-          link.focus();
-        }
-      } finally {
-        button.disabled = false;
-      }
-    });
   }
+
+  async function cartImage(root) {
+    const lines = Array.from(root.querySelectorAll('[data-line]'), node => ({...node.dataset}));
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 8000 / (260 + lines.length * 210));
+    canvas.width = Math.round(1000 * scale);
+    canvas.height = Math.round((260 + lines.length * 210) * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    const green = '#174431';
+    const cream = '#faf6ed';
+    function box(x,y,w,h,color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x,y,w,h);
+    }
+    function label(text,x,y,size,color,width,align = 'left') {
+      ctx.fillStyle = color;
+      ctx.font = 'bold ' + size + 'px Arial, sans-serif';
+      ctx.textAlign = align;
+      ctx.fillText(text,x,y,width);
+    }
+    box(0,0,1000,260 + lines.length * 210,cream);
+    box(0,0,1000,130,green);
+    label(root.dataset.brand,44,83,52,cream,570);
+    label(location.hostname,956,79,28,'#ecd399',330,'right');
+    const bottom = 150 + lines.length * 210;
+    box(0,bottom,1000,110,green);
+    label(root.dataset.caption,44,bottom+69,32,cream,470);
+    label(root.dataset.total,956,bottom+72,44,'#ecd399',440,'right');
+    await Promise.all(lines.map(async (line,i) => {
+      const y = 150 + i * 210;
+      box(24,y,952,190,'#ffffff');
+      label(line.line,245,y+57,34,green,700);
+      label(line.options,245,y+108,29,'#615745',700);
+      label(line.price,245,y+160,32,green,700);
+      if (!line.photo) return;
+      const response = await fetch(line.photo, {signal: AbortSignal.timeout(9000)});
+      if (!response.ok) throw Error();
+      const img = await createImageBitmap(await response.blob());
+      const ratio = 168 / Math.max(img.width,img.height);
+      ctx.drawImage(img,130-img.width*ratio/2,y+95-img.height*ratio/2,img.width*ratio,img.height*ratio);
+      img.close();
+    }));
+    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',0.94));
+    if (!blob) throw Error();
+    return new File([blob], 'ReRa-Vedic-Cart.jpg', {type: blob.type});
+  }
+
+  document.addEventListener('click', async event => {
+    const button = event.target instanceof Element && event.target.closest('.rv-share-cart button');
+    if (!button || button.disabled) return;
+    const root = button.parentElement;
+    const status = root.querySelector('[role="status"]');
+    const href = root.querySelector('a').href;
+    const total = root.dataset.total;
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const file = await cartImage(root);
+      if (!root.isConnected || root.querySelector('a')?.href !== href || root.dataset.total !== total) return;
+      if (button.hasAttribute('data-share')) {
+        await navigator.share({files: [file], text: new URL(href).searchParams.get('text')});
+      } else {
+        const anchor = document.createElement('a');
+        anchor.href = URL.createObjectURL(file);
+        anchor.download = file.name;
+        anchor.click();
+        setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = root.dataset.error;
+    } finally {
+      button.disabled = false;
+    }
+  });
 {% endjavascript %}

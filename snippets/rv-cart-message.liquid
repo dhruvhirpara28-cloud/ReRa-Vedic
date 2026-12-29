@@ -1,20 +1,13 @@
 {% doc %}
-  Formats public cart links and quantities for sharing.
+  Lists cart choices before public links, keeping private cart data out of chat.
   @example
   {% render 'rv-cart-message' %}
 {% enddoc %}
-{%- liquid
-    for line in cart.items
-      echo '%0A' | url_decode
-      echo line.quantity | append: ' × ' | append: line.title
-      echo '%0A' | url_decode
-      echo request.origin | append: line.product.url | append: '?variant=' | append: line.variant_id
-      if line.image
-        echo '%0A' | url_decode
-        echo 'https:'
-        echo line.image | image_url: width: 800
-      endif
-    endfor
-    echo '%0A' | url_decode
-    echo request.origin | append: routes.root_url
--%}
+{% if cart.item_count > 0 %}
+*{{ 'content.cart_title' | t }}*
+{% for line in cart.items %}
+*{{ forloop.index }}. {{ line.product.title }}*
+{% unless line.product.has_only_default_variant %}{{ line.variant.title }}  ·  {% endunless %}× {{ line.quantity }}
+{% endfor %}
+{% for line in cart.items %}{{ forloop.index }}. {{ request.origin }}{{ line.product.url }}?variant={{ line.variant_id }}
+{% endfor %}{% endif %}{{ request.origin }}{{ routes.root_url }}
