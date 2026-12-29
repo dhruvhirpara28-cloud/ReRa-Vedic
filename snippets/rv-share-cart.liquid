@@ -1,0 +1,85 @@
+{% doc %}
+  Share cart product photos through the device share sheet or send photo links.
+  @example
+  {% render 'rv-share-cart' %}
+{% enddoc %}
+{% capture details %}{% render 'rv-cart-message' %}{% endcapture %}
+<div class="rv-share-cart">
+  <a href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}?text={{ details | strip | url_encode }}" target="_blank" rel="noopener">
+    {{ 'vedic.photo_links' | t }}
+  </a>
+  <button type="button" data-retry="{{ 'vedic.share_retry' | t | escape }}">
+    {{ 'vedic.share_cart' | t }}
+  </button>
+  <span role="status"></span>
+  {% for line in cart.items %}
+    {% if line.image %}
+      <span hidden data-photo="https:{{ line.image | image_url: width: 800 | escape }}"></span>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% stylesheet %}
+  .rv-share-cart {
+    text-align: center;
+    margin-block-start: var(--gap-xs);
+    font-size: var(--font-size--sm);
+  }
+  .rv-share-cart button,
+  .rv-photo-share .rv-share-cart:not(.links-only) a { display: none; }
+  .rv-share-cart a,
+  .rv-photo-share .rv-share-cart:not(.links-only) button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--minimum-touch-target);
+    color: var(--color-foreground);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (navigator.share && navigator.canShare?.({files: [new File(['x'], 'product.jpg', {type: 'image/jpeg'})]})) {
+    document.documentElement.classList.add('rv-photo-share');
+    const ready = new WeakMap();
+    document.addEventListener('click', async (event) => {
+      const button = event.target instanceof Element && event.target.closest('.rv-share-cart button');
+      if (!button || button.disabled) return;
+      const root = button.parentElement;
+      const link = root.querySelector('a');
+      const status = root.querySelector('[role="status"]');
+      const text = new URL(link.href).searchParams.get('text');
+      button.disabled = true;
+      status.textContent = '';
+      try {
+        let files = ready.get(root)?.text === text && ready.get(root).files;
+        if (!files) {
+          files = await Promise.all(Array.from(root.querySelectorAll('[data-photo]'), async (node, i) => {
+            const response = await fetch(node.dataset.photo, {signal: AbortSignal.timeout(8000)});
+            const blob = await response.blob();
+            if (!response.ok || !/^image\/(png|jpeg|webp)$/.test(blob.type)) throw Error();
+            return new File([blob], 'product-' + (i + 1) + '.' + blob.type.split('/')[1], {type: blob.type});
+          }));
+        }
+        if (!root.isConnected || root.querySelector('a')?.href !== link.href ||
+            new URL(link.href).searchParams.get('text') !== text) return;
+        if (!files.length || !navigator.canShare({files})) throw Error();
+        ready.set(root, {text, files});
+        if (navigator.userActivation && !navigator.userActivation.isActive) {
+          status.textContent = button.dataset.retry;
+          return;
+        }
+        await navigator.share({files, text});
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          root.classList.add('links-only');
+          link.focus();
+        }
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+{% endjavascript %}

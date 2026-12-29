@@ -1,0 +1,20 @@
+{% doc %}
+  Formats public cart links and quantities for sharing.
+  @example
+  {% render 'rv-cart-message' %}
+{% enddoc %}
+{%- liquid
+    for line in cart.items
+      echo '%0A' | url_decode
+      echo line.quantity | append: ' × ' | append: line.title
+      echo '%0A' | url_decode
+      echo request.origin | append: line.product.url | append: '?variant=' | append: line.variant_id
+      if line.image
+        echo '%0A' | url_decode
+        echo 'https:'
+        echo line.image | image_url: width: 800
+      endif
+    endfor
+    echo '%0A' | url_decode
+    echo request.origin | append: routes.root_url
+-%}

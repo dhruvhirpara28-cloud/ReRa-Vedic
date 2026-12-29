@@ -8,7 +8,6 @@
   assign selected = product.selected_or_first_available_variant
   assign home = request.origin | append: routes.root_url
   capture message
-    echo home
     if request.page_type == 'product'
       echo '%0A' | url_decode
       echo product.title
@@ -23,16 +22,11 @@
     endif
   endcapture
   capture basket
-    for line in cart.items
-      echo '%0A' | url_decode
-      echo line.quantity | append: ' × ' | append: line.title
-      echo '%0A' | url_decode
-      echo request.origin | append: line.product.url | append: '?variant=' | append: line.variant_id
-    endfor
+    render 'rv-cart-message'
   endcapture
 -%}
 <a
-  href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}?text={{ message | append: basket | url_encode }}"
+  href="https://wa.me/{{ settings.vedic_whatsapp | url_encode }}?text={{ message | append: basket | strip | url_encode }}"
   data-rv-chat="{{ message | escape }}"
   data-home="{{ home | escape }}"
   data-cart-url="{{ routes.cart_url | escape }}.js"
@@ -92,7 +86,7 @@
       const variant = new URL(location.href).searchParams.get('variant');
       if (variant) page.searchParams.set('variant', variant);
       const label = [picker.dataset.productTitle, options.join(' / ')].filter(Boolean).join(' — ');
-      message = [link.dataset.home, label, page.href].join('\n');
+      message = [label, page.href].join('\n');
     }
 
     // Read the latest cart after drawer edits. Never forward cart tokens or line properties.
@@ -105,6 +99,7 @@
           page.search = '';
           page.searchParams.set('variant', item.variant_id);
           message += '\n' + item.quantity + ' × ' + item.title + '\n' + page.href;
+          if (item.image) message += '\n' + new URL(item.image, location.origin).href;
         }
       }
     } catch {
@@ -114,7 +109,7 @@
     }
     if (pending !== controller) return;
     pending = undefined;
-    chat.searchParams.set('text', message);
+    chat.searchParams.set('text', [message.trim(), link.dataset.home].filter(Boolean).join('\n'));
     location.assign(chat.href);
   });
 {% endjavascript %}

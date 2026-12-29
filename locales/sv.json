@@ -63,7 +63,10 @@
   "vedic": {
     "more": "Add {{ amount }} more for free shipping",
     "met": "Free shipping threshold reached",
-    "whatsapp": "Chat on WhatsApp"
+    "whatsapp": "Chat on WhatsApp",
+    "share_cart": "Share cart with photos",
+    "photo_links": "Share photo links on WhatsApp",
+    "share_retry": "Photos ready. Tap again to share."
   },
   "blocks": {
     "load_video": "Ladda video: {{ description }}",

@@ -297,6 +297,10 @@
   {% endif %}
 </div>
 
+{% if settings.vedic_whatsapp != blank and cart.item_count > 0 %}
+  {% render 'rv-share-cart' %}
+{% endif %}
+
 {% stylesheet %}
   .cart-actions {
     display: flex;

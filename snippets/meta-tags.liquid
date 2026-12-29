@@ -69,7 +69,7 @@
 >
 
 {%- liquid
-  assign social_image = page_image | default: images['reara-seeds-1536.jpg'] | default: settings.logo
+  assign social_image = product.selected_variant.featured_image | default: page_image | default: images['reara-seeds-1536.jpg'] | default: settings.logo
 -%}
 {%- if social_image -%}
   {%- assign social_width = social_image.width | at_most: 1200 -%}
